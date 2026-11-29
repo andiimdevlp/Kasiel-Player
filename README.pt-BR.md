@@ -129,7 +129,9 @@ A cada abertura (no máximo uma vez por dia), o app consulta o release mais rece
    **Ajustes → Atualizações**.
 
 Nada é instalado silenciosamente: o Android sempre mostra a tela de confirmação. Downloads ficam
-limitados a hosts HTTPS do GitHub e são descartados se qualquer verificação falhar.
+limitados a hosts HTTPS do GitHub e são descartados se qualquer verificação falhar. O Play Protect
+pode pedir uma confirmação extra; escolha “Instalar mesmo assim” apenas para APKs baixados dos
+Releases deste repositório.
 
 ## A promessa de não duplicar
 

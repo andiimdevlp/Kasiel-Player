@@ -128,7 +128,8 @@ On every launch (at most once a day) the app asks GitHub for the latest release:
 4. Opens Android's package installer. You can also check manually in **Ajustes → Atualizações**.
 
 Nothing is installed silently: Android always shows its confirmation screen. Downloads are limited
-to GitHub HTTPS hosts and discarded if any check fails.
+to GitHub HTTPS hosts and discarded if any check fails. Play Protect may ask for an extra
+confirmation; choose “Install anyway” only for APKs downloaded from this repository's Releases.
 
 ## The no-duplicate promise
 
