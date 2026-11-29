@@ -54,10 +54,27 @@ class PlaylistDb(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB
             )
             """.trimIndent(),
         )
+        db.execSQL(
+            """
+            CREATE TABLE $TABLE_OVERRIDES (
+                track_key TEXT PRIMARY KEY,
+                display_name TEXT NOT NULL
+            )
+            """.trimIndent(),
+        )
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // Versão 1 — sem migrações ainda.
+        if (oldVersion < 2) {
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS $TABLE_OVERRIDES (
+                    track_key TEXT PRIMARY KEY,
+                    display_name TEXT NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
     }
 
     // ---------------------------------------------------------------- playlists
@@ -244,6 +261,33 @@ class PlaylistDb(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB
     // ------------------------------------------------------------- manutenção
 
     /**
+     * O MediaStore não deixa reescrever o TITLE de um áudio (ele deriva das tags).
+     * Guardamos o nome escolhido localmente para a biblioteca exibir o novo nome
+     * depois de renomear o arquivo.
+     */
+    @Synchronized
+    fun setTrackOverride(trackKey: String, displayName: String) {
+        val values = ContentValues().apply {
+            put("track_key", trackKey)
+            put("display_name", displayName)
+        }
+        writableDatabase.insertWithOnConflict(
+            TABLE_OVERRIDES, null, values, SQLiteDatabase.CONFLICT_REPLACE,
+        )
+    }
+
+    @Synchronized
+    fun trackOverrides(): Map<String, String> {
+        val overrides = HashMap<String, String>()
+        readableDatabase.query(
+            TABLE_OVERRIDES, arrayOf("track_key", "display_name"), null, null, null, null, null,
+        ).use { c ->
+            while (c.moveToNext()) overrides[c.getString(0)] = c.getString(1)
+        }
+        return overrides
+    }
+
+    /**
      * Remove referências a faixas que não existem mais no aparelho (por exemplo, depois
      * de uma exclusão feita em outro app ou pelo próprio Kasiel Player).
      */
@@ -253,7 +297,9 @@ class PlaylistDb(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB
         val stale = HashSet<String>()
         val all = HashSet<String>()
         readableDatabase.rawQuery(
-            "SELECT track_key FROM $TABLE_TRACKS UNION SELECT track_key FROM $TABLE_FAVORITES",
+            "SELECT track_key FROM $TABLE_TRACKS " +
+                "UNION SELECT track_key FROM $TABLE_FAVORITES " +
+                "UNION SELECT track_key FROM $TABLE_OVERRIDES",
             null,
         ).use { c -> while (c.moveToNext()) all += c.getString(0) }
         all.forEach { if (it !in validKeys) stale += it }
@@ -263,14 +309,20 @@ class PlaylistDb(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB
         try {
             stale.chunked(400).forEach { chunk ->
                 val args = chunk.toTypedArray()
+                val placeholders = chunk.joinToString(",") { "?" }
                 removed += writableDatabase.delete(
                     TABLE_TRACKS,
-                    "track_key IN (${chunk.joinToString(",") { "?" }})",
+                    "track_key IN ($placeholders)",
                     args,
                 )
                 writableDatabase.delete(
                     TABLE_FAVORITES,
-                    "track_key IN (${chunk.joinToString(",") { "?" }})",
+                    "track_key IN ($placeholders)",
+                    args,
+                )
+                writableDatabase.delete(
+                    TABLE_OVERRIDES,
+                    "track_key IN ($placeholders)",
                     args,
                 )
             }
@@ -283,9 +335,10 @@ class PlaylistDb(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB
 
     private companion object {
         const val DB_NAME = "kasiel_player.db"
-        const val DB_VERSION = 1
+        const val DB_VERSION = 2
         const val TABLE_PLAYLISTS = "playlists"
         const val TABLE_TRACKS = "playlist_tracks"
         const val TABLE_FAVORITES = "favorites"
+        const val TABLE_OVERRIDES = "track_overrides"
     }
 }

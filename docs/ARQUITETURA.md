@@ -142,6 +142,17 @@ confirmou que a posição continua.
 - Android 8–10: `ContentResolver.delete` com `WRITE_EXTERNAL_STORAGE`.
 - Depois de excluir: `refresh()` relê o MediaStore e `cleanupMissing()` limpa as referências.
 
+## Renomear arquivo
+
+- `MediaRenamer` usa `MediaStore.createWriteRequest` (Android 11+) para obter o consentimento do
+  sistema antes de alterar `DISPLAY_NAME`; em Android 8–10 usa a permissão de escrita legada.
+- A extensão é separada por `FileName` e nunca editada pelo usuário.
+- O MediaStore ignora alterações diretas em `TITLE` de áudio (o título vem das tags). Por isso o
+  nome escolhido é salvo em `track_overrides(track_key, display_name)` e aplicado ao `Track` no
+  `MusicRepository`, sem tocar no arquivo de áudio novamente.
+- `track_key = volume:id` não muda ao renomear, então playlists e favoritos continuam válidos.
+- `cleanupMissing()` remove overrides de faixas que não existem mais.
+
 ## Atualizações e versionamento
 
 ### Versão automática (branch `Release`)

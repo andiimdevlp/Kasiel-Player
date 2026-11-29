@@ -1,9 +1,11 @@
 package com.kasiel.player.data.library
 
 import android.content.Context
+import com.kasiel.player.data.db.PlaylistDb
 import com.kasiel.player.data.model.MusicFolder
 import com.kasiel.player.data.model.Track
 import com.kasiel.player.data.prefs.AppPrefs
+import com.kasiel.player.data.rename.FileName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -23,6 +25,7 @@ import kotlinx.coroutines.withContext
 class MusicRepository(
     private val context: Context,
     private val prefs: AppPrefs,
+    private val playlistDb: PlaylistDb,
 ) {
 
     private val scanner = MediaStoreScanner(context)
@@ -76,7 +79,25 @@ class MusicRepository(
     suspend fun refresh(): Int = withContext(Dispatchers.IO) {
         _scanning.value = true
         try {
-            val tracks = scanner.scan()
+            val scanned = scanner.scan()
+            // O MediaStore mantém o TITLE antigo mesmo depois de renomear o arquivo
+            // (ele deriva das tags). O nome escolhido no app fica guardado localmente.
+            val overrides = playlistDb.trackOverrides()
+            val tracks = if (overrides.isEmpty()) {
+                scanned
+            } else {
+                scanned.map { track ->
+                    val chosenName = overrides[track.key]
+                    if (chosenName != null) {
+                        track.copy(
+                            displayName = chosenName,
+                            title = FileName.baseName(chosenName),
+                        )
+                    } else {
+                        track
+                    }
+                }
+            }
             if (tracks.isNotEmpty()) {
                 prefs.syncFolders(tracks.mapTo(HashSet()) { it.folderKey })
             }

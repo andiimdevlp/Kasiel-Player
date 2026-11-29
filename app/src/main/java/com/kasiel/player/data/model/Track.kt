@@ -24,6 +24,8 @@ data class Track(
     val dateAdded: Long,
     val trackNumber: Int,
     val year: Int,
+    /** Nome real do arquivo no armazenamento, incluindo a extensão. */
+    val displayName: String = "",
 ) {
     /** Chave estável usada pelo banco de playlists/favoritos. */
     val key: String get() = "$volume:$id"

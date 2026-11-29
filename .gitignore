@@ -29,3 +29,6 @@ Thumbs.db
 .qa/
 update-test-*.apk
 
+hs_err_pid*.log
+replay_pid*.log
+

@@ -157,6 +157,7 @@ fun TrackActionsSheet(
     onPlayNext: () -> Unit,
     onAddToQueue: () -> Unit,
     onAddToPlaylist: () -> Unit,
+    onRename: () -> Unit,
     onDownloadCover: () -> Unit,
     onToggleFavorite: () -> Unit,
     onDelete: () -> Unit,
@@ -187,6 +188,12 @@ fun TrackActionsSheet(
             if (isFavorite) "Remover das Favoritas" else "Adicionar às Favoritas",
             onToggleFavorite,
             tint = if (isFavorite) colors.accent else colors.textPrimary,
+        )
+        SheetAction(
+            KasielIcons.Edit,
+            "Renomear arquivo",
+            onRename,
+            subtitle = "Corrige o nome no aparelho; a extensão é mantida",
         )
         SheetAction(
             KasielIcons.CloudDownload,

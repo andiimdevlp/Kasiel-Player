@@ -54,6 +54,7 @@ import com.kasiel.player.ui.components.KasielIcons
 import com.kasiel.player.ui.components.KasielSnackbar
 import com.kasiel.player.ui.components.MiniPlayer
 import com.kasiel.player.ui.components.QueueSheet
+import com.kasiel.player.ui.components.RenameTrackSheet
 import com.kasiel.player.ui.components.StyleSheet
 import com.kasiel.player.ui.components.TrackActionsSheet
 import com.kasiel.player.ui.components.UpdateSheet
@@ -116,6 +117,8 @@ private fun MainScreen() {
     var showStyle by remember { mutableStateOf(false) }
     var showCreatePlaylist by remember { mutableStateOf(false) }
     var deleteKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var renameKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingRename by remember { mutableStateOf<PendingRename?>(null) }
     var pendingDeleteCount by remember { mutableStateOf(0) }
 
     val currentTab = AppTab.entries.firstOrNull { it.name == tab } ?: AppTab.Library
@@ -149,6 +152,30 @@ private fun MainScreen() {
             libraryVm.onDeleted(pendingDeleteCount)
         }
         pendingDeleteCount = 0
+    }
+
+    val renameLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult(),
+    ) { result ->
+        val pending = pendingRename
+        if (result.resultCode == Activity.RESULT_OK && pending != null) {
+            libraryVm.renameTrack(pending.trackKey, pending.displayName)
+        } else if (pending != null) {
+            libraryVm.showMessage("Renomeação cancelada.")
+        }
+        pendingRename = null
+    }
+
+    fun requestRename(track: Track, newDisplayName: String) {
+        if (container.mediaRenamer.usesSystemConsent) {
+            val sender = container.mediaRenamer.createWriteRequest(track)
+            if (sender != null) {
+                pendingRename = PendingRename(track.key, newDisplayName)
+                renameLauncher.launch(IntentSenderRequest.Builder(sender).build())
+                return
+            }
+        }
+        libraryVm.renameTrack(track.key, newDisplayName)
     }
 
     fun playTracks(track: Track, queue: List<Track>) {
@@ -410,6 +437,10 @@ private fun MainScreen() {
                 actionsKey = null
                 addToPlaylistKey = actionsTrack.key
             },
+            onRename = {
+                actionsKey = null
+                renameKey = actionsTrack.key
+            },
             onDownloadCover = {
                 libraryVm.downloadCover(actionsTrack)
                 actionsKey = null
@@ -439,6 +470,18 @@ private fun MainScreen() {
             onConfirm = {
                 deleteKey = null
                 requestDeletion(deleteTrack)
+            },
+        )
+    }
+
+    val renameTrack = libraryVm.trackByKey(renameKey)
+    if (renameTrack != null) {
+        RenameTrackSheet(
+            track = renameTrack,
+            onDismiss = { renameKey = null },
+            onRename = { newDisplayName ->
+                renameKey = null
+                requestRename(renameTrack, newDisplayName)
             },
         )
     }
@@ -518,3 +561,6 @@ private fun MainScreen() {
         )
     }
 }
+
+private data class PendingRename(val trackKey: String, val displayName: String)
+

@@ -101,6 +101,16 @@ class PlaylistDbTest {
     }
 
     @Test
+    fun trackOverridesPersistAndAreCleanedUp() {
+        db.setTrackOverride("k1", "New Name.mp3")
+        assertEquals("New Name.mp3", db.trackOverrides()["k1"])
+
+        db.setTrackOverride("gone", "Gone.mp3")
+        db.cleanupMissing(setOf("k1"))
+        assertEquals(setOf("k1"), db.trackOverrides().keys)
+    }
+
+    @Test
     fun cleanupMissingRemovesStaleReferences() {
         val playlist = db.createPlaylist("A")!!
         db.addTrack(playlist, "keep")

@@ -58,6 +58,7 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
 | **Capas automáticas** | Arte embutida primeiro, depois cache privado, depois iTunes Search API e Deezer. O app pontua título/artista e recusa resultados ruins. |
 | **Salvar sem parar o som** | O botão **Salvar** no player abre a folha de playlists sobre a música atual. Dá para criar uma playlist e adicionar a faixa sem interromper a reprodução. |
 | **Excluir com consentimento** | Remove o arquivo real pelo diálogo do Android (`MediaStore.createDeleteRequest`) e depois limpa as referências nas playlists. |
+| **Renomear arquivos errados** | Corrige o nome de um download direto no player. A extensão é preservada, o Android pede consentimento de escrita e a biblioteca mostra o novo nome na hora. |
 | **Atualizações no app** | Consulta o GitHub Releases uma vez por dia, mostra um aviso de nova versão e instala o APK só depois de verificar SHA-256, pacote e certificado de assinatura. |
 | **Tema escuro meia-noite** | Claro (`#F2F3F5` / cartões brancos) e escuro em cinza meia-noite (`#171A20`, cartões `#1F242C`) — não é preto puro. Segue o sistema ou a sua escolha. |
 | **Visualizador FFT sem microfone** | Um `TeeAudioProcessor` copia o áudio que já está tocando e desenha um espectro radial de 32 bandas. Nada de `RECORD_AUDIO`. |
@@ -86,6 +87,11 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
     <td align="center"><img src="design/screens/16-update-banner.png" width="300" alt="Banner de atualização na biblioteca"><br><sub><b>Atualização</b> · banner</sub></td>
     <td align="center"><img src="design/screens/17-update-sheet.png" width="300" alt="Folha de atualização com notas e download verificado"><br><sub><b>Atualização</b> · download verificado</sub></td>
     <td align="center"><img src="design/screens/18-updates-settings.png" width="300" alt="Seção de atualizações nos Ajustes"><br><sub><b>Atualizações</b> · ajustes</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="design/screens/19-rename-action.png" width="300" alt="Ação de renomear no menu da faixa"><br><sub><b>Renomear</b> · menu</sub></td>
+    <td align="center"><img src="design/screens/20-rename-dialog.png" width="300" alt="Diálogo de renomear preservando a extensão"><br><sub><b>Renomear</b> · nome do arquivo</sub></td>
+    <td align="center"><img src="design/screens/21-rename-result.png" width="300" alt="Biblioteca com a faixa renomeada"><br><sub><b>Renomear</b> · biblioteca atualizada</sub></td>
   </tr>
 </table>
 
@@ -192,8 +198,8 @@ git clone https://github.com/andiimdevlp/Kasiel-Player.git
 cd Kasiel-Player
 
 ./gradlew :app:assembleDebug              # APK de debug
-./gradlew :app:testDebugUnitTest          # 51 testes JVM
-./gradlew :app:connectedDebugAndroidTest  # 8 testes instrumentados
+./gradlew :app:testDebugUnitTest          # 59 testes JVM
+./gradlew :app:connectedDebugAndroidTest  # 9 testes instrumentados
 ./gradlew :app:assembleRelease            # APK de release com R8
 ```
 
@@ -253,9 +259,10 @@ O workflow exige quatro secrets do repositório (nunca versionados, nunca impres
 | `WaveFingerprintTest` | 4 | assinatura visual determinística |
 | `VersionTest` | 6 | comparação de versões para atualização |
 | `UpdateParserTest` | 7 | JSON do release, confiança de URL, checksum |
-| `PlaylistDbTest` *(instrumentado)* | 8 | **sem duplicatas**, schema sem arquivo, cascata, favoritos |
+| `FileNameTest` | 8 | validação de nome, preservação da extensão |
+| `PlaylistDbTest` *(instrumentado)* | 9 | **sem duplicatas**, schema sem arquivo, cascata, favoritos, overrides, limpeza |
 
-**51 testes unitários + 8 instrumentados.** A suíte instrumentada passa em emulador Android 13 e
+**59 testes unitários + 9 instrumentados.** A suíte instrumentada passa em emulador Android 13 e
 em um Galaxy S25 FE com Android 17.
 
 ## Privacidade
@@ -289,12 +296,12 @@ Matriz completa de permissões: [`docs/PERMISSOES.md`](docs/PERMISSOES.md).
 Kasiel-Player/
 ├── app/
 │   ├── src/main/java/com/kasiel/player/
-│   │   ├── data/       # MediaStore, pastas, SQLite, capas, exclusão, updates
+│   │   ├── data/       # MediaStore, pastas, SQLite, capas, exclusão, renomeação, updates
 │   │   ├── playback/   # serviço, MediaController, FFT
 │   │   ├── ui/         # tema, componentes, telas, viewmodels
 │   │   └── util/       # formatação, similaridade, fingerprint
-│   ├── src/test/       # 51 testes unitários
-│   └── src/androidTest/# 8 testes instrumentados
+│   ├── src/test/       # 59 testes unitários
+│   └── src/androidTest/# 9 testes instrumentados
 ├── design/             # mockup original + capturas
 ├── dist/               # APK inicial assinado + SHA256
 ├── docs/               # banner, arquitetura, permissões
