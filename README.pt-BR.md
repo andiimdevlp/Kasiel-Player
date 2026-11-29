@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/andiimdevlp/Kasiel-Player/raw/main/dist/kasiel-player-1.0.0.apk">
+  <a href="https://github.com/andiimdevlp/Kasiel-Player/releases/latest">
     <img src="https://img.shields.io/badge/Baixar-APK%20%C2%B7%202%2C5%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK">
   </a>
   <a href="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml">
@@ -56,6 +56,7 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
 | **Capas automáticas** | Arte embutida primeiro, depois cache privado, depois iTunes Search API e Deezer. O app pontua título/artista e recusa resultados ruins. |
 | **Salvar sem parar o som** | O botão **Salvar** no player abre a folha de playlists sobre a música atual. Dá para criar uma playlist e adicionar a faixa sem interromper a reprodução. |
 | **Excluir com consentimento** | Remove o arquivo real pelo diálogo do Android (`MediaStore.createDeleteRequest`) e depois limpa as referências nas playlists. |
+| **Atualizações no app** | Consulta o GitHub Releases uma vez por dia, mostra um aviso de nova versão e instala o APK só depois de verificar SHA-256, pacote e certificado de assinatura. |
 | **Tema escuro meia-noite** | Claro (`#F2F3F5` / cartões brancos) e escuro em cinza meia-noite (`#171A20`, cartões `#1F242C`) — não é preto puro. Segue o sistema ou a sua escolha. |
 | **Visualizador FFT sem microfone** | Um `TeeAudioProcessor` copia o áudio que já está tocando e desenha um espectro radial de 32 bandas. Nada de `RECORD_AUDIO`. |
 | **Reprodução em segundo plano** | Serviço MediaSession com notificação, tela de bloqueio, Bluetooth, fila, aleatório e repetição. |
@@ -85,15 +86,15 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
 
 **Android 8.0 (API 26) ou superior.**
 
-1. Baixe [`dist/kasiel-player-1.0.0.apk`](dist/kasiel-player-1.0.0.apk) — builds da CI também
-   ficam em [Releases](https://github.com/andiimdevlp/Kasiel-Player/releases).
+1. Baixe o APK assinado mais recente em [**Releases**](https://github.com/andiimdevlp/Kasiel-Player/releases/latest)
+   ou o build inicial em [`dist/kasiel-player-1.0.0.apk`](dist/kasiel-player-1.0.0.apk).
 2. Permita a instalação pelo navegador ou gerenciador de arquivos quando o Android pedir.
 3. Abra o app e conceda acesso a músicas e áudio.
 
 Ou instale via ADB:
 
 ```bash
-adb install -r dist/kasiel-player-1.0.0.apk
+adb install -r Kasiel-Player-<versão>.apk
 ```
 
 Confira o download:
@@ -102,9 +103,26 @@ Confira o download:
 cd dist && sha256sum -c SHA256SUMS.txt
 ```
 
-> O APK em `dist/` é assinado com uma chave de teste local para a comunidade instalar direto.
-> Não é uma publicação da Play Store. Builds a partir do código usam a keystore de debug quando
-> nenhuma keystore de release está configurada.
+> APKs publicados a partir da branch `Release` são assinados com a chave de release do projeto e
+> atualizam uns aos outros no lugar. Builds de forks sem os secrets de assinatura usam a keystore de
+> debug.
+
+## Atualizações automáticas
+
+A cada abertura (no máximo uma vez por dia), o app consulta o release mais recente no GitHub:
+
+1. Compara a versão do release com a instalada.
+2. Mostra um banner e uma notificação quando existe uma versão nova.
+3. Em **Baixar e instalar**, baixa o APK e verifica:
+   - o SHA-256 publicado no `SHA256SUMS.txt` do release;
+   - se o APK pertence ao pacote `com.kasiel.player`;
+   - se o `versionCode` é maior que o instalado;
+   - se foi assinado com o **mesmo certificado** do app instalado.
+4. Abre o instalador do Android. Também é possível verificar manualmente em
+   **Ajustes → Atualizações**.
+
+Nada é instalado silenciosamente: o Android sempre mostra a tela de confirmação. Downloads ficam
+limitados a hosts HTTPS do GitHub e são descartados se qualquer verificação falhar.
 
 ## A promessa de não duplicar
 
@@ -112,7 +130,7 @@ Esta é a decisão central do Kasiel Player:
 
 ```
 playlist_tracks(playlist_id, track_key, added_at)
-                                   â””â”€â”€ "external_primary:12345"  (volume:id)
+                                   └── "external_primary:12345"  (volume:id)
 ```
 
 - `track_key` é uma **referência lógica** a uma linha do `MediaStore`.
@@ -148,7 +166,7 @@ flowchart LR
   atualizada quando a capa chega.
 - **Reprodução** — `MediaSessionService` controla o ExoPlayer; a UI conversa por `MediaController`.
 - **Visualizador** — `TeeAudioProcessor` copia buffers PCM → FFT radix-2 → 32 bandas log →
-  `VisualizerBus` â†’ Canvas do Compose.
+  `VisualizerBus` → Canvas do Compose.
 
 Detalhes em [arquitetura](docs/ARQUITETURA.md) e [permissões e privacidade](docs/PERMISSOES.md).
 
@@ -165,7 +183,7 @@ git clone https://github.com/andiimdevlp/Kasiel-Player.git
 cd Kasiel-Player
 
 ./gradlew :app:assembleDebug              # APK de debug
-./gradlew :app:testDebugUnitTest          # 38 testes JVM
+./gradlew :app:testDebugUnitTest          # 51 testes JVM
 ./gradlew :app:connectedDebugAndroidTest  # 8 testes instrumentados
 ./gradlew :app:assembleRelease            # APK de release com R8
 ```
@@ -189,6 +207,30 @@ Ou use `KASIEL_STORE_FILE`, `KASIEL_STORE_PASSWORD`, `KASIEL_KEY_ALIAS`,
 instalável — útil para forks e CI. Veja
 [`keystore.properties.example`](keystore.properties.example).
 
+### Branches e versões automáticas
+
+| Branch | Papel | O que a CI faz |
+| --- | --- | --- |
+| `main` | Desenvolvimento | Testes + APK de debug como artefato. **Nunca publica release.** |
+| `Release` | Linha de release | A cada push: testa, assina, cria a tag `v1.0.<run_number>`, publica o GitHub Release e alimenta o verificador de atualizações do app. |
+
+A versão é injetada no build:
+
+```bash
+./gradlew :app:assembleRelease -PkasielVersionName=1.0.123 -PkasielVersionCode=123
+```
+
+`versionName` vira `1.0.123`, `versionCode` vira `123` e o workflow marca o commit como
+`v1.0.123`. O app compara essa tag com o próprio `BuildConfig.VERSION_NAME` para decidir se há
+atualização. Mantenedores: veja [`RELEASING.md`](RELEASING.md).
+
+O workflow exige quatro secrets do repositório (nunca versionados, nunca impressos):
+
+- `KASIEL_KEYSTORE_BASE64`
+- `KASIEL_STORE_PASSWORD`
+- `KASIEL_KEY_ALIAS`
+- `KASIEL_KEY_PASSWORD`
+
 ## Testes
 
 | Suíte | Testes | Cobertura |
@@ -200,39 +242,55 @@ instalável — útil para forks e CI. Veja
 | `FormatTest` | 6 | duração, tamanho, plural |
 | `TextMatchTest` | 6 | normalização, acentos, similaridade |
 | `WaveFingerprintTest` | 4 | assinatura visual determinística |
+| `VersionTest` | 6 | comparação de versões para atualização |
+| `UpdateParserTest` | 7 | JSON do release, confiança de URL, checksum |
 | `PlaylistDbTest` *(instrumentado)* | 8 | **sem duplicatas**, schema sem arquivo, cascata, favoritos |
 
-**38 testes unitários + 8 instrumentados.** A suíte instrumentada passa em emulador Android 13 e
+**51 testes unitários + 8 instrumentados.** A suíte instrumentada passa em emulador Android 13 e
 em um Galaxy S25 FE com Android 17.
 
 ## Privacidade
 
 - Sem conta, telemetria, anúncios ou SDK de analytics.
 - A rede é usada **somente** para buscar capas (título, artista e álbum em texto para
-  iTunes/Deezer). O áudio nunca sai do aparelho.
+  iTunes/Deezer) e para consultar/baixar atualizações do GitHub Releases. O áudio nunca sai do
+  aparelho.
 - Sem `MANAGE_EXTERNAL_STORAGE` e sem `RECORD_AUDIO`.
+- `REQUEST_INSTALL_PACKAGES` serve apenas para abrir o instalador do Android com o APK de
+  atualização já verificado.
 - Playlists são poucos KB de SQLite no armazenamento privado do app.
 - `allowBackup=false`: preferências e playlists não sobem para o backup do Google.
 
 Matriz completa de permissões: [`docs/PERMISSOES.md`](docs/PERMISSOES.md).
 
+## Segurança
+
+- APKs de release são assinados com uma chave RSA-4096 guardada apenas nos secrets criptografados
+  do GitHub Actions. Nenhuma keystore, senha ou token existe no repositório ou no histórico.
+- Toda atualização é verificada antes de instalar: hosts HTTPS do GitHub, SHA-256 do
+  `SHA256SUMS.txt`, nome do pacote, `versionCode` maior e **mesmo certificado** do app.
+- A CI usa o menor privilégio (`contents: read`); o release usa `contents: write`; os checkouts não
+  persistem credenciais.
+- Secrets são mascarados pelo GitHub Actions e nunca ecoados pelo workflow.
+- Para reportar uma vulnerabilidade, veja [`SECURITY.md`](SECURITY.md).
+
 ## Estrutura
 
 ```
 Kasiel-Player/
-â”œâ”€â”€ app/
-â”‚   â”œâ”€â”€ src/main/java/com/kasiel/player/
-│   │   ├── data/       # MediaStore, pastas, SQLite, capas, exclusão
+├── app/
+│   ├── src/main/java/com/kasiel/player/
+│   │   ├── data/       # MediaStore, pastas, SQLite, capas, exclusão, updates
 │   │   ├── playback/   # serviço, MediaController, FFT
-â”‚   â”‚   â”œâ”€â”€ ui/         # tema, componentes, telas, viewmodels
+│   │   ├── ui/         # tema, componentes, telas, viewmodels
 │   │   └── util/       # formatação, similaridade, fingerprint
-│   ├── src/test/       # 38 testes unitários
-â”‚   â””â”€â”€ src/androidTest/# 8 testes instrumentados
-â”œâ”€â”€ design/             # mockup original + capturas
-â”œâ”€â”€ dist/               # APK assinado + SHA256
+│   ├── src/test/       # 51 testes unitários
+│   └── src/androidTest/# 8 testes instrumentados
+├── design/             # mockup original + capturas
+├── dist/               # APK inicial assinado + SHA256
 ├── docs/               # banner, arquitetura, permissões
-â”œâ”€â”€ tools/              # gerador de assets de marca
-â””â”€â”€ .github/workflows/  # CI e release
+├── tools/              # gerador de assets de marca
+└── .github/workflows/  # CI e automação da branch Release
 ```
 
 ## Roadmap

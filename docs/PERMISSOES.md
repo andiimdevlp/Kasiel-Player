@@ -14,7 +14,8 @@ requisição de rede é a busca de capas.
 | `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | manter o áudio tocando em segundo plano | automática |
 | `WAKE_LOCK` | não parar a reprodução com a tela apagada | automática |
 | `MODIFY_AUDIO_SETTINGS` | foco/roteamento de áudio | automática |
-| `INTERNET`, `ACCESS_NETWORK_STATE` | baixar capas | automática |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | baixar capas e consultar/baixar atualizações | automática |
+| `REQUEST_INSTALL_PACKAGES` | abrir o instalador do Android para um APK de atualização já verificado | quando o usuário toca em “Baixar e instalar” |
 
 ### O que NÃO é pedido
 
@@ -45,6 +46,21 @@ Android.
 
 Desmarcar uma pasta **não apaga nada**: apenas tira as faixas da lista. O arquivo continua no
 aparelho e pode voltar a aparecer se a pasta for marcada de novo.
+
+## Atualizações
+
+- O app consulta `api.github.com` no máximo uma vez por dia para ver a última release.
+- Envia apenas o `User-Agent` do app; nenhum identificador de usuário ou dado de áudio.
+- O APK é baixado somente de hosts HTTPS do GitHub (`github.com` e `*.githubusercontent.com`).
+- Antes de abrir o instalador, o app confere:
+  - SHA-256 publicado no `SHA256SUMS.txt` da release;
+  - pacote `com.kasiel.player`;
+  - `versionCode` maior que o instalado;
+  - mesmo certificado de assinatura do app instalado.
+- `REQUEST_INSTALL_PACKAGES` só é usada para abrir a tela de instalação do Android. O sistema
+  sempre pede confirmação e, na primeira vez, o usuário precisa permitir “instalar apps
+  desconhecidos” para o Kasiel Player.
+- Nada é instalado silenciosamente nem em segundo plano.
 
 ## Capas
 

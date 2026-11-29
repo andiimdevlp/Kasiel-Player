@@ -142,6 +142,42 @@ confirmou que a posição continua.
 - Android 8–10: `ContentResolver.delete` com `WRITE_EXTERNAL_STORAGE`.
 - Depois de excluir: `refresh()` relê o MediaStore e `cleanupMissing()` limpa as referências.
 
+## Atualizações e versionamento
+
+### Versão automática (branch `Release`)
+
+- `main` é desenvolvimento: a CI roda testes e publica apenas um APK de debug como artefato.
+- Cada push na branch `Release` executa `.github/workflows/release.yml`:
+  - `versionName = 1.0.<github.run_number>` e `versionCode = <github.run_number>`;
+  - build assinado com a keystore de release (secrets do GitHub);
+  - verificação do fingerprint do certificado;
+  - tag `v1.0.<run>` e GitHub Release com `Kasiel-Player-*.apk` + `SHA256SUMS.txt`.
+- O Gradle recebe a versão por `-PkasielVersionName` / `-PkasielVersionCode`; sem esses
+  parâmetros, builds locais usam `1.0.0` / `1`.
+
+### Verificador no app
+
+`UpdateApi` consulta `GET /repos/andiimdevlp/Kasiel-Player/releases/latest` (JSON pequeno, sem
+token) e `UpdateParser` extrai versão, notas e assets. A checagem automática roda no máximo uma vez
+por dia em builds de release e é silenciosa em caso de erro; a manual mostra mensagem.
+
+`UpdateViewModel` compara a tag com `BuildConfig.VERSION_NAME`, publica um banner na biblioteca,
+uma seção em Ajustes e uma notificação (uma vez por versão). O download só acontece por ação do
+usuário.
+
+`UpdateDownloader` então:
+
+1. valida cada URL e cada redirecionamento (HTTPS, hosts do GitHub);
+2. baixa para `cacheDir/updates` com limite de 50 MB;
+3. confere o SHA-256 do `SHA256SUMS.txt`;
+4. abre o APK com `PackageManager.getPackageArchiveInfo`, exige o mesmo pacote, `versionCode`
+   maior e o mesmo certificado do app instalado;
+5. entrega o arquivo ao `UpdateInstaller`, que usa `FileProvider` + `ACTION_VIEW` e o diálogo de
+   instalação do Android (`REQUEST_INSTALL_PACKAGES`).
+
+Se qualquer etapa falhar, o APK é apagado e nada é instalado. O certificado é comparado por
+SHA-256 do signer (`apkContentsSigners` na API 28+, `signatures` nas anteriores).
+
 ## UI
 
 - Navegação própria por estado (sem `navigation-compose`): 4 abas + detalhe de playlist +

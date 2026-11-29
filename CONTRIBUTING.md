@@ -42,6 +42,16 @@ Run the checks before opening a PR:
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
+## Branches and releases
+
+- Open pull requests against **`main`**. CI runs unit tests and builds a debug APK; nothing is
+  published from `main`.
+- **`Release`** is the release line. Maintainers merge `main` into `Release`; a push there triggers
+  the signed release workflow and publishes `1.0.<run_number>`.
+- Do not push release tags manually and do not edit `dist/` unless you are cutting an initial
+  release.
+- See [`RELEASING.md`](RELEASING.md) for the full process and the required signing secrets.
+
 ## Project conventions
 
 - **Kotlin + Jetpack Compose**, single module, no dependency injection framework.
@@ -50,6 +60,9 @@ Run the checks before opening a PR:
 - **Never copy audio files.** Playlists store `track_key` references only. Any change that writes
   media files is a design regression.
 - **No `MANAGE_EXTERNAL_STORAGE` and no `RECORD_AUDIO`.**
+- Update-related changes must keep the security checks: HTTPS GitHub hosts, SHA-256 verification,
+  package/versionCode validation and signer-certificate match. Never add a path that installs an
+  APK without them.
 - Code comments are in Portuguese; English is welcome in new code. Public docs are bilingual.
 - Follow the existing package layout: `data/`, `playback/`, `ui/`, `util/`.
 - Keep user-visible strings in Portuguese for now (i18n is on the roadmap), but make them easy to

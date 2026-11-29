@@ -18,6 +18,12 @@ fun signingProperty(key: String, environment: String): String? =
     keystoreProperties.getProperty(key)?.takeIf { it.isNotBlank() }
         ?: System.getenv(environment)?.takeIf { it.isNotBlank() }
 
+// Version is injected by the Release branch workflow:
+//   -PkasielVersionName=1.0.<run> -PkasielVersionCode=<run>
+// Local builds keep a stable 1.0.0 / code 1.
+val appVersionName = providers.gradleProperty("kasielVersionName").orNull ?: "1.0.0"
+val appVersionCode = providers.gradleProperty("kasielVersionCode").orNull?.toIntOrNull() ?: 1
+
 android {
     namespace = "com.kasiel.player"
     compileSdk = 37
@@ -27,8 +33,14 @@ android {
         applicationId = "com.kasiel.player"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
+        buildConfigField("String", "GITHUB_REPO", "\"andiimdevlp/Kasiel-Player\"")
+        buildConfigField(
+            "String",
+            "GITHUB_RELEASES_API",
+            "\"https://api.github.com/repos/andiimdevlp/Kasiel-Player/releases\"",
+        )
     }
 
     signingConfigs {
@@ -115,6 +127,7 @@ dependencies {
     implementation("androidx.media3:media3-session:1.11.1")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test:core-ktx:1.7.0")

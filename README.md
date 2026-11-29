@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/andiimdevlp/Kasiel-Player/raw/main/dist/kasiel-player-1.0.0.apk">
+  <a href="https://github.com/andiimdevlp/Kasiel-Player/releases/latest">
     <img src="https://img.shields.io/badge/Download-APK%20%C2%B7%202.5%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Download APK">
   </a>
   <a href="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml">
@@ -56,6 +56,7 @@ It is a player for people who already own their music.
 | **Covers, automatically** | Embedded artwork first, then a private cache, then the iTunes Search API and Deezer. Scores title/artist matches and rejects bad results. |
 | **Save while it plays** | The **Save** button on the player opens the playlist sheet over the current song. Create a playlist and add the track without interrupting playback. |
 | **Delete with consent** | Removes the real audio file through Android's delete-request dialog (`MediaStore.createDeleteRequest`), then cleans up playlist references. |
+| **In-app updates** | Checks GitHub Releases once a day, shows a version banner and installs the new APK only after verifying its SHA-256, package name and signer certificate. |
 | **Midnight dark theme** | Light (`#F2F3F5` / white cards) and a true midnight-gray dark theme (`#171A20`, cards `#1F242C`) — not pure black. Follows the system or your choice. |
 | **FFT visualizer, no microphone** | Taps the audio pipeline with a `TeeAudioProcessor` to draw a live 32-band radial spectrum. No `RECORD_AUDIO` permission. |
 | **Background playback** | MediaSession service with notification, lock-screen and Bluetooth controls, queue, shuffle and repeat. |
@@ -85,15 +86,15 @@ It is a player for people who already own their music.
 
 **Android 8.0 (API 26) or newer.**
 
-1. Download [`dist/kasiel-player-1.0.0.apk`](dist/kasiel-player-1.0.0.apk) — CI builds are also
-   available in [Releases](https://github.com/andiimdevlp/Kasiel-Player/releases).
+1. Download the latest signed APK from [**Releases**](https://github.com/andiimdevlp/Kasiel-Player/releases/latest)
+   or the initial build in [`dist/kasiel-player-1.0.0.apk`](dist/kasiel-player-1.0.0.apk).
 2. Allow installation from your browser/file manager when Android asks.
 3. Open the app and grant access to music and audio.
 
 Or install over ADB:
 
 ```bash
-adb install -r dist/kasiel-player-1.0.0.apk
+adb install -r Kasiel-Player-<version>.apk
 ```
 
 Verify the download:
@@ -102,9 +103,25 @@ Verify the download:
 cd dist && sha256sum -c SHA256SUMS.txt
 ```
 
-> The APK in `dist/` is signed with a local test key so the community can install it directly.
-> It is **not** a Play Store release. Builds from source use the debug keystore when no release
-> keystore is configured.
+> APKs published from the `Release` branch are signed with the project release key and can update
+> each other in place. Builds from forks without signing secrets fall back to the debug keystore.
+> This is **not** a Play Store release.
+
+## Automatic updates
+
+On every launch (at most once a day) the app asks GitHub for the latest release:
+
+1. Compares the release version with the installed one.
+2. Shows a banner and a system notification when a newer version exists.
+3. On **Baixar e instalar**, downloads the APK and checks:
+   - the SHA-256 from the release's `SHA256SUMS.txt`;
+   - that the APK belongs to `com.kasiel.player`;
+   - that it is newer than the installed `versionCode`;
+   - that it is signed with the **same certificate** as the installed app.
+4. Opens Android's package installer. You can also check manually in **Ajustes → Atualizações**.
+
+Nothing is installed silently: Android always shows its confirmation screen. Downloads are limited
+to GitHub HTTPS hosts and discarded if any check fails.
 
 ## The no-duplicate promise
 
@@ -112,7 +129,7 @@ This is the core design decision of Kasiel Player:
 
 ```
 playlist_tracks(playlist_id, track_key, added_at)
-                                   â””â”€â”€ "external_primary:12345"  (volume:id)
+                                   └── "external_primary:12345"  (volume:id)
 ```
 
 - `track_key` is a **logical reference** to a `MediaStore` row.
@@ -148,7 +165,7 @@ flowchart LR
   notification artwork is updated when a cover arrives.
 - **Playback** — a `MediaSessionService` owns ExoPlayer; the UI talks to it through `MediaController`.
 - **Visualizer** — `TeeAudioProcessor` copies PCM buffers → radix-2 FFT → 32 log bands →
-  `VisualizerBus` â†’ Compose Canvas.
+  `VisualizerBus` → Compose Canvas.
 
 Deep dives (in Portuguese): [architecture](docs/ARQUITETURA.md) ·
 [permissions & privacy](docs/PERMISSOES.md).
@@ -166,7 +183,7 @@ git clone https://github.com/andiimdevlp/Kasiel-Player.git
 cd Kasiel-Player
 
 ./gradlew :app:assembleDebug          # debug APK
-./gradlew :app:testDebugUnitTest      # 38 JVM tests
+./gradlew :app:testDebugUnitTest      # 51 JVM tests
 ./gradlew :app:connectedDebugAndroidTest  # 8 instrumented tests
 ./gradlew :app:assembleRelease        # minified release APK
 ```
@@ -189,6 +206,30 @@ Or use `KASIEL_STORE_FILE`, `KASIEL_STORE_PASSWORD`, `KASIEL_KEY_ALIAS`,
 installable, which is handy for forks and CI. See
 [`keystore.properties.example`](keystore.properties.example).
 
+### Branching and automatic versions
+
+| Branch | Purpose | What CI does |
+| --- | --- | --- |
+| `main` | Ongoing development | Unit tests + debug APK artifact. **Never publishes a release.** |
+| `Release` | Release line | On every push: builds, tests, signs, creates tag `v1.0.<run_number>`, publishes the GitHub Release and the update feed consumed by the app. |
+
+The version is injected at build time:
+
+```bash
+./gradlew :app:assembleRelease -PkasielVersionName=1.0.123 -PkasielVersionCode=123
+```
+
+`versionName` becomes `1.0.123`, `versionCode` becomes `123`, and the Release workflow tags the
+commit as `v1.0.123`. The app compares that tag with its own `BuildConfig.VERSION_NAME` to decide
+whether an update exists. Maintainers: see [`RELEASING.md`](RELEASING.md).
+
+The workflow requires four repository secrets (never committed, never printed):
+
+- `KASIEL_KEYSTORE_BASE64`
+- `KASIEL_STORE_PASSWORD`
+- `KASIEL_KEY_ALIAS`
+- `KASIEL_KEY_PASSWORD`
+
 ## Testing
 
 | Suite | Tests | What it covers |
@@ -200,39 +241,53 @@ installable, which is handy for forks and CI. See
 | `FormatTest` | 6 | durations, sizes, pluralization |
 | `TextMatchTest` | 6 | normalization, accents, similarity |
 | `WaveFingerprintTest` | 4 | deterministic artwork signature |
+| `VersionTest` | 6 | version parsing/comparison for updates |
+| `UpdateParserTest` | 7 | release JSON, asset trust, checksum parsing |
 | `PlaylistDbTest` *(instrumented)* | 8 | **no duplicates**, schema without file columns, cascade, favorites, cleanup |
 
-**38 unit tests + 8 instrumented tests.** The instrumented suite passes on an Android 13 emulator
+**51 unit tests + 8 instrumented tests.** The instrumented suite passes on an Android 13 emulator
 and on a Galaxy S25 FE running Android 17.
 
 ## Privacy
 
 - No account, no telemetry, no ads, no analytics SDK.
-- The network is used **only** to fetch cover art (title, artist and album text to iTunes/Deezer).
-  Audio never leaves the device.
+- The network is used **only** to fetch cover art (title, artist and album text to iTunes/Deezer)
+  and to check/download updates from GitHub Releases. Audio never leaves the device.
 - No `MANAGE_EXTERNAL_STORAGE` and no `RECORD_AUDIO`.
+- `REQUEST_INSTALL_PACKAGES` is used only to open Android's installer for a verified update APK.
 - Playlists are a few KB of SQLite in the app's private storage.
 - `allowBackup=false`: preferences and playlists are not uploaded to Google backup.
 
 Full permission matrix: [`docs/PERMISSOES.md`](docs/PERMISSOES.md).
 
+## Security
+
+- Release APKs are signed with a dedicated RSA-4096 key stored only as encrypted GitHub Actions
+  secrets. No keystore, password or token exists in the repository or in its history.
+- Every update is verified before installation: HTTPS GitHub hosts, SHA-256 from
+  `SHA256SUMS.txt`, package name, higher `versionCode` and **same signer certificate**.
+- CI uses least privilege (`contents: read`), releases use `contents: write`, and checkouts do not
+  persist credentials.
+- Secrets are masked by GitHub Actions and never echoed by the workflow.
+- To report a vulnerability, see [`SECURITY.md`](SECURITY.md).
+
 ## Project layout
 
 ```
 Kasiel-Player/
-â”œâ”€â”€ app/
-â”‚   â”œâ”€â”€ src/main/java/com/kasiel/player/
-â”‚   â”‚   â”œâ”€â”€ data/       # MediaStore, folders, SQLite, covers, deletion
-â”‚   â”‚   â”œâ”€â”€ playback/   # service, MediaController, FFT
-â”‚   â”‚   â”œâ”€â”€ ui/         # theme, components, screens, viewmodels
-â”‚   â”‚   â””â”€â”€ util/       # formatting, matching, visual fingerprint
-â”‚   â”œâ”€â”€ src/test/       # 38 unit tests
-â”‚   â””â”€â”€ src/androidTest/# 8 instrumented tests
-â”œâ”€â”€ design/             # original mockup + app screenshots
-â”œâ”€â”€ dist/               # signed APK + SHA256
-â”œâ”€â”€ docs/               # banner, architecture, permissions
-â”œâ”€â”€ tools/              # brand asset generator
-â””â”€â”€ .github/workflows/  # CI and release automation
+├── app/
+│   ├── src/main/java/com/kasiel/player/
+│   │   ├── data/       # MediaStore, folders, SQLite, covers, deletion, updates
+│   │   ├── playback/   # service, MediaController, FFT
+│   │   ├── ui/         # theme, components, screens, viewmodels
+│   │   └── util/       # formatting, matching, visual fingerprint
+│   ├── src/test/       # 51 unit tests
+│   └── src/androidTest/# 8 instrumented tests
+├── design/             # original mockup + app screenshots
+├── dist/               # initial signed APK + SHA256
+├── docs/               # banner, architecture, permissions
+├── tools/              # brand asset generator
+└── .github/workflows/  # CI and Release branch automation
 ```
 
 ## Roadmap

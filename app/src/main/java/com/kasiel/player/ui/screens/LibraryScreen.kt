@@ -54,6 +54,7 @@ import com.kasiel.player.ui.components.FilterPill
 import com.kasiel.player.ui.components.KasielIconButton
 import com.kasiel.player.ui.components.KasielIcons
 import com.kasiel.player.ui.components.TrackRow
+import com.kasiel.player.ui.components.UpdateBanner
 import com.kasiel.player.ui.components.rememberCoverBitmap
 import com.kasiel.player.ui.theme.KasielDimens
 import com.kasiel.player.ui.theme.KasielTheme
@@ -72,6 +73,9 @@ fun LibraryScreen(
     onRefresh: () -> Unit,
     onRequestPermission: () -> Unit,
     onOpenFolders: () -> Unit,
+    updateVersion: String?,
+    onUpdateClick: () -> Unit,
+    onDismissUpdate: () -> Unit,
 ) {
     val colors = KasielTheme.colors
     var searchOpen by rememberSaveable { mutableStateOf(false) }
@@ -254,6 +258,15 @@ fun LibraryScreen(
                     )
                 }
             }
+        }
+
+        if (updateVersion != null) {
+            UpdateBanner(
+                version = updateVersion,
+                onOpen = onUpdateClick,
+                onDismiss = onDismissUpdate,
+                modifier = Modifier.padding(horizontal = KasielDimens.screenPadding, vertical = 6.dp),
+            )
         }
 
         Box(Modifier.weight(1f).fillMaxWidth()) {

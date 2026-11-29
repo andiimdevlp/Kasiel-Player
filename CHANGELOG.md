@@ -7,6 +7,23 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- In-app update checker for GitHub Releases: daily check, library banner, Settings section and a
+  once-per-version notification.
+- Verified update download: HTTPS GitHub hosts only, SHA-256 from `SHA256SUMS.txt`, package name,
+  higher `versionCode` and signer-certificate match before opening the Android installer.
+- Automatic versioning from the `Release` branch: `1.0.<run_number>` and `versionCode`, signed APK,
+  tag and GitHub Release created by CI.
+- Unit tests for version comparison, release JSON parsing, download URL trust and checksum parsing.
+- `SECURITY.md`, `RELEASING.md` and Dependabot configuration.
+
+### Changed
+
+- Release signing material now lives only in encrypted GitHub Actions secrets; the build falls back
+  to debug signing when no keystore is configured.
+- `main` no longer publishes releases; only the `Release` branch does.
+
 ### Planned
 
 - Lyrics, equalizer, SAF folder picker, widget, translations.

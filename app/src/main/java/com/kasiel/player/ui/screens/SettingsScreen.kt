@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -38,8 +39,11 @@ import com.kasiel.player.ui.components.SectionTitle
 import com.kasiel.player.ui.components.SegmentedControl
 import com.kasiel.player.ui.components.SettingsClickRow
 import com.kasiel.player.ui.components.SettingsSwitchRow
+import com.kasiel.player.ui.components.UpdateStatusLine
 import com.kasiel.player.ui.theme.KasielDimens
 import com.kasiel.player.ui.theme.KasielTheme
+import com.kasiel.player.ui.update.UpdateDownloadUi
+import com.kasiel.player.ui.update.UpdateUiState
 import com.kasiel.player.util.formatBytes
 import com.kasiel.player.util.formatCount
 
@@ -52,6 +56,7 @@ fun SettingsScreen(
     coverBytes: Long,
     coverTask: CoverTaskState,
     notificationsGranted: Boolean,
+    updateState: UpdateUiState,
     contentPadding: PaddingValues,
     onThemeChange: (ThemeMode) -> Unit,
     onVisualizerClick: () -> Unit,
@@ -62,6 +67,9 @@ fun SettingsScreen(
     onClearCovers: () -> Unit,
     onRequestPermission: () -> Unit,
     onRequestNotifications: () -> Unit,
+    onCheckUpdates: () -> Unit,
+    onDownloadUpdate: () -> Unit,
+    onOpenUpdateSheet: () -> Unit,
 ) {
     val colors = KasielTheme.colors
     val libraryBytes = state.folders.sumOf { it.totalBytes }
@@ -216,6 +224,87 @@ fun SettingsScreen(
                     "o Kasiel Player não pede “acesso a todos os arquivos”.",
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.textSecondary,
+            )
+        }
+
+        Spacer(Modifier.height(20.dp))
+        SectionTitle("Atualizações")
+        Spacer(Modifier.height(8.dp))
+        KasielCard {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "Versão instalada",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary,
+                    )
+                    Text(
+                        updateState.currentVersion,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = colors.textPrimary,
+                    )
+                }
+                if (updateState.checking) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp,
+                        color = colors.accent,
+                    )
+                } else {
+                    UpdateStatusLine(
+                        availableVersion = updateState.available?.version,
+                        checking = false,
+                    )
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SecondaryButton(
+                    "Verificar agora",
+                    onCheckUpdates,
+                    icon = KasielIcons.Refresh,
+                )
+                if (updateState.available != null) {
+                    PrimaryButton(
+                        "Ver detalhes",
+                        onOpenUpdateSheet,
+                        icon = KasielIcons.Download,
+                    )
+                }
+            }
+            if (updateState.download is UpdateDownloadUi.Downloading) {
+                val download = updateState.download
+                Spacer(Modifier.height(10.dp))
+                LinearProgressIndicator(
+                    progress = { download.fraction },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(4.dp)
+                        .clip(RoundedCornerShape(50)),
+                    color = colors.accent,
+                    trackColor = colors.surfaceMuted,
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "Baixando ${(download.fraction * 100).toInt()}%",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textSecondary,
+                )
+            }
+            if (updateState.message != null) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    updateState.message,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textSecondary,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "Consulta o GitHub Releases no máximo uma vez por dia. O download é verificado " +
+                    "por SHA-256 e pela assinatura do app antes de abrir o instalador.",
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.textTertiary,
             )
         }
 

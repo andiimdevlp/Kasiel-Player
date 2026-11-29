@@ -43,6 +43,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kasiel.player.KasielApp
 import com.kasiel.player.data.model.Track
 import com.kasiel.player.data.model.VisualizerMode
+import com.kasiel.player.data.update.UpdateUiBus
 import com.kasiel.player.playback.PlaybackViewModel
 import com.kasiel.player.ui.components.AddToPlaylistSheet
 import com.kasiel.player.ui.components.AppTab
@@ -55,6 +56,7 @@ import com.kasiel.player.ui.components.MiniPlayer
 import com.kasiel.player.ui.components.QueueSheet
 import com.kasiel.player.ui.components.StyleSheet
 import com.kasiel.player.ui.components.TrackActionsSheet
+import com.kasiel.player.ui.components.UpdateSheet
 import com.kasiel.player.ui.components.rememberCoverBitmap
 import com.kasiel.player.ui.screens.FoldersScreen
 import com.kasiel.player.ui.screens.LibraryScreen
@@ -63,6 +65,7 @@ import com.kasiel.player.ui.screens.PlaylistDetailScreen
 import com.kasiel.player.ui.screens.PlaylistsScreen
 import com.kasiel.player.ui.screens.SettingsScreen
 import com.kasiel.player.ui.theme.KasielTheme
+import com.kasiel.player.ui.update.UpdateViewModel
 import com.kasiel.player.util.canRequestNotifications
 import com.kasiel.player.util.hasAudioPermission
 
@@ -93,9 +96,12 @@ private fun MainScreen() {
 
     val libraryVm: LibraryViewModel = viewModel(factory = LibraryViewModel.factory(app))
     val playbackVm: PlaybackViewModel = viewModel(factory = PlaybackViewModel.factory(app))
+    val updateVm: UpdateViewModel = viewModel(factory = UpdateViewModel.factory(app))
 
     val library by libraryVm.uiState.collectAsStateWithLifecycle()
     val playback by playbackVm.state.collectAsStateWithLifecycle()
+    val update by updateVm.state.collectAsStateWithLifecycle()
+    val openUpdateFromNotification by UpdateUiBus.show.collectAsStateWithLifecycle()
     val visualizerMode by prefs.visualizerMode.collectAsStateWithLifecycle()
     val autoCovers by prefs.autoCovers.collectAsStateWithLifecycle()
     val themeMode by prefs.theme.collectAsStateWithLifecycle()
@@ -188,6 +194,14 @@ private fun MainScreen() {
         currentTrack?.let { playbackVm.updateArtwork(it) }
     }
 
+    LaunchedEffect(openUpdateFromNotification) {
+        if (openUpdateFromNotification) {
+            updateVm.check(manual = true)
+            updateVm.showSheet()
+            UpdateUiBus.consume()
+        }
+    }
+
     LaunchedEffect(showPlayer, currentTrack) {
         if (showPlayer && currentTrack == null) showPlayer = false
     }
@@ -276,6 +290,9 @@ private fun MainScreen() {
                     onRefresh = libraryVm::refresh,
                     onRequestPermission = { permissionLauncher.launch(com.kasiel.player.util.audioPermissions) },
                     onOpenFolders = { tab = AppTab.Folders.name },
+                    updateVersion = update.available?.version?.takeIf { !update.dismissed },
+                    onUpdateClick = updateVm::showSheet,
+                    onDismissUpdate = updateVm::dismiss,
                 )
                 currentTab == AppTab.Folders -> FoldersScreen(
                     state = library,
@@ -301,6 +318,7 @@ private fun MainScreen() {
                     coverBytes = library.coverBytes,
                     coverTask = library.coverTask,
                     notificationsGranted = notificationsGranted,
+                    updateState = update,
                     contentPadding = padding,
                     onThemeChange = prefs::setTheme,
                     onVisualizerClick = { showStyle = true },
@@ -315,6 +333,9 @@ private fun MainScreen() {
                             notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                         }
                     },
+                    onCheckUpdates = { updateVm.check(manual = true) },
+                    onDownloadUpdate = updateVm::downloadAndInstall,
+                    onOpenUpdateSheet = updateVm::showSheet,
                 )
             }
         }
@@ -447,6 +468,17 @@ private fun MainScreen() {
                 showStyle = false
             },
             onDismiss = { showStyle = false },
+        )
+    }
+
+    if (update.showSheet) {
+        UpdateSheet(
+            state = update,
+            onDismiss = updateVm::hideSheet,
+            onDownload = updateVm::downloadAndInstall,
+            onRetryInstall = updateVm::retryInstall,
+            onOpenRelease = updateVm::openReleasePage,
+            onDismissVersion = updateVm::dismiss,
         )
     }
 

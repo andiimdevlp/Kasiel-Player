@@ -106,6 +106,24 @@ class AppPrefs(context: Context) {
 
     fun coversClearedAt(): Long = sp.getLong(KEY_COVERS_CLEARED, 0)
 
+    fun setLastUpdateCheckAt(timestamp: Long) {
+        sp.edit().putLong(KEY_UPDATE_CHECK, timestamp).apply()
+    }
+
+    fun lastUpdateCheckAt(): Long = sp.getLong(KEY_UPDATE_CHECK, 0)
+
+    fun setLastNotifiedUpdate(version: String) {
+        sp.edit().putString(KEY_UPDATE_NOTIFIED, version).apply()
+    }
+
+    fun lastNotifiedUpdate(): String? = sp.getString(KEY_UPDATE_NOTIFIED, null)
+
+    fun setDismissedUpdate(version: String) {
+        sp.edit().putString(KEY_UPDATE_DISMISSED, version).apply()
+    }
+
+    fun dismissedUpdate(): String? = sp.getString(KEY_UPDATE_DISMISSED, null)
+
     private companion object {
         const val KEY_THEME = "theme"
         const val KEY_SORT = "sort"
@@ -117,5 +135,8 @@ class AppPrefs(context: Context) {
         const val KEY_LAST_TRACK = "last_track"
         const val KEY_LAST_POSITION = "last_position"
         const val KEY_COVERS_CLEARED = "covers_cleared_at"
+        const val KEY_UPDATE_CHECK = "update_check_at"
+        const val KEY_UPDATE_NOTIFIED = "update_notified"
+        const val KEY_UPDATE_DISMISSED = "update_dismissed"
     }
 }
