@@ -62,6 +62,8 @@ It is a player for people who already own their music.
 | **In-app updates** | Checks GitHub Releases once a day, shows a version banner and installs the new APK only after verifying its SHA-256, package name and signer certificate. |
 | **Midnight dark theme** | Light (`#F2F3F5` / white cards) and a true midnight-gray dark theme (`#171A20`, cards `#1F242C`) — not pure black. Follows the system or your choice. |
 | **FFT visualizer, no microphone** | Taps the audio pipeline with a `TeeAudioProcessor` to draw a live 32-band radial spectrum. No `RECORD_AUDIO` permission. |
+| **Three fixed stage views** | Cover, visualizer, or cover + visualizer. Pick once in the player or in **Style**; the choice stays for every track and after a restart. |
+| **Home-screen widget** | 4×2 widget with cover, title, artist and previous/play/next. It follows the system light/dark theme and opens the app when playback isn't active. |
 | **Background playback** | MediaSession service with notification, lock-screen and Bluetooth controls, queue, shuffle and repeat. |
 | **Small on purpose** | 2.6 MB release APK. No Hilt, Room, Coil, Navigation, Accompanist or icon pack — SQLite, `LruCache`, hand-drawn vectors and R8. |
 
@@ -93,7 +95,31 @@ It is a player for people who already own their music.
     <td align="center"><img src="design/screens/20-rename-dialog.png" width="300" alt="Rename dialog preserving the extension"><br><sub><b>Rename</b> · file name</sub></td>
     <td align="center"><img src="design/screens/21-rename-result.png" width="300" alt="Library showing the renamed track"><br><sub><b>Rename</b> · updated library</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="design/screens/22-art-cover.png" width="300" alt="Player showing only the album cover"><br><sub><b>Stage</b> · cover</sub></td>
+    <td align="center"><img src="design/screens/23-art-visualizer.png" width="300" alt="Player showing only the live FFT visualizer"><br><sub><b>Stage</b> · visualizer</sub></td>
+    <td align="center"><img src="design/screens/24-art-cover-visualizer.png" width="300" alt="Player showing cover in the center and visualizer around it"><br><sub><b>Stage</b> · cover + visualizer</sub></td>
+  </tr>
 </table>
+
+## Widget
+
+A 4×2 home-screen widget with the current cover, title, artist and previous/play/next controls.
+It adapts to the system light/dark theme and is built with native `RemoteViews`, so it adds no
+Compose/Glance dependency to the APK.
+
+- While the playback service is active, the buttons control the queue without opening the app.
+- If the process was restarted and there is no queue, the buttons open the player instead of
+  failing silently.
+- Cover art comes from the same private cache; tracks without a cover get a deterministic
+  mini-wave placeholder.
+- No new permission is required to add the widget.
+
+Design reference: [`design/widget.svg`](design/widget.svg).
+
+| Light | Dark |
+| --- | --- |
+| ![Widget light](design/screens/25-widget-light.png) | ![Widget dark](design/screens/26-widget-dark.png) |
 
 ## Install
 
@@ -295,10 +321,11 @@ Kasiel-Player/
 │   │   ├── data/       # MediaStore, folders, SQLite, covers, deletion, renames, updates
 │   │   ├── playback/   # service, MediaController, FFT
 │   │   ├── ui/         # theme, components, screens, viewmodels
+│   │   ├── widget/     # RemoteViews player widget + adaptive cover art
 │   │   └── util/       # formatting, matching, visual fingerprint
 │   ├── src/test/       # 59 unit tests
 │   └── src/androidTest/# 9 instrumented tests
-├── design/             # original mockup + app screenshots
+├── design/             # mockup, widget reference + app screenshots
 ├── dist/               # initial signed APK + SHA256
 ├── docs/               # banner, architecture, permissions
 ├── tools/              # brand asset generator

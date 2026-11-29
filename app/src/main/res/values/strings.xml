@@ -3,4 +3,14 @@
     <string name="app_name">Kasiel Player</string>
     <string name="notification_channel_name">Reprodução</string>
     <string name="notification_channel_description">Controles do player de música</string>
+
+    <string name="widget_description">Controles do Kasiel Player na tela inicial</string>
+    <string name="widget_empty_title">Kasiel Player</string>
+    <string name="widget_empty_artist">Toque para abrir o player</string>
+    <string name="widget_cover_desc">Capa da música</string>
+    <string name="widget_previous">Faixa anterior</string>
+    <string name="widget_play">Tocar</string>
+    <string name="widget_pause">Pausar</string>
+    <string name="widget_next">Próxima faixa</string>
+    <string name="widget_open">Abrir Kasiel Player</string>
 </resources>

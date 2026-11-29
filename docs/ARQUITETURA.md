@@ -119,6 +119,32 @@ ExoPlayer → decoder → TeeAudioProcessor → AudioTrack
 - `VisualizerBus` publica um `FloatArray(32)` que o Canvas do Compose consome por frame.
 - Nada de `android.media.audiofx.Visualizer` nem `RECORD_AUDIO`.
 
+### Palco fixo (capa / visualizador / capa + visualizador)
+
+- `ArtDisplayMode` (`Cover`, `Visualizer`, `CoverWithVisualizer`) é salvo em
+  `AppPrefs.artDisplay`, fora do estado da faixa. Trocar de música ou reiniciar o app não muda a
+  escolha.
+- `VisualizerStage` recebe o modo e desenha:
+  - `Cover`: capa em tela cheia;
+  - `Visualizer`: FFT ao vivo, disco central com ícone de equalizador (sem capa);
+  - `CoverWithVisualizer`: FFT ao vivo com a miniatura da capa no disco central.
+- O seletor de três segmentos e o botão no canto do palco mudam a preferência; ela também aparece
+  em **Estilo**, junto dos modos Auto/Graves/Agudos/Equilibrado/Desligado.
+- Escolher um modo com FFT religa o visualizador se ele estiver desligado.
+
+### Widget
+
+- `PlayerWidgetProvider` declara um widget 4×2 (`player_widget_info.xml`) com `RemoteViews`, sem
+  Glance/Compose, mantendo o APK pequeno.
+- O layout `widget_player.xml` usa cores `values`/`values-night` para acompanhar o tema do sistema.
+- `WidgetStore` guarda um snapshot (título, artista, capa, tocando/ativo) em SharedPreferences; o
+  widget continua legível mesmo se o processo da UI morrer.
+- `PlaybackService` publica o snapshot em transições de faixa/metadados e play/pause.
+- `PlayerWidgetRenderer` decodifica a capa em uma thread própria; sem capa, `WidgetArt` gera um
+  mini-wave determinístico com a paleta do visualizador.
+- Os `PendingIntent` de anterior/tocar/próxima vão para o serviço. Se o serviço não estiver ativo
+  ou a fila tiver sido perdida, os controles abrem o app em vez de falhar silenciosamente.
+
 ### Capas
 
 Ordem em `CoverRepository.ensureCover()`:

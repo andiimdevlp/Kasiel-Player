@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="window_background">#171A20</color>
+
+    <!-- Widget do player -->
+    <color name="widget_bg">#171A20</color>
+    <color name="widget_stroke">#2A2F38</color>
+    <color name="widget_text">#F5F7FA</color>
+    <color name="widget_sub">#9BA3B0</color>
+    <color name="widget_accent">#FC941C</color>
+    <color name="widget_control">#272C34</color>
+    <color name="widget_icon">#F5F7FA</color>
+    <color name="widget_cover">#272C34</color>
+    <color name="widget_on_accent">#FFFFFF</color>
 </resources>

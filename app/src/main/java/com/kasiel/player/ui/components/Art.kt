@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kasiel.player.data.covers.CoverRepository
+import com.kasiel.player.data.model.ArtDisplayMode
 import com.kasiel.player.data.model.Track
 import com.kasiel.player.data.model.VisualizerMode
 import com.kasiel.player.playback.VisualizerBus
@@ -149,8 +150,8 @@ fun VisualizerStage(
     isPlaying: Boolean,
     progress: Float,
     mode: VisualizerMode,
-    showCover: Boolean,
-    onToggleMode: () -> Unit,
+    displayMode: ArtDisplayMode,
+    onCycleMode: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = KasielTheme.colors
@@ -165,7 +166,16 @@ fun VisualizerStage(
     }
     val wave = waveColors(activeStyle)
     val accent = waveAccent(activeStyle)
-    val coverVisible = showCover && cover != null
+    val visualizerOff = mode == VisualizerMode.Off
+    val coverOnly = displayMode == ArtDisplayMode.Cover || visualizerOff
+    val coverVisible = coverOnly && cover != null
+    val showCenterCover = !coverOnly && displayMode == ArtDisplayMode.CoverWithVisualizer
+    val badge = when {
+        coverOnly && cover != null -> "CAPA"
+        coverOnly -> "CAPA INDISPONÍVEL"
+        displayMode == ArtDisplayMode.CoverWithVisualizer -> "CAPA + VISUALIZADOR"
+        else -> "VISUALIZADOR"
+    }
 
     var bands by remember { mutableStateOf(FloatArray(32)) }
     androidx.compose.runtime.LaunchedEffect(track.key, mode, isPlaying) {
@@ -200,7 +210,7 @@ fun VisualizerStage(
         modifier = modifier
             .aspectRatio(1f)
             .clip(RoundedCornerShape(20.dp))
-            .clickable(enabled = cover != null, onClick = onToggleMode),
+            .clickable(onClick = onCycleMode),
     ) {
         if (coverVisible) {
             Image(
@@ -313,7 +323,7 @@ fun VisualizerStage(
                     .border(1.dp, Color.White.copy(alpha = 0.10f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                if (cover != null) {
+                if (showCenterCover && cover != null) {
                     Image(
                         bitmap = cover.asImageBitmap(),
                         contentDescription = null,
@@ -349,7 +359,7 @@ fun VisualizerStage(
                 )
                 androidx.compose.foundation.layout.Spacer(Modifier.size(6.dp))
                 Text(
-                    text = if (coverVisible) "CAPA" else "VISUALIZADOR",
+                    text = badge,
                     color = Color.White,
                     fontSize = 8.sp,
                     fontWeight = FontWeight.Bold,
@@ -358,24 +368,30 @@ fun VisualizerStage(
             }
         }
 
-        if (cover != null) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(10.dp)
-                    .size(34.dp)
-                    .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.38f))
-                    .clickable(onClick = onToggleMode),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = if (coverVisible) KasielIcons.Equalizer else KasielIcons.MusicNote,
-                    contentDescription = if (coverVisible) "Mostrar visualizador" else "Mostrar capa",
-                    tint = Color.White,
-                    modifier = Modifier.size(17.dp),
-                )
-            }
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(10.dp)
+                .size(34.dp)
+                .clip(CircleShape)
+                .background(Color.Black.copy(alpha = 0.38f))
+                .clickable(onClick = onCycleMode),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = when (displayMode) {
+                    ArtDisplayMode.Cover -> KasielIcons.Equalizer
+                    ArtDisplayMode.Visualizer -> KasielIcons.MusicNote
+                    ArtDisplayMode.CoverWithVisualizer -> KasielIcons.Layers
+                },
+                contentDescription = when (displayMode) {
+                    ArtDisplayMode.Cover -> "Mostrar visualizador"
+                    ArtDisplayMode.Visualizer -> "Mostrar capa"
+                    ArtDisplayMode.CoverWithVisualizer -> "Mostrar só a capa"
+                },
+                tint = Color.White,
+                modifier = Modifier.size(17.dp),
+            )
         }
 
         if (mode == VisualizerMode.Off) {

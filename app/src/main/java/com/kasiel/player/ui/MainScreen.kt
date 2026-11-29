@@ -41,6 +41,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kasiel.player.KasielApp
+import com.kasiel.player.data.model.ArtDisplayMode
 import com.kasiel.player.data.model.Track
 import com.kasiel.player.data.model.VisualizerMode
 import com.kasiel.player.data.update.UpdateUiBus
@@ -104,6 +105,7 @@ private fun MainScreen() {
     val update by updateVm.state.collectAsStateWithLifecycle()
     val openUpdateFromNotification by UpdateUiBus.show.collectAsStateWithLifecycle()
     val visualizerMode by prefs.visualizerMode.collectAsStateWithLifecycle()
+    val artDisplayMode by prefs.artDisplay.collectAsStateWithLifecycle()
     val autoCovers by prefs.autoCovers.collectAsStateWithLifecycle()
     val themeMode by prefs.theme.collectAsStateWithLifecycle()
 
@@ -176,6 +178,14 @@ private fun MainScreen() {
             }
         }
         libraryVm.renameTrack(track.key, newDisplayName)
+    }
+
+    fun selectArtMode(mode: ArtDisplayMode) {
+        prefs.setArtDisplay(mode)
+        // Escolher uma visualização com FFT liga o visualizador se ele estava desligado.
+        if (mode != ArtDisplayMode.Cover && visualizerMode == VisualizerMode.Off) {
+            prefs.setVisualizerMode(VisualizerMode.Auto)
+        }
     }
 
     fun playTracks(track: Track, queue: List<Track>) {
@@ -380,6 +390,7 @@ private fun MainScreen() {
                     coverRepo = container.coverRepository,
                     coverUpdates = library.coverUpdates,
                     visualizerMode = visualizerMode,
+                    artDisplayMode = artDisplayMode,
                     isFavorite = track.key in library.favoriteKeys,
                     onClose = { showPlayer = false },
                     onMore = { actionsKey = track.key },
@@ -392,6 +403,7 @@ private fun MainScreen() {
                     onOpenQueue = { showQueue = true },
                     onOpenStyle = { showStyle = true },
                     onSaveToPlaylist = { addToPlaylistKey = track.key },
+                    onArtModeChange = ::selectArtMode,
                 )
             }
         }
@@ -506,6 +518,11 @@ private fun MainScreen() {
     if (showStyle) {
         StyleSheet(
             current = visualizerMode,
+            artMode = artDisplayMode,
+            onArtModeSelect = {
+                selectArtMode(it)
+                showStyle = false
+            },
             onSelect = {
                 prefs.setVisualizerMode(it)
                 showStyle = false

@@ -2,6 +2,8 @@ package com.kasiel.player.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,8 +45,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.kasiel.player.data.covers.CoverRepository
 import com.kasiel.player.data.model.Playlist
+import com.kasiel.player.data.model.ArtDisplayMode
 import com.kasiel.player.data.model.Track
 import com.kasiel.player.data.model.VisualizerMode
 import com.kasiel.player.playback.PlaybackState
@@ -502,12 +506,80 @@ private fun SheetHeaderText(title: String, subtitle: String?) {
 @Composable
 fun StyleSheet(
     current: VisualizerMode,
+    artMode: ArtDisplayMode,
+    onArtModeSelect: (ArtDisplayMode) -> Unit,
     onSelect: (VisualizerMode) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val colors = KasielTheme.colors
     KasielSheet(onDismiss) {
-        SheetHeader("Estilo do visualizador", "O palco reage à FFT do áudio que está tocando.")
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+        SheetHeader("Estilo do player", "O palco e o visualizador ficam fixos para todas as faixas.")
+
+        Text(
+            "VISUALIZAÇÃO",
+            style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+            color = colors.textTertiary,
+            letterSpacing = 1.sp,
+        )
+        ArtDisplayMode.entries.forEach { mode ->
+            val selected = mode == artMode
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onArtModeSelect(mode) }
+                    .padding(vertical = 10.dp, horizontal = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier
+                        .size(34.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (selected) colors.accent else colors.surfaceMuted),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        when (mode) {
+                            ArtDisplayMode.Cover -> KasielIcons.MusicNote
+                            ArtDisplayMode.Visualizer -> KasielIcons.Equalizer
+                            ArtDisplayMode.CoverWithVisualizer -> KasielIcons.Layers
+                        },
+                        null,
+                        tint = if (selected) colors.onAccent else colors.textSecondary,
+                        modifier = Modifier.size(17.dp),
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        mode.label,
+                        style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                        color = if (selected) colors.accent else colors.textPrimary,
+                    )
+                    Text(
+                        when (mode) {
+                            ArtDisplayMode.Cover -> "Só a capa, sem animação"
+                            ArtDisplayMode.Visualizer -> "Barras ao vivo com o ícone no centro"
+                            ArtDisplayMode.CoverWithVisualizer -> "Miniatura da capa no centro e FFT ao redor"
+                        },
+                        style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary,
+                    )
+                }
+                if (selected) {
+                    Icon(KasielIcons.Check, null, tint = colors.accent, modifier = Modifier.size(18.dp))
+                }
+            }
+        }
+
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "VISUALIZADOR",
+            style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+            color = colors.textTertiary,
+            letterSpacing = 1.sp,
+        )
         VisualizerMode.entries.forEach { mode ->
             val selected = mode == current
             Row(
@@ -549,6 +621,7 @@ fun StyleSheet(
                     Icon(KasielIcons.Check, null, tint = colors.accent, modifier = Modifier.size(18.dp))
                 }
             }
+        }
         }
     }
 }
