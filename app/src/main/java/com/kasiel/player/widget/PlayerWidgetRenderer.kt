@@ -66,10 +66,22 @@ object PlayerWidgetRenderer {
         toggle: PendingIntent,
     ) {
         val hasTrack = snapshot.title.isNotBlank()
-        views.setImageViewBitmap(
-            R.id.widget_art,
-            WidgetArt.small(snapshot, kind.waveOnly),
-        )
+        if (kind.waveOnly) {
+            bindFrames(
+                views = views,
+                flipperId = R.id.widget_art_flipper,
+                frameIds = intArrayOf(
+                    R.id.widget_art_0,
+                    R.id.widget_art_1,
+                    R.id.widget_art_2,
+                    R.id.widget_art_3,
+                ),
+                bitmaps = WidgetArt.frames(snapshot, waveOnly = true, size = 200),
+                animate = snapshot.isPlaying,
+            )
+        } else {
+            views.setImageViewBitmap(R.id.widget_art, WidgetArt.small(snapshot, false, size = 360))
+        }
         views.setTextViewText(
             R.id.widget_title,
             if (hasTrack) snapshot.title else context.getString(R.string.widget_empty_title),
@@ -109,10 +121,22 @@ object PlayerWidgetRenderer {
         toggle: PendingIntent,
     ) {
         val hasTrack = snapshot.title.isNotBlank()
-        views.setImageViewBitmap(
-            R.id.widget_cover,
-            WidgetArt.thumb(snapshot, kind.waveOnly),
-        )
+        if (kind.waveOnly) {
+            bindFrames(
+                views = views,
+                flipperId = R.id.widget_cover_flipper,
+                frameIds = intArrayOf(
+                    R.id.widget_cover_0,
+                    R.id.widget_cover_1,
+                    R.id.widget_cover_2,
+                    R.id.widget_cover_3,
+                ),
+                bitmaps = WidgetArt.frames(snapshot, waveOnly = true, size = 160),
+                animate = snapshot.isPlaying,
+            )
+        } else {
+            views.setImageViewBitmap(R.id.widget_cover, WidgetArt.thumb(snapshot, false, size = 160))
+        }
         views.setTextViewText(R.id.widget_kicker, context.getString(
             if (kind.waveOnly) R.string.widget_visualizer else R.string.widget_now_playing,
         ))
@@ -145,10 +169,26 @@ object PlayerWidgetRenderer {
         val hasTrack = snapshot.title.isNotBlank()
         val night = isNight(context)
         val wave = night || snapshot.artworkPath.isNullOrBlank()
-        views.setImageViewBitmap(
-            R.id.widget_cover,
-            WidgetArt.wide(snapshot, wave),
-        )
+        if (wave) {
+            views.setViewVisibility(R.id.widget_cover, android.view.View.GONE)
+            views.setViewVisibility(R.id.widget_cover_flipper, android.view.View.VISIBLE)
+            bindFrames(
+                views = views,
+                flipperId = R.id.widget_cover_flipper,
+                frameIds = intArrayOf(
+                    R.id.widget_cover_0,
+                    R.id.widget_cover_1,
+                    R.id.widget_cover_2,
+                    R.id.widget_cover_3,
+                ),
+                bitmaps = WidgetArt.frames(snapshot, waveOnly = true, size = 220),
+                animate = snapshot.isPlaying,
+            )
+        } else {
+            views.setViewVisibility(R.id.widget_cover_flipper, android.view.View.GONE)
+            views.setViewVisibility(R.id.widget_cover, android.view.View.VISIBLE)
+            views.setImageViewBitmap(R.id.widget_cover, WidgetArt.thumb(snapshot, false, size = 220))
+        }
         views.setTextViewText(
             R.id.widget_kicker,
             context.getString(if (wave) R.string.widget_visualizer else R.string.widget_now_playing),
@@ -175,7 +215,6 @@ object PlayerWidgetRenderer {
             views.setViewVisibility(R.id.widget_next_row, android.view.View.VISIBLE)
             views.setViewVisibility(R.id.widget_next_art, android.view.View.VISIBLE)
             views.setTextViewText(R.id.widget_next_title, snapshot.nextTitle)
-            views.setTextViewText(R.id.widget_next_artist, snapshot.nextArtist)
             views.setTextViewText(R.id.widget_next_duration, formatDuration(snapshot.nextDurationMs))
             views.setImageViewBitmap(
                 R.id.widget_next_art,
@@ -186,7 +225,6 @@ object PlayerWidgetRenderer {
             views.setViewVisibility(R.id.widget_next_row, android.view.View.VISIBLE)
             views.setViewVisibility(R.id.widget_next_art, android.view.View.GONE)
             views.setTextViewText(R.id.widget_next_title, context.getString(R.string.widget_next_empty))
-            views.setTextViewText(R.id.widget_next_artist, "")
             views.setTextViewText(R.id.widget_next_duration, "")
         } else {
             views.setViewVisibility(R.id.widget_next_label, android.view.View.GONE)
@@ -237,6 +275,19 @@ object PlayerWidgetRenderer {
             R.id.widget_next,
             context.getString(if (active) R.string.widget_next else R.string.widget_open),
         )
+    }
+
+    private fun bindFrames(
+        views: RemoteViews,
+        flipperId: Int,
+        frameIds: IntArray,
+        bitmaps: List<android.graphics.Bitmap>,
+        animate: Boolean,
+    ) {
+        frameIds.forEachIndexed { index, id ->
+            val bitmap = bitmaps.getOrNull(index) ?: bitmaps.last()
+            views.setImageViewBitmap(id, bitmap)
+        }
     }
 
     private fun artistLine(snapshot: WidgetSnapshot): String = buildString {

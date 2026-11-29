@@ -11,8 +11,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Three fixed player stage views: cover, visualizer, and cover + visualizer. The choice is saved
   in preferences and stays across tracks and app restarts.
-- Five home-screen widgets: 2×2 cover, 2×2 visualizer, 4×2 cover, 4×2 visualizer and 4×4 cover +
-  queue, all with adaptive light/dark colors and RemoteViews.
+- Five compact home-screen widgets: 2×1 cover, 2×1 visualizer, 4×1 cover, 4×1 visualizer and
+  4×2 cover + queue, all with adaptive light/dark colors and RemoteViews.
+- Animated visualizer widgets: four FFT-based frames in a `ViewFlipper`, so the bars move without
+  constant app updates.
 - Faster visualizer response: 16 ms publish interval, faster attack/release and no synthetic layer
   over the real FFT signal.
 - Rename the real audio file from the track menu, preserving the extension and asking Android for

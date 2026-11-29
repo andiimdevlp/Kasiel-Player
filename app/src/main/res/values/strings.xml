@@ -5,11 +5,11 @@
     <string name="notification_channel_description">Controles do player de música</string>
 
     <string name="widget_description">Controles do Kasiel Player na tela inicial</string>
-    <string name="widget_small_cover_name">Kasiel · Capa 2×2</string>
-    <string name="widget_small_wave_name">Kasiel · Visualizador 2×2</string>
-    <string name="widget_medium_cover_name">Kasiel · Capa 4×2</string>
-    <string name="widget_medium_wave_name">Kasiel · Visualizador 4×2</string>
-    <string name="widget_large_name">Kasiel · Capa + fila 4×4</string>
+    <string name="widget_small_cover_name">Kasiel · Capa 2×1</string>
+    <string name="widget_small_wave_name">Kasiel · Visualizador 2×1</string>
+    <string name="widget_medium_cover_name">Kasiel · Capa 4×1</string>
+    <string name="widget_medium_wave_name">Kasiel · Visualizador 4×1</string>
+    <string name="widget_large_name">Kasiel · Capa + fila 4×2</string>
     <string name="widget_small_cover_desc">Capa com controles</string>
     <string name="widget_small_wave_desc">Visualizador com controles</string>
     <string name="widget_medium_cover_desc">Capa, progresso e controles</string>
