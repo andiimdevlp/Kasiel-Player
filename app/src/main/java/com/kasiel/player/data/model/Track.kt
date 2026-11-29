@@ -92,3 +92,16 @@ enum class VisualizerMode(val label: String) {
         fun fromName(name: String?): VisualizerMode = entries.firstOrNull { it.name == name } ?: Auto
     }
 }
+
+/** O que ocupa o palco do "Tocando agora". Fica salvo e vale para todas as faixas. */
+enum class ArtDisplayMode(val label: String, val shortLabel: String) {
+    Cover("Capa", "Capa"),
+    Visualizer("Visualizador", "Visual."),
+    CoverWithVisualizer("Capa + visualizador", "Capa + visual."),
+    ;
+
+    companion object {
+        fun fromName(name: String?): ArtDisplayMode =
+            entries.firstOrNull { it.name == name } ?: Cover
+    }
+}

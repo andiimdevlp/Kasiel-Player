@@ -9,6 +9,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Three fixed player stage views: cover, visualizer, and cover + visualizer. The choice is saved
+  in preferences and stays across tracks and app restarts.
+- Home-screen 4×2 widget with cover, title, artist, previous/play/next, adaptive light/dark colors
+  and a deterministic mini-wave when the track has no cover.
 - Rename the real audio file from the track menu, preserving the extension and asking Android for
   write consent. The library shows the chosen name immediately; playlists and favorites are kept.
 - In-app update checker for GitHub Releases: daily check, library banner, Settings section and a

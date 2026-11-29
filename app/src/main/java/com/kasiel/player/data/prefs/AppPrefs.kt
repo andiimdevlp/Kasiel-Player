@@ -1,6 +1,7 @@
 package com.kasiel.player.data.prefs
 
 import android.content.Context
+import com.kasiel.player.data.model.ArtDisplayMode
 import com.kasiel.player.data.model.SortMode
 import com.kasiel.player.data.model.ThemeMode
 import com.kasiel.player.data.model.VisualizerMode
@@ -25,6 +26,10 @@ class AppPrefs(context: Context) {
     private val _visualizerMode =
         MutableStateFlow(VisualizerMode.fromName(sp.getString(KEY_VISUALIZER, null)))
     val visualizerMode: StateFlow<VisualizerMode> = _visualizerMode.asStateFlow()
+
+    private val _artDisplay =
+        MutableStateFlow(ArtDisplayMode.fromName(sp.getString(KEY_ART_DISPLAY, null)))
+    val artDisplay: StateFlow<ArtDisplayMode> = _artDisplay.asStateFlow()
 
     private val _autoCovers = MutableStateFlow(sp.getBoolean(KEY_AUTO_COVERS, true))
     val autoCovers: StateFlow<Boolean> = _autoCovers.asStateFlow()
@@ -54,6 +59,11 @@ class AppPrefs(context: Context) {
     fun setVisualizerMode(mode: VisualizerMode) {
         sp.edit().putString(KEY_VISUALIZER, mode.name).apply()
         _visualizerMode.value = mode
+    }
+
+    fun setArtDisplay(mode: ArtDisplayMode) {
+        sp.edit().putString(KEY_ART_DISPLAY, mode.name).apply()
+        _artDisplay.value = mode
     }
 
     fun setAutoCovers(enabled: Boolean) {
@@ -128,6 +138,7 @@ class AppPrefs(context: Context) {
         const val KEY_THEME = "theme"
         const val KEY_SORT = "sort"
         const val KEY_VISUALIZER = "visualizer"
+        const val KEY_ART_DISPLAY = "art_display"
         const val KEY_AUTO_COVERS = "auto_covers"
         const val KEY_FOLDERS = "folders"
         const val KEY_FOLDERS_INIT = "folders_initialized"

@@ -61,6 +61,13 @@ aparelho e pode voltar a aparecer se a pasta for marcada de novo.
   desconhecidos” para o Kasiel Player.
 - Nada é instalado silenciosamente nem em segundo plano.
 
+## Widget
+
+- Adicionar o widget não pede permissão nova.
+- O widget só lê o snapshot local (título, artista e capa em cache) e os controles usam a mesma
+  sessão de mídia do player.
+- A capa é lida do cache privado do app; nenhum dado sai do aparelho para desenhar o widget.
+
 ## Renomear arquivos
 
 - O app não tem acesso livre de escrita à biblioteca: no Android 11+ usa

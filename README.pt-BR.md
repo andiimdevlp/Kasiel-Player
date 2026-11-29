@@ -62,6 +62,8 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
 | **Atualizações no app** | Consulta o GitHub Releases uma vez por dia, mostra um aviso de nova versão e instala o APK só depois de verificar SHA-256, pacote e certificado de assinatura. |
 | **Tema escuro meia-noite** | Claro (`#F2F3F5` / cartões brancos) e escuro em cinza meia-noite (`#171A20`, cartões `#1F242C`) — não é preto puro. Segue o sistema ou a sua escolha. |
 | **Visualizador FFT sem microfone** | Um `TeeAudioProcessor` copia o áudio que já está tocando e desenha um espectro radial de 32 bandas. Nada de `RECORD_AUDIO`. |
+| **Três modos de palco fixos** | Capa, visualizador ou capa + visualizador. Escolha uma vez no player ou em **Estilo**; a escolha vale para todas as faixas e sobrevive a reinícios. |
+| **Widget na tela inicial** | Widget 4×2 com capa, título, artista e anterior/tocar/próxima. Segue o tema claro/escuro do sistema e abre o app quando não há reprodução ativa. |
 | **Reprodução em segundo plano** | Serviço MediaSession com notificação, tela de bloqueio, Bluetooth, fila, aleatório e repetição. |
 | **Pequeno de propósito** | APK de release com 2,6 MB. Sem Hilt, Room, Coil, Navigation, Accompanist ou pacote de ícones — SQLite, `LruCache`, ícones vetoriais desenhados e R8. |
 
@@ -93,7 +95,29 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
     <td align="center"><img src="design/screens/20-rename-dialog.png" width="300" alt="Diálogo de renomear preservando a extensão"><br><sub><b>Renomear</b> · nome do arquivo</sub></td>
     <td align="center"><img src="design/screens/21-rename-result.png" width="300" alt="Biblioteca com a faixa renomeada"><br><sub><b>Renomear</b> · biblioteca atualizada</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="design/screens/22-art-cover.png" width="300" alt="Player mostrando só a capa"><br><sub><b>Palco</b> · capa</sub></td>
+    <td align="center"><img src="design/screens/23-art-visualizer.png" width="300" alt="Player mostrando só o visualizador FFT"><br><sub><b>Palco</b> · visualizador</sub></td>
+    <td align="center"><img src="design/screens/24-art-cover-visualizer.png" width="300" alt="Player com a capa no centro e o visualizador ao redor"><br><sub><b>Palco</b> · capa + visualizador</sub></td>
+  </tr>
 </table>
+
+## Widget
+
+Widget 4×2 na tela inicial com capa, título, artista e controles de anterior/tocar/próxima.
+Ele acompanha o tema claro/escuro do sistema e usa `RemoteViews` nativos, sem adicionar
+Compose/Glance ao APK.
+
+- Com o serviço de reprodução ativo, os botões controlam a fila sem abrir o app.
+- Se o processo foi reiniciado e não há fila, os botões abrem o player em vez de falhar em silêncio.
+- A capa vem do mesmo cache privado; faixas sem capa ganham um mini-wave determinístico.
+- Nenhuma permissão nova é necessária para adicionar o widget.
+
+Referência de design: [`design/widget.svg`](design/widget.svg).
+
+| Claro | Escuro |
+| --- | --- |
+| ![Widget claro](design/screens/25-widget-light.png) | ![Widget escuro](design/screens/26-widget-dark.png) |
 
 ## Instalar
 
@@ -299,10 +323,11 @@ Kasiel-Player/
 │   │   ├── data/       # MediaStore, pastas, SQLite, capas, exclusão, renomeação, updates
 │   │   ├── playback/   # serviço, MediaController, FFT
 │   │   ├── ui/         # tema, componentes, telas, viewmodels
+│   │   ├── widget/     # widget RemoteViews + capa adaptativa
 │   │   └── util/       # formatação, similaridade, fingerprint
 │   ├── src/test/       # 59 testes unitários
 │   └── src/androidTest/# 9 testes instrumentados
-├── design/             # mockup original + capturas
+├── design/             # mockup, referência do widget + capturas
 ├── dist/               # APK inicial assinado + SHA256
 ├── docs/               # banner, arquitetura, permissões
 ├── tools/              # gerador de assets de marca

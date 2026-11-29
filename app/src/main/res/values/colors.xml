@@ -3,4 +3,15 @@
     <!-- Fundo da janela: apenas evita flash branco/preto antes do Compose assumir. -->
     <color name="window_background">#F2F3F5</color>
     <color name="ic_launcher_bg">#171A20</color>
+
+    <!-- Widget do player -->
+    <color name="widget_bg">#FCFCFC</color>
+    <color name="widget_stroke">#E8EAED</color>
+    <color name="widget_text">#111111</color>
+    <color name="widget_sub">#6B7280</color>
+    <color name="widget_accent">#FC941C</color>
+    <color name="widget_control">#F2F3F5</color>
+    <color name="widget_icon">#111111</color>
+    <color name="widget_cover">#E8EAED</color>
+    <color name="widget_on_accent">#FFFFFF</color>
 </resources>

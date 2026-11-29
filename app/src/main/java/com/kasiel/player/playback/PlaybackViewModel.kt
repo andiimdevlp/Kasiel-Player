@@ -185,6 +185,7 @@ class PlaybackViewModel(application: Application) : AndroidViewModel(application
             c.pause()
         } else {
             if (c.mediaItemCount == 0) return
+            if (c.playbackState == Player.STATE_ENDED) c.seekTo(0)
             if (c.playbackState == Player.STATE_IDLE) c.prepare()
             c.play()
         }

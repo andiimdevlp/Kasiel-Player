@@ -13,6 +13,9 @@ import androidx.media3.session.MediaSessionService
 import com.kasiel.player.KasielApp
 import com.kasiel.player.MainActivity
 import com.kasiel.player.R
+import com.kasiel.player.widget.PlayerWidgetProvider
+import com.kasiel.player.widget.WidgetSnapshot
+import com.kasiel.player.widget.WidgetStore
 
 /**
  * Serviço de reprodução em segundo plano.
@@ -29,6 +32,7 @@ class PlaybackService : MediaSessionService() {
 
     override fun onCreate() {
         super.onCreate()
+        isRunning = true
         val prefs = (application as KasielApp).container.prefs
 
         fftTap = FftTap()
@@ -44,11 +48,21 @@ class PlaybackService : MediaSessionService() {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 VisualizerBus.reset()
                 if (mediaItem != null) prefs.setLastPlayed(mediaItem.mediaId, 0)
+                publishWidget()
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 VisualizerBus.playing = isPlaying
                 if (!isPlaying) VisualizerBus.reset()
+                publishWidget()
+            }
+
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                publishWidget()
+            }
+
+            override fun onMediaMetadataChanged(mediaMetadata: androidx.media3.common.MediaMetadata) {
+                publishWidget()
             }
         })
 
@@ -72,6 +86,68 @@ class PlaybackService : MediaSessionService() {
         mediaSession = MediaSession.Builder(this, player)
             .setSessionActivity(openApp)
             .build()
+
+        publishWidget()
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val widgetAction = intent?.action in setOf(
+            ACTION_WIDGET_TOGGLE,
+            ACTION_WIDGET_NEXT,
+            ACTION_WIDGET_PREVIOUS,
+        )
+        if (widgetAction && player.mediaItemCount == 0) {
+            // Processo morto/reiniciado: não há fila para controlar; abre o app.
+            startActivity(
+                Intent(this, MainActivity::class.java).apply {
+                    addFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK or
+                            Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                            Intent.FLAG_ACTIVITY_CLEAR_TOP,
+                    )
+                },
+            )
+        } else {
+            when (intent?.action) {
+                ACTION_WIDGET_TOGGLE -> {
+                    if (player.mediaItemCount > 0) {
+                        if (player.isPlaying) {
+                            player.pause()
+                        } else {
+                            if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+                            if (player.playbackState == Player.STATE_IDLE) player.prepare()
+                            player.play()
+                        }
+                    }
+                }
+                ACTION_WIDGET_NEXT -> if (player.mediaItemCount > 0) player.seekToNext()
+                ACTION_WIDGET_PREVIOUS -> if (player.mediaItemCount > 0) {
+                    if (player.currentPosition > 3_000) player.seekTo(0) else player.seekToPrevious()
+                }
+            }
+        }
+        return super.onStartCommand(intent, flags, startId)
+    }
+
+    private fun publishWidget() {
+        if (!::player.isInitialized) return
+        val item = player.currentMediaItem
+        val metadata = item?.mediaMetadata
+        val current = WidgetStore.load(this)
+        val artwork = metadata?.artworkUri?.takeIf { it.scheme == "file" }?.path
+        val snapshot = if (metadata != null) {
+            WidgetSnapshot(
+                title = metadata.title?.toString().orEmpty(),
+                artist = metadata.artist?.toString().orEmpty(),
+                isPlaying = player.isPlaying,
+                active = player.mediaItemCount > 0,
+                artworkPath = artwork ?: current.artworkPath,
+            )
+        } else {
+            current.copy(isPlaying = false, active = false)
+        }
+        WidgetStore.save(this, snapshot)
+        PlayerWidgetProvider.updateAll(this)
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = mediaSession
@@ -91,13 +167,27 @@ class PlaybackService : MediaSessionService() {
             release()
         }
         mediaSession = null
+        isRunning = false
         VisualizerBus.playing = false
         VisualizerBus.reset()
+        if (::player.isInitialized) {
+            val current = WidgetStore.load(this)
+            WidgetStore.save(this, current.copy(isPlaying = false, active = false))
+            PlayerWidgetProvider.updateAll(this)
+        }
         super.onDestroy()
     }
 
-    private companion object {
-        const val CHANNEL_ID = "kasiel_playback"
-        const val NOTIFICATION_ID = 1201
+    companion object {
+        const val ACTION_WIDGET_TOGGLE = "com.kasiel.player.action.WIDGET_TOGGLE"
+        const val ACTION_WIDGET_NEXT = "com.kasiel.player.action.WIDGET_NEXT"
+        const val ACTION_WIDGET_PREVIOUS = "com.kasiel.player.action.WIDGET_PREVIOUS"
+
+        @Volatile
+        var isRunning: Boolean = false
+            private set
+
+        private const val CHANNEL_ID = "kasiel_playback"
+        private const val NOTIFICATION_ID = 1201
     }
 }

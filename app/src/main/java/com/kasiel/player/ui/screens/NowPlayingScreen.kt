@@ -28,7 +28,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kasiel.player.data.covers.CoverRepository
+import com.kasiel.player.data.model.ArtDisplayMode
 import com.kasiel.player.data.model.Track
 import com.kasiel.player.data.model.VisualizerMode
 import com.kasiel.player.playback.PlaybackState
@@ -60,6 +60,7 @@ fun NowPlayingScreen(
     coverRepo: CoverRepository,
     coverUpdates: Long,
     visualizerMode: VisualizerMode,
+    artDisplayMode: ArtDisplayMode,
     isFavorite: Boolean,
     onClose: () -> Unit,
     onMore: () -> Unit,
@@ -72,10 +73,10 @@ fun NowPlayingScreen(
     onOpenQueue: () -> Unit,
     onOpenStyle: () -> Unit,
     onSaveToPlaylist: () -> Unit,
+    onArtModeChange: (ArtDisplayMode) -> Unit,
 ) {
     val colors = KasielTheme.colors
     val cover = rememberCoverBitmap(coverRepo, track, coverUpdates)
-    var showCover by rememberSaveable(track.key) { mutableStateOf(true) }
     var dragging by remember { mutableStateOf(false) }
     var dragFraction by remember { mutableFloatStateOf(0f) }
 
@@ -87,7 +88,6 @@ fun NowPlayingScreen(
     }
     val shownFraction = if (dragging) dragFraction else positionFraction
     val shownPosition = if (dragging) (dragFraction * duration).toLong() else playback.positionMs
-    val coverMode = showCover && cover != null
 
     Box(Modifier.fillMaxSize().background(colors.background)) {
         // brilho suave no topo, na cor da marca
@@ -145,23 +145,28 @@ fun NowPlayingScreen(
                         isPlaying = playback.isPlaying,
                         progress = positionFraction,
                         mode = visualizerMode,
-                        showCover = coverMode,
-                        onToggleMode = { showCover = !showCover },
+                        displayMode = artDisplayMode,
+                        onCycleMode = { onArtModeChange(nextArtMode(artDisplayMode)) },
                         modifier = Modifier.size(side),
                     )
                 }
             }
 
+            Spacer(Modifier.height(10.dp))
+            ArtModeSelector(current = artDisplayMode, onSelect = onArtModeChange)
+            Spacer(Modifier.height(6.dp))
+
             Text(
                 text = when {
                     visualizerMode == VisualizerMode.Off -> "Visualizador desligado"
-                    coverMode -> "Capa do álbum"
-                    else -> "Visualizador · FFT do áudio ao vivo"
+                    artDisplayMode == ArtDisplayMode.Cover -> "Capa do álbum"
+                    artDisplayMode == ArtDisplayMode.Visualizer -> "Visualizador · FFT do áudio ao vivo"
+                    else -> "Capa + visualizador · FFT ao redor da capa"
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.textTertiary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                modifier = Modifier.fillMaxWidth(),
             )
 
             Spacer(Modifier.height(10.dp))
@@ -315,6 +320,62 @@ fun NowPlayingScreen(
             Spacer(Modifier.height(14.dp))
         }
     }
+}
+
+@Composable
+private fun ArtModeSelector(
+    current: ArtDisplayMode,
+    onSelect: (ArtDisplayMode) -> Unit,
+) {
+    val colors = KasielTheme.colors
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(50))
+            .background(colors.surfaceMuted)
+            .padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        ArtDisplayMode.entries.forEach { mode ->
+            val selected = mode == current
+            Surface(
+                onClick = { onSelect(mode) },
+                shape = RoundedCornerShape(50),
+                color = if (selected) colors.accentSoft else Color.Transparent,
+                contentColor = if (selected) colors.accent else colors.textSecondary,
+                modifier = Modifier.weight(1f),
+            ) {
+                Row(
+                    modifier = Modifier.padding(vertical = 8.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = when (mode) {
+                            ArtDisplayMode.Cover -> KasielIcons.MusicNote
+                            ArtDisplayMode.Visualizer -> KasielIcons.Equalizer
+                            ArtDisplayMode.CoverWithVisualizer -> KasielIcons.Layers
+                        },
+                        contentDescription = null,
+                        modifier = Modifier.size(14.dp),
+                    )
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        mode.shortLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun nextArtMode(mode: ArtDisplayMode): ArtDisplayMode = when (mode) {
+    ArtDisplayMode.Cover -> ArtDisplayMode.Visualizer
+    ArtDisplayMode.Visualizer -> ArtDisplayMode.CoverWithVisualizer
+    ArtDisplayMode.CoverWithVisualizer -> ArtDisplayMode.Cover
 }
 
 @Composable

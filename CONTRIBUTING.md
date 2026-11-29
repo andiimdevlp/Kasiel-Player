@@ -61,6 +61,10 @@ Run the checks before opening a PR:
   media files is a design regression.
 - **Renaming changes the file in place** and must preserve the extension and the `track_key`.
   The chosen display name is stored in `track_overrides`; don't rewrite audio tags just to rename.
+- **The player view mode is a preference, not per-track state.** Keep `ArtDisplayMode` in
+  `AppPrefs` and don't reset it when the queue changes.
+- **The widget uses RemoteViews**, not Glance/Compose. Keep its state in `WidgetStore` and make
+  controls fall back to opening the app when no queue exists.
 - **No `MANAGE_EXTERNAL_STORAGE` and no `RECORD_AUDIO`.**
 - Update-related changes must keep the security checks: HTTPS GitHub hosts, SHA-256 verification,
   package/versionCode validation and signer-certificate match. Never add a path that installs an
