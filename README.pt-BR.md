@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/andiimdevlp/Kasiel-Player/releases/latest">
-    <img src="https://img.shields.io/badge/Baixar-APK%20%C2%B7%202%2C5%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK">
+    <img src="https://img.shields.io/badge/Baixar-APK%20%C2%B7%202%2C6%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK">
   </a>
   <a href="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml">
     <img src="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml/badge.svg" alt="CI">
@@ -40,7 +40,7 @@ A maioria dos players para Android quer uma conta, uma biblioteca na nuvem ou um
 cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho oposto:
 
 - **Local de verdade.** Seus arquivos ficam onde estão, nas pastas que você já usa.
-- **Pequeno.** APK de 2,5 MB em Kotlin, Compose e Media3 — sem analytics, anúncios ou conta.
+- **Pequeno.** APK de 2,6 MB em Kotlin, Compose e Media3 — sem analytics, anúncios ou conta.
 - **Honesto.** Playlist guarda referência, não áudio. O app nunca cria, move ou duplica músicas
   no seu armazenamento.
 
@@ -60,7 +60,7 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
 | **Tema escuro meia-noite** | Claro (`#F2F3F5` / cartões brancos) e escuro em cinza meia-noite (`#171A20`, cartões `#1F242C`) — não é preto puro. Segue o sistema ou a sua escolha. |
 | **Visualizador FFT sem microfone** | Um `TeeAudioProcessor` copia o áudio que já está tocando e desenha um espectro radial de 32 bandas. Nada de `RECORD_AUDIO`. |
 | **Reprodução em segundo plano** | Serviço MediaSession com notificação, tela de bloqueio, Bluetooth, fila, aleatório e repetição. |
-| **Pequeno de propósito** | APK de release com 2,5 MB. Sem Hilt, Room, Coil, Navigation, Accompanist ou pacote de ícones — SQLite, `LruCache`, ícones vetoriais desenhados e R8. |
+| **Pequeno de propósito** | APK de release com 2,6 MB. Sem Hilt, Room, Coil, Navigation, Accompanist ou pacote de ícones — SQLite, `LruCache`, ícones vetoriais desenhados e R8. |
 
 ## Capturas
 
@@ -79,6 +79,11 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
     <td align="center"><img src="design/screens/03-playlists-light.png" width="300" alt="Playlists"><br><sub><b>Playlists</b></sub></td>
     <td align="center"><img src="design/screens/10-queue-dark.png" width="300" alt="Fila"><br><sub><b>Fila</b></sub></td>
     <td align="center"><img src="design/screens/06-settings-dark.png" width="300" alt="Ajustes"><br><sub><b>Ajustes</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="design/screens/16-update-banner.png" width="300" alt="Banner de atualização na biblioteca"><br><sub><b>Atualização</b> · banner</sub></td>
+    <td align="center"><img src="design/screens/17-update-sheet.png" width="300" alt="Folha de atualização com notas e download verificado"><br><sub><b>Atualização</b> · download verificado</sub></td>
+    <td align="center"><img src="design/screens/18-updates-settings.png" width="300" alt="Seção de atualizações nos Ajustes"><br><sub><b>Atualizações</b> · ajustes</sub></td>
   </tr>
 </table>
 

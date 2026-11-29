@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/andiimdevlp/Kasiel-Player/releases/latest">
-    <img src="https://img.shields.io/badge/Download-APK%20%C2%B7%202.5%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Download APK">
+    <img src="https://img.shields.io/badge/Download-APK%20%C2%B7%202.6%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Download APK">
   </a>
   <a href="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml">
     <img src="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml/badge.svg" alt="CI">
@@ -40,7 +40,7 @@ Most Android players want an account, a cloud library, or a second copy of every
 build a playlist. Kasiel Player takes the opposite route:
 
 - **Local-first.** Your files stay where they are, in the folders you already use.
-- **Tiny.** A 2.5 MB APK built with Kotlin, Compose and Media3 — no analytics, ads or accounts.
+- **Tiny.** A 2.6 MB APK built with Kotlin, Compose and Media3 — no analytics, ads or accounts.
 - **Honest.** Playlists store a reference, not an audio file. The app never creates, moves or
   duplicates music files on your storage.
 
@@ -60,7 +60,7 @@ It is a player for people who already own their music.
 | **Midnight dark theme** | Light (`#F2F3F5` / white cards) and a true midnight-gray dark theme (`#171A20`, cards `#1F242C`) — not pure black. Follows the system or your choice. |
 | **FFT visualizer, no microphone** | Taps the audio pipeline with a `TeeAudioProcessor` to draw a live 32-band radial spectrum. No `RECORD_AUDIO` permission. |
 | **Background playback** | MediaSession service with notification, lock-screen and Bluetooth controls, queue, shuffle and repeat. |
-| **Small on purpose** | 2.5 MB release APK. No Hilt, Room, Coil, Navigation, Accompanist or icon pack — SQLite, `LruCache`, hand-drawn vectors and R8. |
+| **Small on purpose** | 2.6 MB release APK. No Hilt, Room, Coil, Navigation, Accompanist or icon pack — SQLite, `LruCache`, hand-drawn vectors and R8. |
 
 ## Screenshots
 
@@ -79,6 +79,11 @@ It is a player for people who already own their music.
     <td align="center"><img src="design/screens/03-playlists-light.png" width="300" alt="Playlists"><br><sub><b>Playlists</b></sub></td>
     <td align="center"><img src="design/screens/10-queue-dark.png" width="300" alt="Queue"><br><sub><b>Queue</b></sub></td>
     <td align="center"><img src="design/screens/06-settings-dark.png" width="300" alt="Settings"><br><sub><b>Settings</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="design/screens/16-update-banner.png" width="300" alt="Update banner in the library"><br><sub><b>Update</b> · banner</sub></td>
+    <td align="center"><img src="design/screens/17-update-sheet.png" width="300" alt="Update sheet with release notes and verified download"><br><sub><b>Update</b> · verified download</sub></td>
+    <td align="center"><img src="design/screens/18-updates-settings.png" width="300" alt="Updates section in Settings"><br><sub><b>Updates</b> · settings</sub></td>
   </tr>
 </table>
 
