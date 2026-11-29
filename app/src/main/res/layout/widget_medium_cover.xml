@@ -5,14 +5,14 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
     android:gravity="center_vertical"
-    android:minHeight="108dp"
+    android:minHeight="40dp"
     android:orientation="horizontal"
-    android:padding="14dp">
+    android:padding="10dp">
 
     <ImageView
         android:id="@+id/widget_cover"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:background="@drawable/widget_cover_bg"
         android:contentDescription="@string/widget_cover_desc"
         android:scaleType="centerCrop"
@@ -21,7 +21,7 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="10dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -33,7 +33,7 @@
             android:letterSpacing="0.1"
             android:text="@string/widget_now_playing"
             android:textColor="@color/widget_accent"
-            android:textSize="8sp" />
+            android:textSize="7sp" />
 
         <TextView
             android:id="@+id/widget_title"
@@ -45,7 +45,7 @@
             android:maxLines="1"
             android:text="Golden Hour"
             android:textColor="@color/widget_text"
-            android:textSize="14sp" />
+            android:textSize="13sp" />
 
         <TextView
             android:id="@+id/widget_artist"
@@ -55,14 +55,14 @@
             android:maxLines="1"
             android:text="JVKE · 3:29"
             android:textColor="@color/widget_sub"
-            android:textSize="10sp" />
+            android:textSize="9sp" />
 
         <ProgressBar
             android:id="@+id/widget_progress"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="3dp"
-            android:layout_marginTop="6dp"
+            android:layout_height="2dp"
+            android:layout_marginTop="4dp"
             android:max="1000"
             android:progress="0"
             android:progressDrawable="@drawable/widget_progress_light" />
@@ -70,39 +70,38 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="7dp"
+            android:layout_marginTop="4dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <ImageView
                 android:id="@+id/widget_previous"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:contentDescription="@string/widget_previous"
-                android:padding="4dp"
+                android:padding="3dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/widget_prev"
                 android:tint="@color/widget_text" />
 
             <ImageView
                 android:id="@+id/widget_toggle"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginStart="8dp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="6dp"
                 android:background="@drawable/widget_play_bg"
                 android:contentDescription="@string/widget_play"
-                android:padding="8dp"
+                android:padding="6dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/widget_pause"
-                android:tint="@color/widget_on_accent" />
+                android:src="@drawable/widget_pause" />
 
             <ImageView
                 android:id="@+id/widget_next"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_marginStart="8dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="6dp"
                 android:contentDescription="@string/widget_next"
-                android:padding="4dp"
+                android:padding="3dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/widget_next"
                 android:tint="@color/widget_text" />

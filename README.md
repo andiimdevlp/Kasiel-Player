@@ -63,7 +63,7 @@ It is a player for people who already own their music.
 | **Midnight dark theme** | Light (`#F2F3F5` / white cards) and a true midnight-gray dark theme (`#171A20`, cards `#1F242C`) — not pure black. Follows the system or your choice. |
 | **FFT visualizer, no microphone** | Taps the audio pipeline with a `TeeAudioProcessor` to draw a live 32-band radial spectrum. Fast attack/release, no `RECORD_AUDIO` permission. |
 | **Three fixed stage views** | Cover, visualizer, or cover + visualizer. Pick once in the player or in **Style**; the choice stays for every track and after a restart. |
-| **Five home-screen widgets** | Cover 2×2, visualizer 2×2, cover 4×2, visualizer 4×2 and cover + queue 4×4, all with playback controls and adaptive colors. |
+| **Five home-screen widgets** | Cover 2×1, visualizer 2×1, cover 4×1, visualizer 4×1 and cover + queue 4×2, all with playback controls and adaptive colors. |
 | **Background playback** | MediaSession service with notification, lock-screen and Bluetooth controls, queue, shuffle and repeat. |
 | **Small on purpose** | 2.6 MB release APK. No Hilt, Room, Coil, Navigation, Accompanist or icon pack — SQLite, `LruCache`, hand-drawn vectors and R8. |
 
@@ -108,11 +108,11 @@ Five separate models, each with its own size, preview and provider in the widget
 
 | Model | Size | Contents |
 | --- | --- | --- |
-| **Cover** | 2×2 | album art, title/artist, play/pause |
-| **Visualizer** | 2×2 | live-style wave art, title/artist, play/pause |
-| **Cover + controls** | 4×2 | cover, title/artist, progress, previous/play/next |
-| **Visualizer + controls** | 4×2 | wave art, title/artist, progress, previous/play/next |
-| **Cover + queue** | 4×4 | large cover header, title/artist, progress, controls and the next track |
+| **Cover** | 2×1 | album art, title/artist, play/pause |
+| **Visualizer** | 2×1 | live-style wave art, title/artist, play/pause |
+| **Cover + controls** | 4×1 | cover, title/artist, progress, previous/play/next |
+| **Visualizer + controls** | 4×1 | wave art, title/artist, progress, previous/play/next |
+| **Cover + queue** | 4×2 | cover, title/artist, progress, controls and the next track |
 
 All are native `RemoteViews` — no Glance/Compose dependency and no new permission. They follow
 the system light/dark theme; the visualizer models keep the dark wave art from the design.
@@ -121,14 +121,9 @@ the system light/dark theme; the visualizer models keep the dark wave art from t
 - If the process was restarted and there is no queue, the buttons open the player instead of
   failing silently.
 - Cover art comes from the same private cache; tracks without a cover get a deterministic
-  mini-wave. The 4×4 model shows “Fim da fila” when there is no next track.
+  mini-wave. The visualizer models animate four wave frames inside a `ViewFlipper`.
+- The 4×2 model shows “Fim da fila” when there is no next track.
 - Design reference: [`design/widget.svg`](design/widget.svg).
-
-| Cover 2×2 | Visualizer 2×2 | Cover 4×2 |
-| --- | --- | --- |
-| ![Cover 2x2](design/screens/27-widget-small-cover.png) | ![Visualizer 2x2](design/screens/28-widget-small-wave.png) | ![Cover 4x2](design/screens/29-widget-medium-cover.png) |
-| **Visualizer 4×2** | **Cover + queue 4×4** | |
-| ![Visualizer 4x2](design/screens/30-widget-medium-wave.png) | ![Cover + queue 4x4](design/screens/31-widget-large.png) | |
 
 ## Install
 

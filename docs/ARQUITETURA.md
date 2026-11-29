@@ -138,11 +138,13 @@ ExoPlayer → decoder → TeeAudioProcessor → AudioTrack
 ### Widgets
 
 - Cinco providers (`SmallCoverWidgetProvider`, `SmallWaveWidgetProvider`, `MediumCoverWidgetProvider`,
-  `MediumWaveWidgetProvider`, `LargeWidgetProvider`) declaram modelos 2×2, 4×2 e 4×4 com
+  `MediumWaveWidgetProvider`, `LargeWidgetProvider`) declaram modelos 2×1, 4×1 e 4×2 com
   `RemoteViews`, sem Glance/Compose.
 - Cada modelo tem seu layout (`widget_small_cover`, `widget_small_wave`, `widget_medium_cover`,
   `widget_medium_wave`, `widget_large`) e usa cores `values`/`values-night`; os modelos de
   visualizador mantêm o card escuro do design.
+- Os modelos de visualizador usam `ViewFlipper` com quatro frames de onda gerados a partir da FFT e
+  de uma fase animada; o launcher alterna os frames sem novas atualizações do app.
 - `WidgetStore` guarda um snapshot (título, artista, capa, progresso, fila, tocando/ativo) em
   SharedPreferences; o widget continua legível mesmo se o processo da UI morrer.
 - `PlaybackService` publica o snapshot em transições de faixa/metadados, play/pause e seek.

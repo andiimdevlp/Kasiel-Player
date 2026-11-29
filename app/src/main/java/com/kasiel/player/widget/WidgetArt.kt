@@ -11,6 +11,8 @@ import android.graphics.RadialGradient
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
+import com.kasiel.player.playback.VisualizerBus
+import kotlin.math.sin
 
 /**
  * Arte dos cinco widgets, na linguagem visual do visualizador:
@@ -23,11 +25,18 @@ object WidgetArt {
     private const val ACCENT = 0xFFFC941C.toInt()
 
     /** 2×2: arte quadrada com gradiente escuro na base para o texto. */
-    fun small(snapshot: WidgetSnapshot, waveOnly: Boolean, size: Int = 420): Bitmap {
+    fun small(
+        snapshot: WidgetSnapshot,
+        waveOnly: Boolean,
+        size: Int = 420,
+        phase: Float = 0f,
+        bands: FloatArray? = null,
+    ): Bitmap {
         val base = if (waveOnly) {
-            waveSquare(seed(snapshot.title, snapshot.artist), size)
+            waveSquare(seed(snapshot.title, snapshot.artist), size, phase, bands)
         } else {
-            coverSquare(snapshot, size) ?: waveSquare(seed(snapshot.title, snapshot.artist), size)
+            coverSquare(snapshot, size)
+                ?: waveSquare(seed(snapshot.title, snapshot.artist), size, phase, bands)
         }
         val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(output)
@@ -61,9 +70,34 @@ object WidgetArt {
     }
 
     /** 4×2: miniatura quadrada (capa ou onda). */
-    fun thumb(snapshot: WidgetSnapshot, waveOnly: Boolean, size: Int = 180): Bitmap {
+    fun thumb(
+        snapshot: WidgetSnapshot,
+        waveOnly: Boolean,
+        size: Int = 180,
+        phase: Float = 0f,
+        bands: FloatArray? = null,
+    ): Bitmap {
         if (!waveOnly) coverSquare(snapshot, size)?.let { return it }
-        return waveSquare(seed(snapshot.title, snapshot.artist), size)
+        return waveSquare(seed(snapshot.title, snapshot.artist), size, phase, bands)
+    }
+
+    /** Quatro frames para o ViewFlipper: as barras se movem mesmo sem novas atualizações. */
+    fun frames(
+        snapshot: WidgetSnapshot,
+        waveOnly: Boolean,
+        size: Int,
+        count: Int = 4,
+    ): List<Bitmap> {
+        val bands = VisualizerBus.snapshot()
+        return (0 until count).map { index ->
+            val phase = index.toFloat() / count
+            if (waveOnly) {
+                waveSquare(seed(snapshot.title, snapshot.artist), size, phase, bands)
+            } else {
+                coverSquare(snapshot, size)
+                    ?: waveSquare(seed(snapshot.title, snapshot.artist), size, phase, bands)
+            }
+        }
     }
 
     /** 4×4: cabeçalho largo, capa ou onda horizontal. */
@@ -165,7 +199,12 @@ object WidgetArt {
         )
     }
 
-    private fun waveSquare(seed: String, size: Int): Bitmap {
+    private fun waveSquare(
+        seed: String,
+        size: Int,
+        phase: Float = 0f,
+        bands: FloatArray? = null,
+    ): Bitmap {
         val hash = seed.hashCode()
         val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(output)
@@ -189,8 +228,11 @@ object WidgetArt {
         val accent = accentFor(hash)
         for (index in 0 until 16) {
             val angle = -90f + index * 22.5f
-            val value = ((hash ushr (index * 2)) and 0xF) / 15f
-            val length = inner + (0.25f + value * 0.75f) * maxLength
+            val base = ((hash ushr (index * 2)) and 0xF) / 15f
+            val real = bands?.getOrNull(index * 2) ?: 0f
+            val motion = 0.55f + 0.45f * sin(((phase + index * 0.055f) * 2f * Math.PI).toFloat())
+            val energy = ((base * 0.35f + real * 0.65f) * motion).coerceIn(0f, 1f)
+            val length = inner + (0.18f + energy * 0.82f) * maxLength
             barPaint.color = barColorFor(index, accent)
             canvas.save()
             canvas.rotate(angle, cx, cy)
