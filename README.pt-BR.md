@@ -25,6 +25,8 @@
   <img src="https://img.shields.io/badge/Kotlin-2.3-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin">
   <img src="https://img.shields.io/badge/Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose">
   <img src="https://img.shields.io/badge/Media3-ExoPlayer-1F6FEB" alt="Media3">
+  <img src="https://img.shields.io/github/v/release/andiimdevlp/Kasiel-Player?style=flat-square&color=FC941C" alt="Último release">
+  <img src="https://img.shields.io/github/downloads/andiimdevlp/Kasiel-Player/total?style=flat-square&color=FC941C" alt="Downloads">
   <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg" alt="MIT">
 </p>
 
