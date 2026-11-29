@@ -1,0 +1,276 @@
+# Kasiel Player
+
+<p align="center">
+  <img src="docs/assets/banner.png" alt="Kasiel Player — your music, your folders, zero duplicates" width="100%">
+</p>
+
+<h3 align="center">A tiny, local-first music player for Android.</h3>
+
+<p align="center">
+  Reads your whole library, respects the folders you choose,<br>
+  and <b>never copies a song</b> just to put it in a playlist.
+</p>
+
+<p align="center">
+  <a href="https://github.com/andiimdevlp/Kasiel-Player/raw/main/dist/kasiel-player-1.0.0.apk">
+    <img src="https://img.shields.io/badge/Download-APK%20%C2%B7%202.5%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Download APK">
+  </a>
+  <a href="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml">
+    <img src="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml/badge.svg" alt="CI">
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8+">
+  <img src="https://img.shields.io/badge/Kotlin-2.3-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin">
+  <img src="https://img.shields.io/badge/Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose">
+  <img src="https://img.shields.io/badge/Media3-ExoPlayer-1F6FEB" alt="Media3">
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT">
+</p>
+
+<p align="center">
+  <a href="README.pt-BR.md">Português</a> · <b>English</b>
+</p>
+
+---
+
+## Why another music player?
+
+Most Android players want an account, a cloud library, or a second copy of every track when you
+build a playlist. Kasiel Player takes the opposite route:
+
+- **Local-first.** Your files stay where they are, in the folders you already use.
+- **Tiny.** A 2.5 MB APK built with Kotlin, Compose and Media3 — no analytics, ads or accounts.
+- **Honest.** Playlists store a reference, not an audio file. The app never creates, moves or
+  duplicates music files on your storage.
+
+It is a player for people who already own their music.
+
+## Features
+
+| | |
+| --- | --- |
+| **Whole-storage library** | Scans every external volume through `MediaStore` — internal storage and SD cards — with title, artist, album, duration and folder. |
+| **Folder rules** | Choose exactly which directories are music. System sounds start unchecked, empty selection means nothing, and brand-new folders are picked up automatically. |
+| **Playlists without duplicates** | A playlist is a list of logical track keys. Adding one song to ten playlists still means **one audio file** on disk. |
+| **Covers, automatically** | Embedded artwork first, then a private cache, then the iTunes Search API and Deezer. Scores title/artist matches and rejects bad results. |
+| **Save while it plays** | The **Save** button on the player opens the playlist sheet over the current song. Create a playlist and add the track without interrupting playback. |
+| **Delete with consent** | Removes the real audio file through Android's delete-request dialog (`MediaStore.createDeleteRequest`), then cleans up playlist references. |
+| **Midnight dark theme** | Light (`#F2F3F5` / white cards) and a true midnight-gray dark theme (`#171A20`, cards `#1F242C`) — not pure black. Follows the system or your choice. |
+| **FFT visualizer, no microphone** | Taps the audio pipeline with a `TeeAudioProcessor` to draw a live 32-band radial spectrum. No `RECORD_AUDIO` permission. |
+| **Background playback** | MediaSession service with notification, lock-screen and Bluetooth controls, queue, shuffle and repeat. |
+| **Small on purpose** | 2.5 MB release APK. No Hilt, Room, Coil, Navigation, Accompanist or icon pack — SQLite, `LruCache`, hand-drawn vectors and R8. |
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="design/screens/08-now-playing-dark.png" width="300" alt="Now playing with cover art (dark)"><br><sub><b>Now playing</b> · cover</sub></td>
+    <td align="center"><img src="design/screens/09-visualizer-dark.png" width="300" alt="Live FFT visualizer (dark)"><br><sub><b>Now playing</b> · FFT visualizer</sub></td>
+    <td align="center"><img src="design/screens/01-library-light.png" width="300" alt="Music library (light)"><br><sub><b>Library</b> · light</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="design/screens/07-library-dark.png" width="300" alt="Music library (dark)"><br><sub><b>Library</b> · midnight dark</sub></td>
+    <td align="center"><img src="design/screens/02-folders-light.png" width="300" alt="Music folders"><br><sub><b>Music folders</b></sub></td>
+    <td align="center"><img src="design/screens/11-add-to-playlist-dark.png" width="300" alt="Add current track to a playlist"><br><sub><b>Save to playlist</b> while playing</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="design/screens/03-playlists-light.png" width="300" alt="Playlists"><br><sub><b>Playlists</b></sub></td>
+    <td align="center"><img src="design/screens/10-queue-dark.png" width="300" alt="Queue"><br><sub><b>Queue</b></sub></td>
+    <td align="center"><img src="design/screens/06-settings-dark.png" width="300" alt="Settings"><br><sub><b>Settings</b></sub></td>
+  </tr>
+</table>
+
+## Install
+
+**Android 8.0 (API 26) or newer.**
+
+1. Download [`dist/kasiel-player-1.0.0.apk`](dist/kasiel-player-1.0.0.apk) — CI builds are also
+   available in [Releases](https://github.com/andiimdevlp/Kasiel-Player/releases).
+2. Allow installation from your browser/file manager when Android asks.
+3. Open the app and grant access to music and audio.
+
+Or install over ADB:
+
+```bash
+adb install -r dist/kasiel-player-1.0.0.apk
+```
+
+Verify the download:
+
+```bash
+cd dist && sha256sum -c SHA256SUMS.txt
+```
+
+> The APK in `dist/` is signed with a local test key so the community can install it directly.
+> It is **not** a Play Store release. Builds from source use the debug keystore when no release
+> keystore is configured.
+
+## The no-duplicate promise
+
+This is the core design decision of Kasiel Player:
+
+```
+playlist_tracks(playlist_id, track_key, added_at)
+                                   â””â”€â”€ "external_primary:12345"  (volume:id)
+```
+
+- `track_key` is a **logical reference** to a `MediaStore` row.
+- There is no path, URI, blob or copy of the audio in the database.
+- `PRIMARY KEY (playlist_id, track_key)` makes duplicates impossible, even inside the same playlist.
+- The audio file is read through its `content://` URI when it plays.
+
+The schema is verified by an instrumented test that asserts `playlist_tracks` contains exactly
+`playlist_id`, `track_key`, `added_at` — no file columns. See
+[`PlaylistDbTest.kt`](app/src/androidTest/java/com/kasiel/player/data/db/PlaylistDbTest.kt).
+
+## How it works
+
+```mermaid
+flowchart LR
+  UI[Compose UI] --> VM[ViewModels]
+  VM --> Library[MusicRepository]
+  VM --> Cover[CoverRepository]
+  VM --> Ctrl[MediaController]
+  Library --> Store[(MediaStore)]
+  Library --> DB[(SQLite playlists)]
+  Cover --> APIs[iTunes · Deezer]
+  Ctrl <--> Service[PlaybackService]
+  Service --> Player[ExoPlayer]
+  Player --> FFT[FFT visualizer]
+  Service --> Note[Notification / Bluetooth / Lock screen]
+```
+
+- **Library** — `MediaStoreScanner` reads volumes and relative paths; filter and sorting happen in
+  memory (`TrackQuery`) so folder toggles are instant.
+- **Playlists** — plain `SQLiteOpenHelper`; no Room, no migrations yet.
+- **Covers** — memory `LruCache` → private files → embedded art → network; the current
+  notification artwork is updated when a cover arrives.
+- **Playback** — a `MediaSessionService` owns ExoPlayer; the UI talks to it through `MediaController`.
+- **Visualizer** — `TeeAudioProcessor` copies PCM buffers → radix-2 FFT → 32 log bands →
+  `VisualizerBus` â†’ Compose Canvas.
+
+Deep dives (in Portuguese): [architecture](docs/ARQUITETURA.md) ·
+[permissions & privacy](docs/PERMISSOES.md).
+
+## Build from source
+
+Requirements:
+
+- JDK 17+ (CI and the published APK use JDK 21)
+- Android SDK with `platforms;android-37.1` and `build-tools;37.0.0`
+- Gradle wrapper included (Gradle 9.4.1)
+
+```bash
+git clone https://github.com/andiimdevlp/Kasiel-Player.git
+cd Kasiel-Player
+
+./gradlew :app:assembleDebug          # debug APK
+./gradlew :app:testDebugUnitTest      # 38 JVM tests
+./gradlew :app:connectedDebugAndroidTest  # 8 instrumented tests
+./gradlew :app:assembleRelease        # minified release APK
+```
+
+Output: `app/build/outputs/apk/release/app-release.apk`.
+
+### Release signing
+
+Signing material is never committed. Create a local `keystore.properties` (git-ignored):
+
+```properties
+storeFile=app/keystore/my-release.jks
+storePassword=...
+keyAlias=...
+keyPassword=...
+```
+
+Or use `KASIEL_STORE_FILE`, `KASIEL_STORE_PASSWORD`, `KASIEL_KEY_ALIAS`,
+`KASIEL_KEY_PASSWORD`. Without either, release builds fall back to the debug keystore and remain
+installable, which is handy for forks and CI. See
+[`keystore.properties.example`](keystore.properties.example).
+
+## Testing
+
+| Suite | Tests | What it covers |
+| --- | ---: | --- |
+| `TrackQueryTest` | 10 | folder filtering, pt-BR collation, folder grouping |
+| `FolderSelectionTest` | 4 | system folders, default selection, new folders |
+| `CoverMatcherTest` | 5 | cover scoring, `feat.`/remaster normalization, bad matches |
+| `FftRadix2Test` | 3 | spectral peak, silence, flat spectrum |
+| `FormatTest` | 6 | durations, sizes, pluralization |
+| `TextMatchTest` | 6 | normalization, accents, similarity |
+| `WaveFingerprintTest` | 4 | deterministic artwork signature |
+| `PlaylistDbTest` *(instrumented)* | 8 | **no duplicates**, schema without file columns, cascade, favorites, cleanup |
+
+**38 unit tests + 8 instrumented tests.** The instrumented suite passes on an Android 13 emulator
+and on a Galaxy S25 FE running Android 17.
+
+## Privacy
+
+- No account, no telemetry, no ads, no analytics SDK.
+- The network is used **only** to fetch cover art (title, artist and album text to iTunes/Deezer).
+  Audio never leaves the device.
+- No `MANAGE_EXTERNAL_STORAGE` and no `RECORD_AUDIO`.
+- Playlists are a few KB of SQLite in the app's private storage.
+- `allowBackup=false`: preferences and playlists are not uploaded to Google backup.
+
+Full permission matrix: [`docs/PERMISSOES.md`](docs/PERMISSOES.md).
+
+## Project layout
+
+```
+Kasiel-Player/
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ src/main/java/com/kasiel/player/
+â”‚   â”‚   â”œâ”€â”€ data/       # MediaStore, folders, SQLite, covers, deletion
+â”‚   â”‚   â”œâ”€â”€ playback/   # service, MediaController, FFT
+â”‚   â”‚   â”œâ”€â”€ ui/         # theme, components, screens, viewmodels
+â”‚   â”‚   â””â”€â”€ util/       # formatting, matching, visual fingerprint
+â”‚   â”œâ”€â”€ src/test/       # 38 unit tests
+â”‚   â””â”€â”€ src/androidTest/# 8 instrumented tests
+â”œâ”€â”€ design/             # original mockup + app screenshots
+â”œâ”€â”€ dist/               # signed APK + SHA256
+â”œâ”€â”€ docs/               # banner, architecture, permissions
+â”œâ”€â”€ tools/              # brand asset generator
+â””â”€â”€ .github/workflows/  # CI and release automation
+```
+
+## Roadmap
+
+- [ ] Lyrics support (LRC / embedded)
+- [ ] Equalizer and audio effects
+- [ ] SAF folder picker for libraries outside `MediaStore`
+- [ ] Home-screen widget and Android Auto
+- [ ] String resources and community translations
+- [ ] Sleep timer
+- [ ] Manual cover picker when the catalog returns a compilation
+
+Have an idea that fits the "local-first, tiny" philosophy?
+[Open an issue](https://github.com/andiimdevlp/Kasiel-Player/issues).
+
+## Contributing
+
+Contributions are welcome — bug reports, translations, design polish and code. Please read
+[`CONTRIBUTING.md`](CONTRIBUTING.md) first. Good starting points:
+
+- Reproduce a bug on your device and attach a `logcat`;
+- Improve a cover-matching heuristic;
+- Translate the UI strings (currently inline in Compose);
+- Test on Android 8–12 and report layout issues.
+
+## License
+
+[MIT](LICENSE) © 2026 anderson (andiimdevlp).
+
+You can use, modify, distribute and build on this project. Attribution is appreciated.
+
+## Credits
+
+- [AndroidX Media3](https://developer.android.com/media/media3) for playback and media sessions.
+- [iTunes Search API](https://performance-partners.apple.com/search-api) and
+  [Deezer API](https://developers.deezer.com/api) for cover art.
+- Icon style inspired by [Lucide](https://lucide.dev) (ISC).
+- Original player mockup: [`design/kasiel_player.svg`](design/kasiel_player.svg).
+- Built with Kotlin, Jetpack Compose and a stubborn preference for not copying files.
+
+<p align="center"><sub>If Kasiel Player saved you from a duplicate MP3, consider leaving a ⭐.</sub></p>

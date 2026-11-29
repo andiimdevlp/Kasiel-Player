@@ -1,0 +1,58 @@
+name: Feature request
+description: Suggest an idea for Kasiel Player
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kasiel Player is intentionally small and local-first. Features that add accounts, cloud
+        sync, tracking or heavy dependencies are unlikely to be accepted.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the use case, not only the solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other apps, workarounds, or simpler approaches.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Library / folders
+        - Playback
+        - Playlists
+        - Covers
+        - Visualizer
+        - Themes / UI
+        - Performance / APK size
+        - Accessibility
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I searched existing issues and the roadmap.
+          required: true
+        - label: This feature keeps the app local-first and lightweight.
+          required: true

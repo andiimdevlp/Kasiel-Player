@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Símbolo do Kasiel Player: barras radiais do visualizador (graves em laranja, agudos em azul). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- anel de pulso -->
+    <path
+        android:pathData="M54,16 A38,38 0 1 1 53.99,16"
+        android:strokeColor="#FC941C"
+        android:strokeWidth="1.6"
+        android:strokeAlpha="0.45"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- barras · graves (centro) → agudos (bordas) -->
+    <path
+        android:pathData="M27,48 L27,60"
+        android:strokeColor="#5CB3FF"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M36,42 L36,66"
+        android:strokeColor="#5CB3FF"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M45,34 L45,74"
+        android:strokeColor="#FFB574"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,26 L54,82"
+        android:strokeColor="#FC941C"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M63,34 L63,74"
+        android:strokeColor="#FFB574"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M72,42 L72,66"
+        android:strokeColor="#5CB3FF"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M81,48 L81,60"
+        android:strokeColor="#5CB3FF"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+</vector>

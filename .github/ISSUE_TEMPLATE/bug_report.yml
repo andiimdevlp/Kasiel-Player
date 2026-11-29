@@ -1,0 +1,78 @@
+name: Bug report
+description: Something is not working as expected
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Kasiel Player. Please fill in as much as you can.
+        **Do not attach copyrighted music files.**
+
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: "Ajustes → Sobre, or the APK/Release name"
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: "Galaxy S25 FE, Android 17 / Pixel 6 emulator, API 33"
+    validations:
+      required: true
+
+  - type: input
+    id: install
+    attributes:
+      label: How did you install it?
+      placeholder: "Release APK / built from source / debug APK"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the app
+        2. Mark folder X
+        3. Play track Y
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logcat
+    attributes:
+      label: Logcat
+      description: "`adb logcat | grep com.kasiel.player` while reproducing (optional but very helpful)"
+      render: shell
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I searched existing issues before opening this one.
+          required: true
+        - label: I am not attaching copyrighted music or personal files.
+          required: true

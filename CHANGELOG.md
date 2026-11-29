@@ -1,0 +1,45 @@
+# Changelog
+
+All notable changes to Kasiel Player are documented here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
+adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Planned
+
+- Lyrics, equalizer, SAF folder picker, widget, translations.
+
+## [1.0.0] - 2026-11-29
+
+First public release.
+
+### Added
+
+- Full-device audio library through `MediaStore` (internal storage and SD cards).
+- Configurable music folders, with system sound folders excluded by default and automatic inclusion
+  of new folders.
+- Light theme and a midnight-gray dark theme (`#171A20`), with System/Light/Dark preference.
+- Full-screen player with album art or a live FFT visualizer, seek bar, previous/next, repeat and
+  favorite.
+- Queue with jump, remove, shuffle and clear.
+- Persistent mini player above the bottom navigation.
+- Playlists with cover mosaics, rename, delete and total duration.
+- “Favorites” as a special playlist driven by the heart button.
+- Add the current track to a playlist **without leaving playback**.
+- Playlists store only logical track references (`volume:id`); no audio file is ever copied.
+- Cover art from embedded tags, a private disk cache, iTunes Search API and Deezer.
+- Delete real audio files through Android's delete-request consent dialog (Android 11+) with a
+  legacy ContentResolver path for Android 8–10.
+- Background playback with MediaSession notification, lock screen and Bluetooth controls.
+- Real-time 32-band FFT visualizer using `TeeAudioProcessor` — no microphone permission.
+- 38 unit tests and 8 instrumented tests, including a schema test that proves playlists contain no
+  file columns.
+- 2.53 MB minified release APK (R8 + resource shrinking).
+
+### Security
+
+- Signing material is loaded from a git-ignored `keystore.properties` or environment variables;
+  no passwords or keystores are committed.
+- No `MANAGE_EXTERNAL_STORAGE`, no `RECORD_AUDIO`, no analytics and no account.

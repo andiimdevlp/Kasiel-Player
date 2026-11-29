@@ -1,0 +1,26 @@
+# Gradle / Android
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing material — never commit
+keystore.properties
+*.jks
+*.keystore
+app/keystore/
+
+# Logs and QA media
+build-*.log
+.testmedia/
+*.hprof
+
+# OS noise
+.DS_Store
+Thumbs.db
