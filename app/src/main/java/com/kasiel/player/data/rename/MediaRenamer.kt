@@ -52,7 +52,17 @@ class MediaRenamer(private val context: Context) {
                     null,
                 )
                 if (rows > 0) {
-                    RenameResult.Success(newDisplayName)
+                    // O MediaStore pode ajustar o nome se já existir outro arquivo igual.
+                    val actual = context.contentResolver.query(
+                        Uri.parse(track.uri),
+                        arrayOf(MediaStore.MediaColumns.DISPLAY_NAME),
+                        null,
+                        null,
+                        null,
+                    )?.use { c ->
+                        if (c.moveToFirst()) c.getString(0) else null
+                    }
+                    RenameResult.Success(actual ?: newDisplayName)
                 } else {
                     RenameResult.Failure("O Android não permitiu renomear este arquivo.")
                 }
