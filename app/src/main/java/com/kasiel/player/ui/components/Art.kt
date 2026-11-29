@@ -186,8 +186,8 @@ fun VisualizerStage(
                 val dt = if (lastFrame == 0L) 0.016f else ((now - lastFrame) / 1_000_000_000f).coerceIn(0f, 0.1f)
                 lastFrame = now
                 val raw = if (isPlaying && mode != VisualizerMode.Off) liveBands(mode, fingerprint.bars) else FloatArray(32)
-                val attack = (dt * 26f).coerceIn(0f, 1f)
-                val release = (dt * 7f).coerceIn(0f, 1f)
+                val attack = (dt * 90f).coerceIn(0f, 1f)
+                val release = (dt * 35f).coerceIn(0f, 1f)
                 for (i in 0 until 32) {
                     val target = raw[i]
                     val value = smoothed[i]
@@ -202,7 +202,7 @@ fun VisualizerStage(
         }
     }
 
-    val pulse = bands.take(8).average().toFloat().coerceIn(0f, 1f)
+    val pulse = bands.take(8).maxOrNull()?.coerceIn(0f, 1f) ?: 0f
     val animatedProgress = animateFloatAsState(progress.coerceIn(0f, 1f), label = "progress").value
     val discSize = 78.dp
 
@@ -423,7 +423,8 @@ private fun liveBands(mode: VisualizerMode, fingerprint: FloatArray): FloatArray
         val synthetic = (0.28f + 0.72f * fan) *
             (0.55f + 0.45f * sin(time * (1.7 + i * 0.11) + i * 0.9).toFloat())
         val value = if (VisualizerBus.available) {
-            maxOf(real[i], synthetic * 0.28f)
+            // Sem camada sintética em cima do sinal real: as barras acompanham a batida.
+            real[i]
         } else {
             synthetic * 0.7f
         }

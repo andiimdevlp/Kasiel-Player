@@ -12,4 +12,10 @@
     <color name="widget_icon">#F5F7FA</color>
     <color name="widget_cover">#272C34</color>
     <color name="widget_on_accent">#FFFFFF</color>
+    <color name="widget_surface_muted">#272C34</color>
+    <color name="widget_progress_track">#333840</color>
+    <color name="widget_wave_bg">#1F2329</color>
+    <color name="widget_wave_text">#F5F7FA</color>
+    <color name="widget_wave_sub">#9BA3B0</color>
+    <color name="widget_wave_track">#333840</color>
 </resources>

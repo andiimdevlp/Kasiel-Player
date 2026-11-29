@@ -54,16 +54,68 @@
         </activity>
 
         <receiver
-            android:name=".widget.PlayerWidgetProvider"
+            android:name=".widget.SmallCoverWidgetProvider"
             android:exported="false"
-            android:label="@string/app_name">
+            android:label="@string/widget_small_cover_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/player_widget_info" />
+                android:resource="@xml/widget_small_cover_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.SmallWaveWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_small_wave_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_small_wave_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MediumCoverWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_medium_cover_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_medium_cover_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MediumWaveWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_medium_wave_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_medium_wave_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.LargeWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_large_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_large_info" />
         </receiver>
 
         <service

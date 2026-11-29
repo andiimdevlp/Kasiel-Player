@@ -1,693 +1,399 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1680" viewBox="0 0 1080 1680"
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1250" viewBox="0 0 1080 1250"
      font-family="'HarmonyOS Sans', Inter, -apple-system, 'Segoe UI', Roboto, sans-serif">
 <defs>
-  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#000" flood-opacity="0.06"/></filter>
-  <filter id="shSm" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/></filter>
-  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-    <feGaussianBlur stdDeviation="6" result="blur"/>
-    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  <filter id="ws" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#000" flood-opacity="0.14"/>
+  </filter>
+  <filter id="wsD" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#000" flood-opacity="0.32"/>
   </filter>
 
-  <!-- background gradients: dark canvas where the wave lives -->
-  <radialGradient id="artBgBass" cx="50%" cy="85%" r="75%">
-    <stop offset="0" stop-color="#3D1E0A"/>
-    <stop offset="0.45" stop-color="#1F1520"/>
-    <stop offset="1" stop-color="#0B0812"/>
-  </radialGradient>
-  <radialGradient id="artBgTreble" cx="50%" cy="15%" r="75%">
-    <stop offset="0" stop-color="#0A1A3D"/>
-    <stop offset="0.45" stop-color="#1A1428"/>
-    <stop offset="1" stop-color="#080610"/>
-  </radialGradient>
-  <radialGradient id="artBgBal" cx="50%" cy="50%" r="80%">
-    <stop offset="0" stop-color="#1F1528"/>
-    <stop offset="0.5" stop-color="#161222"/>
-    <stop offset="1" stop-color="#08060F"/>
-  </radialGradient>
-
-  <radialGradient id="centerGlowBass">
-    <stop offset="0" stop-color="#FC941C" stop-opacity=".55"/>
-    <stop offset="1" stop-color="#FC941C" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="centerGlowTreble">
-    <stop offset="0" stop-color="#5CB3FF" stop-opacity=".55"/>
-    <stop offset="1" stop-color="#5CB3FF" stop-opacity="0"/>
-  </radialGradient>
-
-  <clipPath id="artClip"><rect x="35" y="110" width="240" height="240" rx="20"/></clipPath>
-
-  <!-- phone frames -->
-  <g id="pfL">
-    <rect width="310" height="750" rx="40" fill="#E8EAED" stroke="#D5D8DE" stroke-width="1.5"/>
-    <rect x="8" y="8" width="294" height="734" rx="34" fill="#FCFCFC"/>
-    <rect x="137" y="16" width="36" height="7" rx="3.5" fill="#E8EAED"/>
-    <text x="24" y="36" font-size="12" font-weight="700" fill="#111111">9:41</text>
-    <g fill="#111111"><rect x="238" y="30" width="3" height="6" rx="1"/><rect x="244" y="28" width="3" height="8" rx="1"/><rect x="250" y="26" width="3" height="10" rx="1"/></g>
-    <path d="M262 27a9 9 0 0 1 12 0" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    <circle cx="268" cy="33" r="1.6" fill="#111111"/>
-    <rect x="276" y="26" width="18" height="10" rx="3" stroke="#111111" stroke-width="1.2" fill="none"/>
-    <rect x="278" y="28" width="12" height="6" rx="1.5" fill="#111111"/>
-    <rect x="130" y="728" width="52" height="4" rx="2" fill="#111111" opacity=".5"/>
-  </g>
-  <g id="pfD">
-    <rect width="310" height="750" rx="40" fill="#1C2027" stroke="#2A2F38" stroke-width="1.5"/>
-    <rect x="8" y="8" width="294" height="734" rx="34" fill="#171A20"/>
-    <rect x="137" y="16" width="36" height="7" rx="3.5" fill="#0F1115"/>
-    <text x="24" y="36" font-size="12" font-weight="700" fill="#F5F7FA">9:41</text>
-    <g fill="#F5F7FA"><rect x="238" y="30" width="3" height="6" rx="1"/><rect x="244" y="28" width="3" height="8" rx="1"/><rect x="250" y="26" width="3" height="10" rx="1"/></g>
-    <path d="M262 27a9 9 0 0 1 12 0" stroke="#F5F7FA" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    <circle cx="268" cy="33" r="1.6" fill="#F5F7FA"/>
-    <rect x="276" y="26" width="18" height="10" rx="3" stroke="#F5F7FA" stroke-width="1.2" fill="none"/>
-    <rect x="278" y="28" width="12" height="6" rx="1.5" fill="#F5F7FA"/>
-    <rect x="130" y="728" width="52" height="4" rx="2" fill="#F5F7FA" opacity=".5"/>
-  </g>
-</defs>
-
-<rect width="1080" height="1680" fill="#F2F3F5"/>
-<text x="20" y="24" font-size="13" font-weight="700" fill="#111111">VISUALIZADOR ADAPTATIVO · SUBSTITUI CAPA QUANDO AUSENTE</text>
-<text x="20" y="40" font-size="10" fill="#8E8E93">Graves = ondas quentes na base · Agudos = ripples frios no topo · Mesmo design system</text>
-
-<!-- ============================================================ 1 · BASS · LIGHT ============================================================ -->
-<g transform="translate(30,55)">
-  <use href="#pfL"/>
-
-  <!-- header -->
-  <path d="M21 78l5 5 5-5" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="155" y="84" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Tocando agora</text>
-  <circle cx="266" cy="82" r="1.5" fill="#111111"/><circle cx="272" cy="82" r="1.5" fill="#111111"/><circle cx="278" cy="82" r="1.5" fill="#111111"/>
-
-  <!-- WAVE ART · BASS HEAVY -->
-  <g clip-path="url(#artClip)">
-    <rect x="35" y="110" width="240" height="240" fill="url(#artBgBass)"/>
-    <!-- bass glow -->
-    <circle cx="155" cy="290" r="110" fill="url(#centerGlowBass)" opacity=".5"/>
-
-    <!-- concentric pulse rings (bass exhalando) -->
-    <circle cx="155" cy="230" r="105" fill="none" stroke="#FC941C" stroke-width="1.5" opacity=".35"/>
-    <circle cx="155" cy="230" r="82" fill="none" stroke="#FFB574" stroke-width="1.5" opacity=".28"/>
-    <circle cx="155" cy="230" r="58" fill="none" stroke="#FC941C" stroke-width="1" opacity=".22"/>
-
-    <!-- radial bars · 32 · bass-heavy heights -->
-    <g transform="translate(155 230)">
-      <!-- top (treble, blue) -->
-      <rect x="-3" y="-115" width="6" height="12" rx="3" fill="#5CB3FF" transform="rotate(0)"/>
-      <rect x="-3" y="-115" width="6" height="12" rx="3" fill="#5CB3FF" transform="rotate(11.25)"/>
-      <rect x="-3" y="-115" width="6" height="13" rx="3" fill="#5CB3FF" transform="rotate(22.5)"/>
-      <rect x="-3" y="-115" width="6" height="16" rx="3" fill="#5CB3FF" transform="rotate(33.75)"/>
-      <!-- right transition -->
-      <rect x="-3" y="-115" width="6" height="18" rx="3" fill="#FFB574" transform="rotate(45)"/>
-      <rect x="-3" y="-115" width="6" height="23" rx="3" fill="#FFB574" transform="rotate(56.25)"/>
-      <rect x="-3" y="-115" width="6" height="27" rx="3" fill="#FFB574" transform="rotate(67.5)"/>
-      <rect x="-3" y="-115" width="6" height="34" rx="3" fill="#FFB574" transform="rotate(78.75)"/>
-      <rect x="-3" y="-115" width="6" height="38" rx="3" fill="#FFB574" transform="rotate(90)"/>
-      <rect x="-3" y="-115" width="6" height="42" rx="3" fill="#FFB574" transform="rotate(101.25)"/>
-      <rect x="-3" y="-115" width="6" height="47" rx="3" fill="#FFB574" transform="rotate(112.5)"/>
-      <rect x="-3" y="-115" width="6" height="54" rx="3" fill="#FFB574" transform="rotate(123.75)"/>
-      <!-- bottom (bass, orange) -->
-      <rect x="-3" y="-115" width="6" height="58" rx="3" fill="#FC941C" transform="rotate(135)"/>
-      <rect x="-3" y="-115" width="6" height="62" rx="3" fill="#FC941C" transform="rotate(146.25)"/>
-      <rect x="-3" y="-115" width="6" height="62" rx="3" fill="#FC941C" transform="rotate(157.5)"/>
-      <rect x="-3" y="-115" width="6" height="66" rx="3" fill="#FC941C" transform="rotate(168.75)"/>
-      <rect x="-3" y="-115" width="6" height="65" rx="3" fill="#FC941C" transform="rotate(180)"/>
-      <rect x="-3" y="-115" width="6" height="64" rx="3" fill="#FC941C" transform="rotate(191.25)"/>
-      <rect x="-3" y="-115" width="6" height="64" rx="3" fill="#FC941C" transform="rotate(202.5)"/>
-      <rect x="-3" y="-115" width="6" height="59" rx="3" fill="#FC941C" transform="rotate(213.75)"/>
-      <!-- left transition -->
-      <rect x="-3" y="-115" width="6" height="59" rx="3" fill="#FFB574" transform="rotate(225)"/>
-      <rect x="-3" y="-115" width="6" height="52" rx="3" fill="#FFB574" transform="rotate(236.25)"/>
-      <rect x="-3" y="-115" width="6" height="49" rx="3" fill="#FFB574" transform="rotate(247.5)"/>
-      <rect x="-3" y="-115" width="6" height="43" rx="3" fill="#FFB574" transform="rotate(258.75)"/>
-      <rect x="-3" y="-115" width="6" height="39" rx="3" fill="#FFB574" transform="rotate(270)"/>
-      <rect x="-3" y="-115" width="6" height="31" rx="3" fill="#FFB574" transform="rotate(281.25)"/>
-      <rect x="-3" y="-115" width="6" height="28" rx="3" fill="#FFB574" transform="rotate(292.5)"/>
-      <rect x="-3" y="-115" width="6" height="21" rx="3" fill="#FFB574" transform="rotate(303.75)"/>
-      <!-- top-left (treble, blue) -->
-      <rect x="-3" y="-115" width="6" height="18" rx="3" fill="#5CB3FF" transform="rotate(315)"/>
-      <rect x="-3" y="-115" width="6" height="16" rx="3" fill="#5CB3FF" transform="rotate(326.25)"/>
-      <rect x="-3" y="-115" width="6" height="11" rx="3" fill="#5CB3FF" transform="rotate(337.5)"/>
-      <rect x="-3" y="-115" width="6" height="12" rx="3" fill="#5CB3FF" transform="rotate(348.75)"/>
-    </g>
-
-    <!-- center inner disc -->
-    <circle cx="155" cy="230" r="26" fill="#0B0812" opacity=".9"/>
-    <text x="155" y="228" font-size="11" font-weight="700" fill="#FC941C" text-anchor="middle">128</text>
-    <text x="155" y="240" font-size="6" letter-spacing="1" fill="#9BA3B0" text-anchor="middle">BPM</text>
-
-    <!-- badge "auto" -->
-    <rect x="42" y="117" width="74" height="18" rx="9" fill="#000000" fill-opacity=".35"/>
-    <circle cx="52" cy="126" r="2" fill="#FC941C"/>
-    <text x="58" y="129" font-size="7" font-weight="700" fill="#FFFFFF">VISUALIZADOR</text>
-  </g>
-
-  <text x="20" y="392" font-size="18" font-weight="700" fill="#111111">Golden Hour</text>
-  <text x="20" y="412" font-size="11" fill="#8E8E93">JVKE · 3:29</text>
-  <g transform="translate(260, 388)">
-    <path d="M12 2 C 8 -2, 2 0, 2 6 C 2 11, 8 15, 12 18 C 16 15, 22 11, 22 6 C 22 0, 16 -2, 12 2 Z" fill="#FC941C"/>
-  </g>
-
-  <rect x="20" y="436" width="270" height="4" rx="2" fill="#E8EAED"/>
-  <rect x="20" y="436" width="122" height="4" rx="2" fill="#FC941C"/>
-  <circle cx="142" cy="438" r="6" fill="#FC941C" stroke="#FFFFFF" stroke-width="2"/>
-  <text x="20" y="460" font-size="9" fill="#8E8E93">1:42</text>
-  <text x="290" y="460" font-size="9" fill="#8E8E93" text-anchor="end">3:29</text>
-
-  <g transform="translate(46, 490)" stroke="#8E8E93" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-8 -4 l8 4 l-8 4"/><path d="M-8 4 l8 -4 l-8 -4"/>
-  </g>
-  <g transform="translate(104, 490)">
-    <rect x="-10" y="-8" width="2" height="16" fill="#111111"/>
-    <path d="M8 -8 L-8 0 L8 8 Z" fill="#111111"/>
-  </g>
-  <circle cx="155" cy="490" r="28" fill="#FC941C"/>
-  <path d="M149 477 L163 490 L149 503 Z" fill="#FFFFFF"/>
-  <g transform="translate(206, 490)">
-    <rect x="8" y="-8" width="2" height="16" fill="#111111"/>
-    <path d="M-8 -8 L8 0 L-8 8 Z" fill="#111111"/>
-  </g>
-  <g transform="translate(260, 490)" stroke="#8E8E93" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-8 -4 a8 8 0 1 1 0 8"/><path d="M-8 -8 l0 4 l4 0"/>
-  </g>
-
-  <text x="155" y="562" font-size="9" fill="#8E8E93" text-anchor="middle">Visualizador · sem capa disponível</text>
-  <text x="155" y="578" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Graves dominantes · 128 BPM</text>
-
-  <rect x="20" y="600" width="82" height="36" rx="18" fill="#F2F3F5"/>
-  <text x="61" y="622" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Fila</text>
-  <rect x="114" y="600" width="82" height="36" rx="18" fill="#F2F3F5"/>
-  <text x="155" y="622" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Estilo</text>
-  <rect x="208" y="600" width="82" height="36" rx="18" fill="#F2F3F5"/>
-  <text x="249" y="622" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Salvar</text>
-</g>
-
-<!-- ============================================================ 2 · TREBLE · LIGHT ============================================================ -->
-<g transform="translate(380,55)">
-  <use href="#pfL"/>
-
-  <path d="M21 78l5 5 5-5" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="155" y="84" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Tocando agora</text>
-  <circle cx="266" cy="82" r="1.5" fill="#111111"/><circle cx="272" cy="82" r="1.5" fill="#111111"/><circle cx="278" cy="82" r="1.5" fill="#111111"/>
-
-  <g clip-path="url(#artClip)">
-    <rect x="35" y="110" width="240" height="240" fill="url(#artBgTreble)"/>
-    <circle cx="155" cy="170" r="110" fill="url(#centerGlowTreble)" opacity=".5"/>
-
-    <!-- treble sparkles -->
-    <circle cx="75" cy="160" r="1.5" fill="#5CB3FF" opacity=".8"/>
-    <circle cx="110" cy="140" r="1" fill="#FFFFFF" opacity=".6"/>
-    <circle cx="200" cy="150" r="1.5" fill="#5CB3FF" opacity=".8"/>
-    <circle cx="235" cy="180" r="1" fill="#FFFFFF" opacity=".6"/>
-    <circle cx="155" cy="130" r="1.5" fill="#FFFFFF" opacity=".9"/>
-    <circle cx="90" cy="200" r="1" fill="#5CB3FF" opacity=".6"/>
-    <circle cx="220" cy="210" r="1" fill="#FFFFFF" opacity=".5"/>
-
-    <!-- concentric ripples (agudos = finos, rápidos) -->
-    <circle cx="155" cy="230" r="108" fill="none" stroke="#5CB3FF" stroke-width=".8" opacity=".45"/>
-    <circle cx="155" cy="230" r="92" fill="none" stroke="#FFFFFF" stroke-width=".6" opacity=".3"/>
-    <circle cx="155" cy="230" r="76" fill="none" stroke="#5CB3FF" stroke-width=".6" opacity=".28"/>
-    <circle cx="155" cy="230" r="62" fill="none" stroke="#FFFFFF" stroke-width=".5" opacity=".2"/>
-
-    <!-- radial bars · treble-heavy -->
-    <g transform="translate(155 230)">
-      <rect x="-3" y="-115" width="6" height="65" rx="3" fill="#5CB3FF" transform="rotate(0)"/>
-      <rect x="-3" y="-115" width="6" height="65" rx="3" fill="#5CB3FF" transform="rotate(11.25)"/>
-      <rect x="-3" y="-115" width="6" height="64" rx="3" fill="#5CB3FF" transform="rotate(22.5)"/>
-      <rect x="-3" y="-115" width="6" height="59" rx="3" fill="#5CB3FF" transform="rotate(33.75)"/>
-      <rect x="-3" y="-115" width="6" height="58" rx="3" fill="#FFB574" transform="rotate(45)"/>
-      <rect x="-3" y="-115" width="6" height="52" rx="3" fill="#FFB574" transform="rotate(56.25)"/>
-      <rect x="-3" y="-115" width="6" height="49" rx="3" fill="#FFB574" transform="rotate(67.5)"/>
-      <rect x="-3" y="-115" width="6" height="41" rx="3" fill="#FFB574" transform="rotate(78.75)"/>
-      <rect x="-3" y="-115" width="6" height="38" rx="3" fill="#FFB574" transform="rotate(90)"/>
-      <rect x="-3" y="-115" width="6" height="33" rx="3" fill="#FFB574" transform="rotate(101.25)"/>
-      <rect x="-3" y="-115" width="6" height="26" rx="3" fill="#FFB574" transform="rotate(112.5)"/>
-      <rect x="-3" y="-115" width="6" height="22" rx="3" fill="#FFB574" transform="rotate(123.75)"/>
-      <rect x="-3" y="-115" width="6" height="17" rx="3" fill="#FC941C" transform="rotate(135)"/>
-      <rect x="-3" y="-115" width="6" height="15" rx="3" fill="#FC941C" transform="rotate(146.25)"/>
-      <rect x="-3" y="-115" width="6" height="13" rx="3" fill="#FC941C" transform="rotate(157.5)"/>
-      <rect x="-3" y="-115" width="6" height="10" rx="3" fill="#FC941C" transform="rotate(168.75)"/>
-      <rect x="-3" y="-115" width="6" height="10" rx="3" fill="#FC941C" transform="rotate(180)"/>
-      <rect x="-3" y="-115" width="6" height="12" rx="3" fill="#FC941C" transform="rotate(191.25)"/>
-      <rect x="-3" y="-115" width="6" height="12" rx="3" fill="#FC941C" transform="rotate(202.5)"/>
-      <rect x="-3" y="-115" width="6" height="14" rx="3" fill="#FC941C" transform="rotate(213.75)"/>
-      <rect x="-3" y="-115" width="6" height="19" rx="3" fill="#FFB574" transform="rotate(225)"/>
-      <rect x="-3" y="-115" width="6" height="22" rx="3" fill="#FFB574" transform="rotate(236.25)"/>
-      <rect x="-3" y="-115" width="6" height="26" rx="3" fill="#FFB574" transform="rotate(247.5)"/>
-      <rect x="-3" y="-115" width="6" height="32" rx="3" fill="#FFB574" transform="rotate(258.75)"/>
-      <rect x="-3" y="-115" width="6" height="39" rx="3" fill="#FFB574" transform="rotate(270)"/>
-      <rect x="-3" y="-115" width="6" height="43" rx="3" fill="#FFB574" transform="rotate(281.25)"/>
-      <rect x="-3" y="-115" width="6" height="47" rx="3" fill="#FFB574" transform="rotate(292.5)"/>
-      <rect x="-3" y="-115" width="6" height="54" rx="3" fill="#FFB574" transform="rotate(303.75)"/>
-      <rect x="-3" y="-115" width="6" height="56" rx="3" fill="#5CB3FF" transform="rotate(315)"/>
-      <rect x="-3" y="-115" width="6" height="61" rx="3" fill="#5CB3FF" transform="rotate(326.25)"/>
-      <rect x="-3" y="-115" width="6" height="62" rx="3" fill="#5CB3FF" transform="rotate(337.5)"/>
-      <rect x="-3" y="-115" width="6" height="65" rx="3" fill="#5CB3FF" transform="rotate(348.75)"/>
-    </g>
-
-    <circle cx="155" cy="230" r="26" fill="#080610" opacity=".9"/>
-    <text x="155" y="228" font-size="11" font-weight="700" fill="#5CB3FF" text-anchor="middle">16k</text>
-    <text x="155" y="240" font-size="6" letter-spacing="1" fill="#9BA3B0" text-anchor="middle">HZ</text>
-
-    <rect x="42" y="117" width="74" height="18" rx="9" fill="#000000" fill-opacity=".35"/>
-    <circle cx="52" cy="126" r="2" fill="#5CB3FF"/>
-    <text x="58" y="129" font-size="7" font-weight="700" fill="#FFFFFF">VISUALIZADOR</text>
-  </g>
-
-  <text x="20" y="392" font-size="18" font-weight="700" fill="#111111">Clair de Lune</text>
-  <text x="20" y="412" font-size="11" fill="#8E8E93">Debussy · 4:52</text>
-  <g transform="translate(260, 388)">
-    <path d="M12 2 C 8 -2, 2 0, 2 6 C 2 11, 8 15, 12 18 C 16 15, 22 11, 22 6 C 22 0, 16 -2, 12 2 Z" fill="#8E8E93"/>
-  </g>
-
-  <rect x="20" y="436" width="270" height="4" rx="2" fill="#E8EAED"/>
-  <rect x="20" y="436" width="184" height="4" rx="2" fill="#5CB3FF"/>
-  <circle cx="204" cy="438" r="6" fill="#5CB3FF" stroke="#FFFFFF" stroke-width="2"/>
-  <text x="20" y="460" font-size="9" fill="#8E8E93">2:14</text>
-  <text x="290" y="460" font-size="9" fill="#8E8E93" text-anchor="end">4:52</text>
-
-  <g transform="translate(46, 490)" stroke="#8E8E93" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-8 -4 l8 4 l-8 4"/><path d="M-8 4 l8 -4 l-8 -4"/>
-  </g>
-  <g transform="translate(104, 490)">
-    <rect x="-10" y="-8" width="2" height="16" fill="#111111"/>
-    <path d="M8 -8 L-8 0 L8 8 Z" fill="#111111"/>
-  </g>
-  <circle cx="155" cy="490" r="28" fill="#5CB3FF"/>
-  <path d="M149 477 L163 490 L149 503 Z" fill="#FFFFFF"/>
-  <g transform="translate(206, 490)">
-    <rect x="8" y="-8" width="2" height="16" fill="#111111"/>
-    <path d="M-8 -8 L8 0 L-8 8 Z" fill="#111111"/>
-  </g>
-  <g transform="translate(260, 490)" stroke="#8E8E93" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-8 -4 a8 8 0 1 1 0 8"/><path d="M-8 -8 l0 4 l4 0"/>
-  </g>
-
-  <text x="155" y="562" font-size="9" fill="#8E8E93" text-anchor="middle">Visualizador · sem capa disponível</text>
-  <text x="155" y="578" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Agudos dominantes · 16 kHz</text>
-
-  <rect x="20" y="600" width="82" height="36" rx="18" fill="#F2F3F5"/>
-  <text x="61" y="622" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Fila</text>
-  <rect x="114" y="600" width="82" height="36" rx="18" fill="#F2F3F5"/>
-  <text x="155" y="622" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Estilo</text>
-  <rect x="208" y="600" width="82" height="36" rx="18" fill="#F2F3F5"/>
-  <text x="249" y="622" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Salvar</text>
-</g>
-
-<!-- ============================================================ 3 · BALANCED · LIGHT ============================================================ -->
-<g transform="translate(730,55)">
-  <use href="#pfL"/>
-
-  <path d="M21 78l5 5 5-5" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="155" y="84" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Tocando agora</text>
-  <circle cx="266" cy="82" r="1.5" fill="#111111"/><circle cx="272" cy="82" r="1.5" fill="#111111"/><circle cx="278" cy="82" r="1.5" fill="#111111"/>
-
-  <g clip-path="url(#artClip)">
-    <rect x="35" y="110" width="240" height="240" fill="url(#artBgBal)"/>
-    <circle cx="155" cy="230" r="110" fill="url(#centerGlowBass)" opacity=".25"/>
-
-    <!-- balanced ripples · mix de quente e frio -->
-    <circle cx="155" cy="230" r="100" fill="none" stroke="#FFB574" stroke-width="1" opacity=".35"/>
-    <circle cx="155" cy="230" r="80" fill="none" stroke="#5CB3FF" stroke-width="1" opacity=".3"/>
-    <circle cx="155" cy="230" r="60" fill="none" stroke="#FC941C" stroke-width=".8" opacity=".25"/>
-
-    <!-- radial bars · balanced -->
-    <g transform="translate(155 230)">
-      <rect x="-3" y="-115" width="6" height="35" rx="3" fill="#5CB3FF" transform="rotate(0)"/>
-      <rect x="-3" y="-115" width="6" height="40" rx="3" fill="#5CB3FF" transform="rotate(11.25)"/>
-      <rect x="-3" y="-115" width="6" height="45" rx="3" fill="#5CB3FF" transform="rotate(22.5)"/>
-      <rect x="-3" y="-115" width="6" height="50" rx="3" fill="#5CB3FF" transform="rotate(33.75)"/>
-      <rect x="-3" y="-115" width="6" height="42" rx="3" fill="#FFB574" transform="rotate(45)"/>
-      <rect x="-3" y="-115" width="6" height="48" rx="3" fill="#FFB574" transform="rotate(56.25)"/>
-      <rect x="-3" y="-115" width="6" height="52" rx="3" fill="#FFB574" transform="rotate(67.5)"/>
-      <rect x="-3" y="-115" width="6" height="45" rx="3" fill="#FFB574" transform="rotate(78.75)"/>
-      <rect x="-3" y="-115" width="6" height="38" rx="3" fill="#FFB574" transform="rotate(90)"/>
-      <rect x="-3" y="-115" width="6" height="42" rx="3" fill="#FFB574" transform="rotate(101.25)"/>
-      <rect x="-3" y="-115" width="6" height="50" rx="3" fill="#FFB574" transform="rotate(112.5)"/>
-      <rect x="-3" y="-115" width="6" height="55" rx="3" fill="#FFB574" transform="rotate(123.75)"/>
-      <rect x="-3" y="-115" width="6" height="48" rx="3" fill="#FC941C" transform="rotate(135)"/>
-      <rect x="-3" y="-115" width="6" height="55" rx="3" fill="#FC941C" transform="rotate(146.25)"/>
-      <rect x="-3" y="-115" width="6" height="58" rx="3" fill="#FC941C" transform="rotate(157.5)"/>
-      <rect x="-3" y="-115" width="6" height="62" rx="3" fill="#FC941C" transform="rotate(168.75)"/>
-      <rect x="-3" y="-115" width="6" height="58" rx="3" fill="#FC941C" transform="rotate(180)"/>
-      <rect x="-3" y="-115" width="6" height="52" rx="3" fill="#FC941C" transform="rotate(191.25)"/>
-      <rect x="-3" y="-115" width="6" height="48" rx="3" fill="#FC941C" transform="rotate(202.5)"/>
-      <rect x="-3" y="-115" width="6" height="42" rx="3" fill="#FC941C" transform="rotate(213.75)"/>
-      <rect x="-3" y="-115" width="6" height="38" rx="3" fill="#FFB574" transform="rotate(225)"/>
-      <rect x="-3" y="-115" width="6" height="44" rx="3" fill="#FFB574" transform="rotate(236.25)"/>
-      <rect x="-3" y="-115" width="6" height="48" rx="3" fill="#FFB574" transform="rotate(247.5)"/>
-      <rect x="-3" y="-115" width="6" height="42" rx="3" fill="#FFB574" transform="rotate(258.75)"/>
-      <rect x="-3" y="-115" width="6" height="35" rx="3" fill="#FFB574" transform="rotate(270)"/>
-      <rect x="-3" y="-115" width="6" height="40" rx="3" fill="#FFB574" transform="rotate(281.25)"/>
-      <rect x="-3" y="-115" width="6" height="45" rx="3" fill="#FFB574" transform="rotate(292.5)"/>
-      <rect x="-3" y="-115" width="6" height="42" rx="3" fill="#FFB574" transform="rotate(303.75)"/>
-      <rect x="-3" y="-115" width="6" height="38" rx="3" fill="#5CB3FF" transform="rotate(315)"/>
-      <rect x="-3" y="-115" width="6" height="42" rx="3" fill="#5CB3FF" transform="rotate(326.25)"/>
-      <rect x="-3" y="-115" width="6" height="48" rx="3" fill="#5CB3FF" transform="rotate(337.5)"/>
-      <rect x="-3" y="-115" width="6" height="40" rx="3" fill="#5CB3FF" transform="rotate(348.75)"/>
-    </g>
-
-    <circle cx="155" cy="230" r="26" fill="#08060F" opacity=".9"/>
-    <text x="155" y="228" font-size="9" font-weight="700" fill="#FFB574" text-anchor="middle">MIX</text>
-    <text x="155" y="240" font-size="6" letter-spacing="1" fill="#9BA3B0" text-anchor="middle">FULL</text>
-
-    <rect x="42" y="117" width="74" height="18" rx="9" fill="#000000" fill-opacity=".35"/>
-    <circle cx="52" cy="126" r="2" fill="#FFB574"/>
-    <text x="58" y="129" font-size="7" font-weight="700" fill="#FFFFFF">VISUALIZADOR</text>
-  </g>
-
-  <text x="20" y="392" font-size="18" font-weight="700" fill="#111111">Bohemian Rhapsody</text>
-  <text x="20" y="412" font-size="11" fill="#8E8E93">Queen · 5:55</text>
-  <g transform="translate(260, 388)">
-    <path d="M12 2 C 8 -2, 2 0, 2 6 C 2 11, 8 15, 12 18 C 16 15, 22 11, 22 6 C 22 0, 16 -2, 12 2 Z" fill="#8E8E93"/>
-  </g>
-
-  <rect x="20" y="436" width="270" height="4" rx="2" fill="#E8EAED"/>
-  <rect x="20" y="436" width="94" height="4" rx="2" fill="#FFB574"/>
-  <circle cx="114" cy="438" r="6" fill="#FFB574" stroke="#FFFFFF" stroke-width="2"/>
-  <text x="20" y="460" font-size="9" fill="#8E8E93">1:08</text>
-  <text x="290" y="460" font-size="9" fill="#8E8E93" text-anchor="end">5:55</text>
-
-  <g transform="translate(46, 490)" stroke="#8E8E93" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-8 -4 l8 4 l-8 4"/><path d="M-8 4 l8 -4 l-8 -4"/>
-  </g>
-  <g transform="translate(104, 490)">
-    <rect x="-10" y="-8" width="2" height="16" fill="#111111"/>
-    <path d="M8 -8 L-8 0 L8 8 Z" fill="#111111"/>
-  </g>
-  <circle cx="155" cy="490" r="28" fill="#FFB574"/>
-  <path d="M149 477 L163 490 L149 503 Z" fill="#FFFFFF"/>
-  <g transform="translate(206, 490)">
-    <rect x="8" y="-8" width="2" height="16" fill="#111111"/>
-    <path d="M-8 -8 L8 0 L-8 8 Z" fill="#111111"/>
-  </g>
-  <g transform="translate(260, 490)" stroke="#8E8E93" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-8 -4 a8 8 0 1 1 0 8"/><path d="M-8 -8 l0 4 l4 0"/>
-  </g>
-
-  <text x="155" y="562" font-size="9" fill="#8E8E93" text-anchor="middle">Visualizador · sem capa disponível</text>
-  <text x="155" y="578" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Espectro completo · mix dinâmico</text>
-
-  <rect x="20" y="600" width="82" height="36" rx="18" fill="#F2F3F5"/>
-  <text x="61" y="622" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Fila</text>
-  <rect x="114" y="600" width="82" height="36" rx="18" fill="#F2F3F5"/>
-  <text x="155" y="622" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Estilo</text>
-  <rect x="208" y="600" width="82" height="36" rx="18" fill="#F2F3F5"/>
-  <text x="249" y="622" font-size="10" font-weight="600" fill="#111111" text-anchor="middle">Salvar</text>
-</g>
-
-<!-- ============================================================ 4 · BASS · DARK ============================================================ -->
-<g transform="translate(30,855)">
-  <use href="#pfD"/>
-
-  <path d="M21 78l5 5 5-5" stroke="#F5F7FA" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="155" y="84" font-size="10" font-weight="600" fill="#F5F7FA" text-anchor="middle">Tocando agora</text>
-  <circle cx="266" cy="82" r="1.5" fill="#F5F7FA"/><circle cx="272" cy="82" r="1.5" fill="#F5F7FA"/><circle cx="278" cy="82" r="1.5" fill="#F5F7FA"/>
-
-  <g clip-path="url(#artClip)">
-    <rect x="35" y="110" width="240" height="240" fill="url(#artBgBass)"/>
-    <circle cx="155" cy="290" r="110" fill="url(#centerGlowBass)" opacity=".5"/>
-
-    <circle cx="155" cy="230" r="105" fill="none" stroke="#FC941C" stroke-width="1.5" opacity=".4"/>
-    <circle cx="155" cy="230" r="82" fill="none" stroke="#FFB574" stroke-width="1.5" opacity=".3"/>
-    <circle cx="155" cy="230" r="58" fill="none" stroke="#FC941C" stroke-width="1" opacity=".22"/>
-
-    <g transform="translate(155 230)">
-      <rect x="-3" y="-115" width="6" height="12" rx="3" fill="#5CB3FF" transform="rotate(0)"/>
-      <rect x="-3" y="-115" width="6" height="12" rx="3" fill="#5CB3FF" transform="rotate(11.25)"/>
-      <rect x="-3" y="-115" width="6" height="13" rx="3" fill="#5CB3FF" transform="rotate(22.5)"/>
-      <rect x="-3" y="-115" width="6" height="16" rx="3" fill="#5CB3FF" transform="rotate(33.75)"/>
-      <rect x="-3" y="-115" width="6" height="18" rx="3" fill="#FFB574" transform="rotate(45)"/>
-      <rect x="-3" y="-115" width="6" height="23" rx="3" fill="#FFB574" transform="rotate(56.25)"/>
-      <rect x="-3" y="-115" width="6" height="27" rx="3" fill="#FFB574" transform="rotate(67.5)"/>
-      <rect x="-3" y="-115" width="6" height="34" rx="3" fill="#FFB574" transform="rotate(78.75)"/>
-      <rect x="-3" y="-115" width="6" height="38" rx="3" fill="#FFB574" transform="rotate(90)"/>
-      <rect x="-3" y="-115" width="6" height="42" rx="3" fill="#FFB574" transform="rotate(101.25)"/>
-      <rect x="-3" y="-115" width="6" height="47" rx="3" fill="#FFB574" transform="rotate(112.5)"/>
-      <rect x="-3" y="-115" width="6" height="54" rx="3" fill="#FFB574" transform="rotate(123.75)"/>
-      <rect x="-3" y="-115" width="6" height="58" rx="3" fill="#FC941C" transform="rotate(135)"/>
-      <rect x="-3" y="-115" width="6" height="62" rx="3" fill="#FC941C" transform="rotate(146.25)"/>
-      <rect x="-3" y="-115" width="6" height="62" rx="3" fill="#FC941C" transform="rotate(157.5)"/>
-      <rect x="-3" y="-115" width="6" height="66" rx="3" fill="#FC941C" transform="rotate(168.75)"/>
-      <rect x="-3" y="-115" width="6" height="65" rx="3" fill="#FC941C" transform="rotate(180)"/>
-      <rect x="-3" y="-115" width="6" height="64" rx="3" fill="#FC941C" transform="rotate(191.25)"/>
-      <rect x="-3" y="-115" width="6" height="64" rx="3" fill="#FC941C" transform="rotate(202.5)"/>
-      <rect x="-3" y="-115" width="6" height="59" rx="3" fill="#FC941C" transform="rotate(213.75)"/>
-      <rect x="-3" y="-115" width="6" height="59" rx="3" fill="#FFB574" transform="rotate(225)"/>
-      <rect x="-3" y="-115" width="6" height="52" rx="3" fill="#FFB574" transform="rotate(236.25)"/>
-      <rect x="-3" y="-115" width="6" height="49" rx="3" fill="#FFB574" transform="rotate(247.5)"/>
-      <rect x="-3" y="-115" width="6" height="43" rx="3" fill="#FFB574" transform="rotate(258.75)"/>
-      <rect x="-3" y="-115" width="6" height="39" rx="3" fill="#FFB574" transform="rotate(270)"/>
-      <rect x="-3" y="-115" width="6" height="31" rx="3" fill="#FFB574" transform="rotate(281.25)"/>
-      <rect x="-3" y="-115" width="6" height="28" rx="3" fill="#FFB574" transform="rotate(292.5)"/>
-      <rect x="-3" y="-115" width="6" height="21" rx="3" fill="#FFB574" transform="rotate(303.75)"/>
-      <rect x="-3" y="-115" width="6" height="18" rx="3" fill="#5CB3FF" transform="rotate(315)"/>
-      <rect x="-3" y="-115" width="6" height="16" rx="3" fill="#5CB3FF" transform="rotate(326.25)"/>
-      <rect x="-3" y="-115" width="6" height="11" rx="3" fill="#5CB3FF" transform="rotate(337.5)"/>
-      <rect x="-3" y="-115" width="6" height="12" rx="3" fill="#5CB3FF" transform="rotate(348.75)"/>
-    </g>
-
-    <circle cx="155" cy="230" r="26" fill="#0B0812" opacity=".95"/>
-    <text x="155" y="228" font-size="11" font-weight="700" fill="#FC941C" text-anchor="middle">128</text>
-    <text x="155" y="240" font-size="6" letter-spacing="1" fill="#9BA3B0" text-anchor="middle">BPM</text>
-
-    <rect x="42" y="117" width="74" height="18" rx="9" fill="#000000" fill-opacity=".5"/>
-    <circle cx="52" cy="126" r="2" fill="#FC941C"/>
-    <text x="58" y="129" font-size="7" font-weight="700" fill="#FFFFFF">VISUALIZADOR</text>
-  </g>
-
-  <text x="20" y="392" font-size="18" font-weight="700" fill="#F5F7FA">Golden Hour</text>
-  <text x="20" y="412" font-size="11" fill="#9BA3B0">JVKE · 3:29</text>
-  <g transform="translate(260, 388)">
-    <path d="M12 2 C 8 -2, 2 0, 2 6 C 2 11, 8 15, 12 18 C 16 15, 22 11, 22 6 C 22 0, 16 -2, 12 2 Z" fill="#FC941C"/>
-  </g>
-
-  <rect x="20" y="436" width="270" height="4" rx="2" fill="#333840"/>
-  <rect x="20" y="436" width="122" height="4" rx="2" fill="#FC941C"/>
-  <circle cx="142" cy="438" r="6" fill="#FC941C" stroke="#171A20" stroke-width="2"/>
-  <text x="20" y="460" font-size="9" fill="#9BA3B0">1:42</text>
-  <text x="290" y="460" font-size="9" fill="#9BA3B0" text-anchor="end">3:29</text>
-
-  <g transform="translate(46, 490)" stroke="#9BA3B0" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-8 -4 l8 4 l-8 4"/><path d="M-8 4 l8 -4 l-8 -4"/>
-  </g>
-  <g transform="translate(104, 490)">
-    <rect x="-10" y="-8" width="2" height="16" fill="#F5F7FA"/>
-    <path d="M8 -8 L-8 0 L8 8 Z" fill="#F5F7FA"/>
-  </g>
-  <circle cx="155" cy="490" r="28" fill="#FC941C"/>
-  <path d="M149 477 L163 490 L149 503 Z" fill="#0F1115"/>
-  <g transform="translate(206, 490)">
-    <rect x="8" y="-8" width="2" height="16" fill="#F5F7FA"/>
-    <path d="M-8 -8 L8 0 L-8 8 Z" fill="#F5F7FA"/>
-  </g>
-  <g transform="translate(260, 490)" stroke="#9BA3B0" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-8 -4 a8 8 0 1 1 0 8"/><path d="M-8 -8 l0 4 l4 0"/>
-  </g>
-
-  <text x="155" y="562" font-size="9" fill="#9BA3B0" text-anchor="middle">Visualizador · sem capa disponível</text>
-  <text x="155" y="578" font-size="10" font-weight="600" fill="#F5F7FA" text-anchor="middle">Graves dominantes · 128 BPM</text>
-
-  <rect x="20" y="600" width="82" height="36" rx="18" fill="#272C34"/>
-  <text x="61" y="622" font-size="10" font-weight="600" fill="#F5F7FA" text-anchor="middle">Fila</text>
-  <rect x="114" y="600" width="82" height="36" rx="18" fill="#272C34"/>
-  <text x="155" y="622" font-size="10" font-weight="600" fill="#F5F7FA" text-anchor="middle">Estilo</text>
-  <rect x="208" y="600" width="82" height="36" rx="18" fill="#272C34"/>
-  <text x="249" y="622" font-size="10" font-weight="600" fill="#F5F7FA" text-anchor="middle">Salvar</text>
-</g>
-
-<!-- ============================================================ 5 · LIBRARY COM WAVES ============================================================ -->
-<g transform="translate(380,855)">
-  <use href="#pfL"/>
-
-  <text x="20" y="86" font-size="14" font-weight="700" fill="#111111">Música</text>
-  <circle cx="272" cy="80" r="12" fill="#F2F3F5"/>
-  <circle cx="270" cy="78" r="5" fill="none" stroke="#111111" stroke-width="1.6"/>
-  <line x1="274" y1="82" x2="278" y2="86" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
-
-  <rect x="20" y="104" width="270" height="32" rx="16" fill="#F2F3F5"/>
-  <circle cx="36" cy="120" r="4.5" fill="none" stroke="#8E8E93" stroke-width="1.4"/>
-  <line x1="39" y1="123" x2="42" y2="126" stroke="#8E8E93" stroke-width="1.4" stroke-linecap="round"/>
-  <text x="50" y="124" font-size="10" fill="#8E8E93">Buscar músicas...</text>
-
-  <rect x="20" y="148" width="52" height="26" rx="13" fill="#FC941C"/>
-  <text x="46" y="165" font-size="9" font-weight="600" fill="#FFFFFF" text-anchor="middle">Todos</text>
-  <rect x="78" y="148" width="56" height="26" rx="13" fill="#FFFFFF" filter="url(#sh)"/>
-  <text x="106" y="165" font-size="9" font-weight="600" fill="#111111" text-anchor="middle">Treino</text>
-  <rect x="140" y="148" width="62" height="26" rx="13" fill="#FFFFFF" filter="url(#sh)"/>
-  <text x="171" y="165" font-size="9" font-weight="600" fill="#111111" text-anchor="middle">Relaxar</text>
-  <rect x="208" y="148" width="56" height="26" rx="13" fill="#FFFFFF" filter="url(#sh)"/>
-  <text x="236" y="165" font-size="9" font-weight="600" fill="#111111" text-anchor="middle">Dormir</text>
-
-  <text x="20" y="204" font-size="11" font-weight="700" fill="#111111">Com visualizador</text>
-  <text x="272" y="204" font-size="8.5" fill="#8E8E93" text-anchor="end">3 sem capa</text>
-
-  <!-- item 1 · bass wave (mini) -->
-  <rect x="20" y="216" width="270" height="64" rx="12" fill="#FFFFFF" filter="url(#sh)"/>
-  <g transform="translate(32, 224)">
-    <rect width="48" height="48" rx="10" fill="url(#artBgBass)"/>
-    <g transform="translate(24, 24)">
-      <rect x="-1" y="-20" width="2" height="4" rx="1" fill="#5CB3FF" transform="rotate(0)"/>
-      <rect x="-1" y="-20" width="2" height="10" rx="1" fill="#FFB574" transform="rotate(45)"/>
-      <rect x="-1" y="-20" width="2" height="16" rx="1" fill="#FC941C" transform="rotate(90)"/>
-      <rect x="-1" y="-20" width="2" height="16" rx="1" fill="#FC941C" transform="rotate(135)"/>
-      <rect x="-1" y="-20" width="2" height="16" rx="1" fill="#FC941C" transform="rotate(180)"/>
-      <rect x="-1" y="-20" width="2" height="16" rx="1" fill="#FC941C" transform="rotate(225)"/>
-      <rect x="-1" y="-20" width="2" height="10" rx="1" fill="#FFB574" transform="rotate(270)"/>
-      <rect x="-1" y="-20" width="2" height="4" rx="1" fill="#5CB3FF" transform="rotate(315)"/>
-    </g>
-  </g>
-  <text x="92" y="240" font-size="10" font-weight="600" fill="#111111">Golden Hour</text>
-  <text x="92" y="255" font-size="8.5" fill="#8E8E93">JVKE · graves · 128 BPM</text>
-  <rect x="92" y="262" width="46" height="14" rx="7" fill="#FFF3E0"/>
-  <text x="115" y="271" font-size="6.5" font-weight="700" fill="#FC941C" text-anchor="middle">GRAVES</text>
-  <text x="278" y="250" font-size="9" fill="#8E8E93" text-anchor="end">›</text>
-
-  <!-- item 2 · treble wave (mini) -->
-  <rect x="20" y="288" width="270" height="64" rx="12" fill="#FFFFFF" filter="url(#sh)"/>
-  <g transform="translate(32, 296)">
-    <rect width="48" height="48" rx="10" fill="url(#artBgTreble)"/>
-    <g transform="translate(24, 24)">
-      <rect x="-1" y="-20" width="2" height="16" rx="1" fill="#5CB3FF" transform="rotate(0)"/>
-      <rect x="-1" y="-20" width="2" height="12" rx="1" fill="#FFB574" transform="rotate(45)"/>
-      <rect x="-1" y="-20" width="2" height="6" rx="1" fill="#FFB574" transform="rotate(90)"/>
-      <rect x="-1" y="-20" width="2" height="4" rx="1" fill="#FC941C" transform="rotate(135)"/>
-      <rect x="-1" y="-20" width="2" height="3" rx="1" fill="#FC941C" transform="rotate(180)"/>
-      <rect x="-1" y="-20" width="2" height="4" rx="1" fill="#FC941C" transform="rotate(225)"/>
-      <rect x="-1" y="-20" width="2" height="6" rx="1" fill="#FFB574" transform="rotate(270)"/>
-      <rect x="-1" y="-20" width="2" height="16" rx="1" fill="#5CB3FF" transform="rotate(315)"/>
-    </g>
-  </g>
-  <text x="92" y="312" font-size="10" font-weight="600" fill="#111111">Clair de Lune</text>
-  <text x="92" y="327" font-size="8.5" fill="#8E8E93">Debussy · agudos · 16 kHz</text>
-  <rect x="92" y="334" width="46" height="14" rx="7" fill="#E3F2FD"/>
-  <text x="115" y="343" font-size="6.5" font-weight="700" fill="#5CB3FF" text-anchor="middle">AGUDOS</text>
-  <text x="278" y="322" font-size="9" fill="#8E8E93" text-anchor="end">›</text>
-
-  <!-- item 3 · balanced wave (mini) -->
-  <rect x="20" y="360" width="270" height="64" rx="12" fill="#FFFFFF" filter="url(#sh)"/>
-  <g transform="translate(32, 368)">
-    <rect width="48" height="48" rx="10" fill="url(#artBgBal)"/>
-    <g transform="translate(24, 24)">
-      <rect x="-1" y="-20" width="2" height="10" rx="1" fill="#5CB3FF" transform="rotate(0)"/>
-      <rect x="-1" y="-20" width="2" height="10" rx="1" fill="#FFB574" transform="rotate(45)"/>
-      <rect x="-1" y="-20" width="2" height="12" rx="1" fill="#FFB574" transform="rotate(90)"/>
-      <rect x="-1" y="-20" width="2" height="14" rx="1" fill="#FC941C" transform="rotate(135)"/>
-      <rect x="-1" y="-20" width="2" height="14" rx="1" fill="#FC941C" transform="rotate(180)"/>
-      <rect x="-1" y="-20" width="2" height="12" rx="1" fill="#FFB574" transform="rotate(225)"/>
-      <rect x="-1" y="-20" width="2" height="10" rx="1" fill="#FFB574" transform="rotate(270)"/>
-      <rect x="-1" y="-20" width="2" height="10" rx="1" fill="#5CB3FF" transform="rotate(315)"/>
-    </g>
-  </g>
-  <text x="92" y="384" font-size="10" font-weight="600" fill="#111111">Bohemian Rhapsody</text>
-  <text x="92" y="399" font-size="8.5" fill="#8E8E93">Queen · espectro completo</text>
-  <rect x="92" y="406" width="34" height="14" rx="7" fill="#F2F3F5"/>
-  <text x="109" y="415" font-size="6.5" font-weight="700" fill="#111111" text-anchor="middle">MIX</text>
-  <text x="278" y="394" font-size="9" fill="#8E8E93" text-anchor="end">›</text>
-
-  <text x="20" y="446" font-size="11" font-weight="700" fill="#111111">Com capa</text>
-
-  <rect x="20" y="458" width="270" height="56" rx="12" fill="#FFFFFF" filter="url(#sh)"/>
-  <rect x="32" y="466" width="40" height="40" rx="8" fill="url(#albumPlaceholder)"/>
-  <text x="92" y="480" font-size="10" font-weight="600" fill="#111111">Blinding Lights</text>
-  <text x="92" y="495" font-size="8.5" fill="#8E8E93">The Weeknd · 3:20</text>
-
-  <rect x="20" y="522" width="270" height="56" rx="12" fill="#FFFFFF" filter="url(#sh)"/>
-  <rect x="32" y="530" width="40" height="40" rx="8" fill="url(#albumPlaceholder)"/>
-  <text x="92" y="544" font-size="10" font-weight="600" fill="#111111">Flowers</text>
-  <text x="92" y="559" font-size="8.5" fill="#8E8E93">Miley Cyrus · 3:20</text>
-
-  <linearGradient id="albumPlaceholder" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#7C5CE0"/><stop offset="1" stop-color="#E1306C"/>
+  <linearGradient id="albumWarm" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FC941C"/><stop offset=".6" stop-color="#FF5C7A"/><stop offset="1" stop-color="#E1306C"/>
+  </linearGradient>
+  <linearGradient id="albumCool" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7C5CE0"/><stop offset="1" stop-color="#4DA6FF"/>
   </linearGradient>
 
-  <use href="#bnL"/>
+  <radialGradient id="waveBg" cx="50%" cy="85%" r="80%">
+    <stop offset="0" stop-color="#3D1E0A"/>
+    <stop offset=".45" stop-color="#1F1520"/>
+    <stop offset="1" stop-color="#0B0812"/>
+  </radialGradient>
+  <radialGradient id="waveBgT" cx="50%" cy="15%" r="80%">
+    <stop offset="0" stop-color="#0A1A3D"/>
+    <stop offset=".45" stop-color="#1A1428"/>
+    <stop offset="1" stop-color="#080610"/>
+  </radialGradient>
+  <radialGradient id="glow">
+    <stop offset="0" stop-color="#FC941C" stop-opacity=".5"/>
+    <stop offset="1" stop-color="#FC941C" stop-opacity="0"/>
+  </radialGradient>
+
+  <linearGradient id="bottomGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0"/>
+    <stop offset=".7" stop-color="#000" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".7"/>
+  </linearGradient>
+
+  <clipPath id="cs1"><rect width="200" height="200" rx="24"/></clipPath>
+  <clipPath id="cs2"><rect width="200" height="200" rx="24"/></clipPath>
+  <clipPath id="cs3"><rect width="200" height="200" rx="24"/></clipPath>
+  <clipPath id="cs4"><rect width="200" height="200" rx="24"/></clipPath>
+  <clipPath id="cm1"><rect x="16" y="16" width="128" height="128" rx="14"/></clipPath>
+  <clipPath id="cm2"><rect x="16" y="16" width="128" height="128" rx="14"/></clipPath>
+  <clipPath id="cl1"><rect x="16" y="16" width="308" height="130" rx="14"/></clipPath>
+  <clipPath id="cl2"><rect x="16" y="16" width="308" height="130" rx="14"/></clipPath>
+</defs>
+
+<!-- WALLPAPER -->
+<rect width="1080" height="1250" fill="#E8EBF0"/>
+<g opacity=".35">
+  <circle cx="150" cy="200" r="280" fill="#FC941C"/>
+  <circle cx="950" cy="350" r="300" fill="#7C5CE0"/>
+  <circle cx="500" cy="750" r="360" fill="#4DA6FF"/>
+  <circle cx="100" cy="1100" r="260" fill="#FF5C7A"/>
+  <circle cx="980" cy="1050" r="280" fill="#FC941C"/>
 </g>
 
-<!-- ============================================================ 6 · ANATOMIA ============================================================ -->
-<g transform="translate(730,855)">
-  <use href="#pfL"/>
+<!-- HEADER -->
+<text x="30" y="40" font-size="16" font-weight="700" fill="#111111">WIDGETS · PLAYER DE MÚSICA</text>
+<text x="30" y="60" font-size="11" fill="#4A5058">4 tamanhos · Light + Dark · Com capa e com visualizador</text>
 
-  <path d="M26 74l-6 8 6 8" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="40" y="86" font-size="13" font-weight="700" fill="#111111">Como funciona</text>
+<!-- ==================================================== SECTION 1: SMALL ==================================================== -->
+<text x="30" y="98" font-size="10" font-weight="700" fill="#FC941C" letter-spacing="1">SMALL · 2×2</text>
 
-  <text x="155" y="120" font-size="10" fill="#8E8E93" text-anchor="middle">O visualizador mapeia a FFT da música</text>
-
-  <!-- Diagrama: círculo grande com legendas -->
-  <g transform="translate(155, 270)">
-    <!-- zonas -->
-    <path d="M-90 0 A 90 90 0 0 1 90 0" fill="#5CB3FF" fill-opacity=".15"/>
-    <path d="M-90 0 A 90 90 0 0 0 90 0" fill="#FC941C" fill-opacity=".15"/>
-    <line x1="-90" y1="0" x2="90" y2="0" stroke="#E8EAED" stroke-width="1.5" stroke-dasharray="3 3"/>
-
-    <!-- bars around for illustration -->
-    <g>
-      <rect x="-3" y="-90" width="6" height="20" rx="3" fill="#5CB3FF" transform="rotate(-67.5)"/>
-      <rect x="-3" y="-90" width="6" height="35" rx="3" fill="#5CB3FF" transform="rotate(-45)"/>
-      <rect x="-3" y="-90" width="6" height="50" rx="3" fill="#5CB3FF" transform="rotate(-22.5)"/>
-      <rect x="-3" y="-90" width="6" height="58" rx="3" fill="#5CB3FF" transform="rotate(0)"/>
-      <rect x="-3" y="-90" width="6" height="50" rx="3" fill="#5CB3FF" transform="rotate(22.5)"/>
-      <rect x="-3" y="-90" width="6" height="35" rx="3" fill="#5CB3FF" transform="rotate(45)"/>
-      <rect x="-3" y="-90" width="6" height="20" rx="3" fill="#5CB3FF" transform="rotate(67.5)"/>
-
-      <rect x="-3" y="-90" width="6" height="20" rx="3" fill="#FC941C" transform="rotate(-112.5)"/>
-      <rect x="-3" y="-90" width="6" height="35" rx="3" fill="#FC941C" transform="rotate(-135)"/>
-      <rect x="-3" y="-90" width="6" height="50" rx="3" fill="#FC941C" transform="rotate(-157.5)"/>
-      <rect x="-3" y="-90" width="6" height="58" rx="3" fill="#FC941C" transform="rotate(180)"/>
-      <rect x="-3" y="-90" width="6" height="50" rx="3" fill="#FC941C" transform="rotate(157.5)"/>
-      <rect x="-3" y="-90" width="6" height="35" rx="3" fill="#FC941C" transform="rotate(135)"/>
-      <rect x="-3" y="-90" width="6" height="20" rx="3" fill="#FC941C" transform="rotate(112.5)"/>
-    </g>
-
-    <circle cx="0" cy="0" r="22" fill="#FCFCFC"/>
-    <text x="0" y="-2" font-size="8" font-weight="700" fill="#111111" text-anchor="middle">20 Hz</text>
-    <text x="0" y="10" font-size="8" font-weight="700" fill="#111111" text-anchor="middle">20 kHz</text>
-
-    <!-- legendas laterais -->
-    <text x="-110" y="-50" font-size="8" font-weight="700" fill="#5CB3FF" text-anchor="middle">AGUDOS</text>
-    <text x="-110" y="-38" font-size="7" fill="#8E8E93" text-anchor="middle">4–20 kHz</text>
-    <text x="-110" y="-25" font-size="7" fill="#8E8E93" text-anchor="middle">ripples finos</text>
-
-    <text x="110" y="50" font-size="8" font-weight="700" fill="#FC941C" text-anchor="middle">GRAVES</text>
-    <text x="110" y="62" font-size="7" fill="#8E8E93" text-anchor="middle">20–250 Hz</text>
-    <text x="110" y="75" font-size="7" fill="#8E8E93" text-anchor="middle">ondas largas</text>
+<!-- Small 1 · Cover warm -->
+<g transform="translate(95, 110)" filter="url(#ws)">
+  <rect width="200" height="200" rx="24" fill="url(#albumWarm)"/>
+  <g clip-path="url(#cs1)">
+    <circle cx="100" cy="100" r="90" fill="#FFF" opacity=".05"/>
+    <circle cx="100" cy="100" r="60" fill="#FFF" opacity=".07"/>
+    <circle cx="100" cy="100" r="30" fill="#FFF" opacity=".1"/>
+    <rect x="0" y="130" width="200" height="70" fill="url(#bottomGrad)"/>
   </g>
-
-  <text x="20" y="400" font-size="11" font-weight="700" fill="#111111">O que cada elemento representa</text>
-
-  <rect x="20" y="414" width="270" height="44" rx="10" fill="#FFFFFF" filter="url(#sh)"/>
-  <rect x="32" y="424" width="24" height="24" rx="6" fill="#FC941C" fill-opacity=".15"/>
-  <circle cx="44" cy="436" r="6" fill="none" stroke="#FC941C" stroke-width="1.5"/>
-  <text x="66" y="431" font-size="9" font-weight="600" fill="#111111">Barras radiais · graves</text>
-  <text x="66" y="446" font-size="8" fill="#8E8E93">Altura = amplitude (energia) da faixa</text>
-
-  <rect x="20" y="464" width="270" height="44" rx="10" fill="#FFFFFF" filter="url(#sh)"/>
-  <rect x="32" y="474" width="24" height="24" rx="6" fill="#5CB3FF" fill-opacity=".15"/>
-  <circle cx="44" cy="486" r="6" fill="none" stroke="#5CB3FF" stroke-width="1.5"/>
-  <text x="66" y="481" font-size="9" font-weight="600" fill="#111111">Barras radiais · agudos</text>
-  <text x="66" y="496" font-size="8" fill="#8E8E93">Altura = amplitude da faixa aguda</text>
-
-  <rect x="20" y="514" width="270" height="44" rx="10" fill="#FFFFFF" filter="url(#sh)"/>
-  <rect x="32" y="524" width="24" height="24" rx="6" fill="#F2F3F5"/>
-  <circle cx="44" cy="536" r="6" fill="none" stroke="#111111" stroke-width="1"/>
-  <text x="66" y="531" font-size="9" font-weight="600" fill="#111111">Anéis concêntricos</text>
-  <text x="66" y="546" font-size="8" fill="#8E8E93">Pulsos de graves (cada batida)</text>
-
-  <rect x="20" y="564" width="270" height="44" rx="10" fill="#FFFFFF" filter="url(#sh)"/>
-  <rect x="32" y="574" width="24" height="24" rx="6" fill="#F2F3F5"/>
-  <circle cx="44" cy="586" r="6" fill="none" stroke="#111111" stroke-width="1"/>
-  <text x="66" y="581" font-size="9" font-weight="600" fill="#111111">Cor da barra</text>
-  <text x="66" y="596" font-size="8" fill="#8E8E93">Quente = grave · Frio = agudo</text>
-
-  <rect x="20" y="614" width="270" height="44" rx="10" fill="#F8F9FB"/>
-  <text x="34" y="632" font-size="9" font-weight="600" fill="#111111">Sem capa? Auto-gera um "fingerprint"</text>
-  <text x="34" y="648" font-size="8" fill="#8E8E93">Cada música tem uma assinatura própria</text>
+  <text x="16" y="174" font-size="12" font-weight="700" fill="#FFF">Golden Hour</text>
+  <text x="16" y="190" font-size="9" fill="#FFF" opacity=".85">JVKE · 3:29</text>
+  <circle cx="172" cy="172" r="16" fill="#FFF"/>
+  <rect x="166" y="166" width="3" height="12" rx="1" fill="#FC941C"/>
+  <rect x="173" y="166" width="3" height="12" rx="1" fill="#FC941C"/>
 </g>
 
-<!-- captions -->
-<g fill="#8E8E93" font-size="10" text-anchor="middle" font-weight="600">
-  <text x="185" y="820">1 · Graves · Light</text>
-  <text x="535" y="820">2 · Agudos · Light</text>
-  <text x="885" y="820">3 · Balanced · Light</text>
-  <text x="185" y="1620">4 · Graves · Dark</text>
-  <text x="535" y="1620">5 · Biblioteca com mini-waves</text>
-  <text x="885" y="1620">6 · Anatomia do mapeamento</text>
+<!-- Small 2 · Wave bass -->
+<g transform="translate(325, 110)" filter="url(#ws)">
+  <rect width="200" height="200" rx="24" fill="url(#waveBg)"/>
+  <g clip-path="url(#cs2)">
+    <circle cx="100" cy="200" r="140" fill="url(#glow)"/>
+    <g transform="translate(100, 100)">
+      <rect x="-2" y="-88" width="4" height="14" rx="2" fill="#5CB3FF" transform="rotate(0)"/>
+      <rect x="-2" y="-88" width="4" height="16" rx="2" fill="#5CB3FF" transform="rotate(22.5)"/>
+      <rect x="-2" y="-88" width="4" height="20" rx="2" fill="#5CB3FF" transform="rotate(45)"/>
+      <rect x="-2" y="-88" width="4" height="26" rx="2" fill="#FFB574" transform="rotate(67.5)"/>
+      <rect x="-2" y="-88" width="4" height="34" rx="2" fill="#FFB574" transform="rotate(90)"/>
+      <rect x="-2" y="-88" width="4" height="42" rx="2" fill="#FFB574" transform="rotate(112.5)"/>
+      <rect x="-2" y="-88" width="4" height="52" rx="2" fill="#FC941C" transform="rotate(135)"/>
+      <rect x="-2" y="-88" width="4" height="60" rx="2" fill="#FC941C" transform="rotate(157.5)"/>
+      <rect x="-2" y="-88" width="4" height="62" rx="2" fill="#FC941C" transform="rotate(180)"/>
+      <rect x="-2" y="-88" width="4" height="60" rx="2" fill="#FC941C" transform="rotate(202.5)"/>
+      <rect x="-2" y="-88" width="4" height="52" rx="2" fill="#FC941C" transform="rotate(225)"/>
+      <rect x="-2" y="-88" width="4" height="42" rx="2" fill="#FFB574" transform="rotate(247.5)"/>
+      <rect x="-2" y="-88" width="4" height="34" rx="2" fill="#FFB574" transform="rotate(270)"/>
+      <rect x="-2" y="-88" width="4" height="26" rx="2" fill="#FFB574" transform="rotate(292.5)"/>
+      <rect x="-2" y="-88" width="4" height="20" rx="2" fill="#5CB3FF" transform="rotate(315)"/>
+      <rect x="-2" y="-88" width="4" height="16" rx="2" fill="#5CB3FF" transform="rotate(337.5)"/>
+    </g>
+    <rect x="0" y="130" width="200" height="70" fill="url(#bottomGrad)"/>
+  </g>
+  <text x="16" y="174" font-size="12" font-weight="700" fill="#FFF">Blinding Lights</text>
+  <text x="16" y="190" font-size="9" fill="#FFF" opacity=".85">The Weeknd · 3:20</text>
+  <circle cx="172" cy="172" r="16" fill="#FFF"/>
+  <rect x="166" y="166" width="3" height="12" rx="1" fill="#FC941C"/>
+  <rect x="173" y="166" width="3" height="12" rx="1" fill="#FC941C"/>
 </g>
+
+<!-- Small 3 · Cover cool -->
+<g transform="translate(555, 110)" filter="url(#ws)">
+  <rect width="200" height="200" rx="24" fill="url(#albumCool)"/>
+  <g clip-path="url(#cs3)">
+    <circle cx="100" cy="100" r="90" fill="#FFF" opacity=".05"/>
+    <circle cx="100" cy="100" r="60" fill="#FFF" opacity=".07"/>
+    <circle cx="100" cy="100" r="30" fill="#FFF" opacity=".1"/>
+    <rect x="0" y="130" width="200" height="70" fill="url(#bottomGrad)"/>
+  </g>
+  <text x="16" y="174" font-size="12" font-weight="700" fill="#FFF">Flowers</text>
+  <text x="16" y="190" font-size="9" fill="#FFF" opacity=".85">Miley Cyrus · 3:20</text>
+  <circle cx="172" cy="172" r="16" fill="#FFF"/>
+  <rect x="166" y="166" width="3" height="12" rx="1" fill="#7C5CE0"/>
+  <rect x="173" y="166" width="3" height="12" rx="1" fill="#7C5CE0"/>
+</g>
+
+<!-- Small 4 · Wave treble -->
+<g transform="translate(785, 110)" filter="url(#ws)">
+  <rect width="200" height="200" rx="24" fill="url(#waveBgT)"/>
+  <g clip-path="url(#cs4)">
+    <circle cx="100" cy="80" r="120" fill="url(#glow)" opacity=".3"/>
+    <circle cx="60" cy="55" r="1.5" fill="#5CB3FF" opacity=".8"/>
+    <circle cx="140" cy="50" r="1.2" fill="#FFF" opacity=".7"/>
+    <circle cx="100" cy="70" r="1.5" fill="#FFF" opacity=".9"/>
+    <circle cx="75" cy="140" r="1" fill="#5CB3FF" opacity=".5"/>
+    <g transform="translate(100, 100)">
+      <rect x="-2" y="-88" width="4" height="62" rx="2" fill="#5CB3FF" transform="rotate(0)"/>
+      <rect x="-2" y="-88" width="4" height="62" rx="2" fill="#5CB3FF" transform="rotate(22.5)"/>
+      <rect x="-2" y="-88" width="4" height="56" rx="2" fill="#5CB3FF" transform="rotate(45)"/>
+      <rect x="-2" y="-88" width="4" height="48" rx="2" fill="#FFB574" transform="rotate(67.5)"/>
+      <rect x="-2" y="-88" width="4" height="38" rx="2" fill="#FFB574" transform="rotate(90)"/>
+      <rect x="-2" y="-88" width="4" height="26" rx="2" fill="#FFB574" transform="rotate(112.5)"/>
+      <rect x="-2" y="-88" width="4" height="16" rx="2" fill="#FC941C" transform="rotate(135)"/>
+      <rect x="-2" y="-88" width="4" height="12" rx="2" fill="#FC941C" transform="rotate(157.5)"/>
+      <rect x="-2" y="-88" width="4" height="10" rx="2" fill="#FC941C" transform="rotate(180)"/>
+      <rect x="-2" y="-88" width="4" height="12" rx="2" fill="#FC941C" transform="rotate(202.5)"/>
+      <rect x="-2" y="-88" width="4" height="16" rx="2" fill="#FC941C" transform="rotate(225)"/>
+      <rect x="-2" y="-88" width="4" height="26" rx="2" fill="#FFB574" transform="rotate(247.5)"/>
+      <rect x="-2" y="-88" width="4" height="38" rx="2" fill="#FFB574" transform="rotate(270)"/>
+      <rect x="-2" y="-88" width="4" height="48" rx="2" fill="#FFB574" transform="rotate(292.5)"/>
+      <rect x="-2" y="-88" width="4" height="56" rx="2" fill="#5CB3FF" transform="rotate(315)"/>
+      <rect x="-2" y="-88" width="4" height="62" rx="2" fill="#5CB3FF" transform="rotate(337.5)"/>
+    </g>
+    <rect x="0" y="130" width="200" height="70" fill="url(#bottomGrad)"/>
+  </g>
+  <text x="16" y="174" font-size="12" font-weight="700" fill="#FFF">Clair de Lune</text>
+  <text x="16" y="190" font-size="9" fill="#FFF" opacity=".85">Debussy · 4:52</text>
+  <circle cx="172" cy="172" r="16" fill="#FFF"/>
+  <rect x="166" y="166" width="3" height="12" rx="1" fill="#5CB3FF"/>
+  <rect x="173" y="166" width="3" height="12" rx="1" fill="#5CB3FF"/>
+</g>
+
+<!-- labels small -->
+<g fill="#4A5058" font-size="10" text-anchor="middle" font-weight="600">
+  <text x="195" y="335">Capa · quente</text>
+  <text x="425" y="335">Visualizador · graves</text>
+  <text x="655" y="335">Capa · fria</text>
+  <text x="885" y="335">Visualizador · agudos</text>
+</g>
+
+<!-- ==================================================== SECTION 2: MEDIUM ==================================================== -->
+<text x="30" y="370" font-size="10" font-weight="700" fill="#FC941C" letter-spacing="1">MEDIUM · 4×2</text>
+
+<!-- Medium 1 · Light with cover -->
+<g transform="translate(170, 380)" filter="url(#ws)">
+  <rect width="340" height="160" rx="24" fill="#FFFFFF"/>
+  <g clip-path="url(#cm1)">
+    <rect x="16" y="16" width="128" height="128" fill="url(#albumWarm)"/>
+    <circle cx="80" cy="80" r="55" fill="#FFF" opacity=".07"/>
+    <circle cx="80" cy="80" r="30" fill="#FFF" opacity=".1"/>
+  </g>
+  <text x="160" y="38" font-size="8" letter-spacing="1" font-weight="600" fill="#FC941C">TOCANDO AGORA</text>
+  <text x="160" y="64" font-size="14" font-weight="700" fill="#111111">Golden Hour</text>
+  <text x="160" y="82" font-size="10" fill="#8E8E93">JVKE · 3:29</text>
+  <rect x="160" y="96" width="164" height="3" rx="1.5" fill="#E8EAED"/>
+  <rect x="160" y="96" width="74" height="3" rx="1.5" fill="#FC941C"/>
+  <g transform="translate(195, 126)">
+    <rect x="-8" y="-5" width="2" height="10" rx="1" fill="#111111"/>
+    <path d="M6-5 L-4 0 L6 5 Z" fill="#111111"/>
+  </g>
+  <circle cx="242" cy="126" r="18" fill="#FC941C"/>
+  <rect x="236" y="120" width="3" height="12" rx="1" fill="#FFF"/>
+  <rect x="243" y="120" width="3" height="12" rx="1" fill="#FFF"/>
+  <g transform="translate(289, 126)">
+    <path d="M-6-5 L4 0 L-6 5 Z" fill="#111111"/>
+    <rect x="6" y="-5" width="2" height="10" rx="1" fill="#111111"/>
+  </g>
+</g>
+
+<!-- Medium 2 · Dark with wave -->
+<g transform="translate(570, 380)" filter="url(#wsD)">
+  <rect width="340" height="160" rx="24" fill="#1F2329"/>
+  <g clip-path="url(#cm2)">
+    <rect x="16" y="16" width="128" height="128" fill="url(#waveBg)"/>
+    <circle cx="80" cy="150" r="95" fill="url(#glow)" opacity=".55"/>
+    <g transform="translate(80, 80)">
+      <rect x="-2" y="-55" width="4" height="10" rx="2" fill="#5CB3FF" transform="rotate(0)"/>
+      <rect x="-2" y="-55" width="4" height="12" rx="2" fill="#5CB3FF" transform="rotate(22.5)"/>
+      <rect x="-2" y="-55" width="4" height="16" rx="2" fill="#5CB3FF" transform="rotate(45)"/>
+      <rect x="-2" y="-55" width="4" height="22" rx="2" fill="#FFB574" transform="rotate(67.5)"/>
+      <rect x="-2" y="-55" width="4" height="30" rx="2" fill="#FFB574" transform="rotate(90)"/>
+      <rect x="-2" y="-55" width="4" height="38" rx="2" fill="#FFB574" transform="rotate(112.5)"/>
+      <rect x="-2" y="-55" width="4" height="46" rx="2" fill="#FC941C" transform="rotate(135)"/>
+      <rect x="-2" y="-55" width="4" height="52" rx="2" fill="#FC941C" transform="rotate(157.5)"/>
+      <rect x="-2" y="-55" width="4" height="54" rx="2" fill="#FC941C" transform="rotate(180)"/>
+      <rect x="-2" y="-55" width="4" height="52" rx="2" fill="#FC941C" transform="rotate(202.5)"/>
+      <rect x="-2" y="-55" width="4" height="46" rx="2" fill="#FC941C" transform="rotate(225)"/>
+      <rect x="-2" y="-55" width="4" height="38" rx="2" fill="#FFB574" transform="rotate(247.5)"/>
+      <rect x="-2" y="-55" width="4" height="30" rx="2" fill="#FFB574" transform="rotate(270)"/>
+      <rect x="-2" y="-55" width="4" height="22" rx="2" fill="#FFB574" transform="rotate(292.5)"/>
+      <rect x="-2" y="-55" width="4" height="16" rx="2" fill="#5CB3FF" transform="rotate(315)"/>
+      <rect x="-2" y="-55" width="4" height="12" rx="2" fill="#5CB3FF" transform="rotate(337.5)"/>
+    </g>
+  </g>
+  <text x="160" y="38" font-size="8" letter-spacing="1" font-weight="600" fill="#FC941C">TOCANDO AGORA</text>
+  <text x="160" y="64" font-size="14" font-weight="700" fill="#F5F7FA">Bohemian Rhapsody</text>
+  <text x="160" y="82" font-size="10" fill="#9BA3B0">Queen · 5:55</text>
+  <rect x="160" y="96" width="164" height="3" rx="1.5" fill="#333840"/>
+  <rect x="160" y="96" width="94" height="3" rx="1.5" fill="#FC941C"/>
+  <g transform="translate(195, 126)">
+    <rect x="-8" y="-5" width="2" height="10" rx="1" fill="#F5F7FA"/>
+    <path d="M6-5 L-4 0 L6 5 Z" fill="#F5F7FA"/>
+  </g>
+  <circle cx="242" cy="126" r="18" fill="#FC941C"/>
+  <rect x="236" y="120" width="3" height="12" rx="1" fill="#0F1115"/>
+  <rect x="243" y="120" width="3" height="12" rx="1" fill="#0F1115"/>
+  <g transform="translate(289, 126)">
+    <path d="M-6-5 L4 0 L-6 5 Z" fill="#F5F7FA"/>
+    <rect x="6" y="-5" width="2" height="10" rx="1" fill="#F5F7FA"/>
+  </g>
+</g>
+
+<g fill="#4A5058" font-size="10" text-anchor="middle" font-weight="600">
+  <text x="340" y="565">Light · capa + controles</text>
+  <text x="740" y="565">Dark · visualizador</text>
+</g>
+
+<!-- ==================================================== SECTION 3: LARGE ==================================================== -->
+<text x="30" y="600" font-size="10" font-weight="700" fill="#FC941C" letter-spacing="1">LARGE · 4×4</text>
+
+<!-- Large 1 · Light with cover -->
+<g transform="translate(170, 610)" filter="url(#ws)">
+  <rect width="340" height="340" rx="24" fill="#FFFFFF"/>
+  <g clip-path="url(#cl1)">
+    <rect x="16" y="16" width="308" height="130" fill="url(#albumWarm)"/>
+    <circle cx="170" cy="81" r="110" fill="#FFF" opacity=".05"/>
+    <circle cx="170" cy="81" r="70" fill="#FFF" opacity=".08"/>
+    <circle cx="170" cy="81" r="40" fill="#FFF" opacity=".1"/>
+    <text x="34" y="40" font-size="8" letter-spacing="1.5" font-weight="700" fill="#FFF" opacity=".9">TOCANDO AGORA</text>
+  </g>
+  <text x="20" y="176" font-size="16" font-weight="700" fill="#111111">Golden Hour</text>
+  <text x="20" y="196" font-size="11" fill="#8E8E93">JVKE · 3:29 · Workout Mix</text>
+  <rect x="20" y="212" width="300" height="4" rx="2" fill="#E8EAED"/>
+  <rect x="20" y="212" width="130" height="4" rx="2" fill="#FC941C"/>
+  <circle cx="150" cy="214" r="4" fill="#FC941C" stroke="#FFF" stroke-width="1.5"/>
+  <text x="20" y="230" font-size="9" fill="#8E8E93">1:42</text>
+  <text x="320" y="230" font-size="9" fill="#8E8E93" text-anchor="end">3:29</text>
+  <g transform="translate(130, 264)">
+    <rect x="-8" y="-5" width="2" height="10" rx="1" fill="#111111"/>
+    <path d="M6-5 L-4 0 L6 5 Z" fill="#111111"/>
+  </g>
+  <circle cx="170" cy="264" r="20" fill="#FC941C"/>
+  <rect x="163" y="256" width="4" height="16" rx="1.5" fill="#FFF"/>
+  <rect x="172" y="256" width="4" height="16" rx="1.5" fill="#FFF"/>
+  <g transform="translate(210, 264)">
+    <path d="M-6-5 L4 0 L-6 5 Z" fill="#111111"/>
+    <rect x="6" y="-5" width="2" height="10" rx="1" fill="#111111"/>
+  </g>
+  <text x="20" y="300" font-size="8" letter-spacing="1" font-weight="700" fill="#8E8E93">A SEGUIR</text>
+  <rect x="20" y="308" width="300" height="32" rx="10" fill="#F8F9FB"/>
+  <rect x="26" y="314" width="20" height="20" rx="4" fill="url(#albumCool)"/>
+  <text x="54" y="323" font-size="9" font-weight="600" fill="#111111">Blinding Lights</text>
+  <text x="54" y="334" font-size="8" fill="#8E8E93">The Weeknd</text>
+  <text x="314" y="328" font-size="8" fill="#8E8E93" text-anchor="end">3:20</text>
+</g>
+
+<!-- Large 2 · Dark with horizontal wave -->
+<g transform="translate(570, 610)" filter="url(#wsD)">
+  <rect width="340" height="340" rx="24" fill="#1F2329"/>
+  <g clip-path="url(#cl2)">
+    <rect x="16" y="16" width="308" height="130" fill="url(#waveBg)"/>
+    <ellipse cx="100" cy="81" rx="140" ry="80" fill="url(#glow)" opacity=".4"/>
+    <rect x="20" y="15" width="6" height="100" rx="3" fill="#FC941C"/>
+    <rect x="32" y="20" width="6" height="90" rx="3" fill="#FC941C"/>
+    <rect x="44" y="12" width="6" height="106" rx="3" fill="#FC941C"/>
+    <rect x="56" y="25" width="6" height="80" rx="3" fill="#FC941C"/>
+    <rect x="68" y="18" width="6" height="94" rx="3" fill="#FC941C"/>
+    <rect x="80" y="22" width="6" height="86" rx="3" fill="#FC941C"/>
+    <rect x="92" y="25" width="6" height="80" rx="3" fill="#FFB574"/>
+    <rect x="104" y="30" width="6" height="70" rx="3" fill="#FFB574"/>
+    <rect x="116" y="28" width="6" height="74" rx="3" fill="#FFB574"/>
+    <rect x="128" y="35" width="6" height="60" rx="3" fill="#FFB574"/>
+    <rect x="140" y="40" width="6" height="50" rx="3" fill="#FFB574"/>
+    <rect x="152" y="32" width="6" height="66" rx="3" fill="#FFB574"/>
+    <rect x="164" y="45" width="6" height="40" rx="3" fill="#5CB3FF"/>
+    <rect x="176" y="50" width="6" height="30" rx="3" fill="#5CB3FF"/>
+    <rect x="188" y="48" width="6" height="34" rx="3" fill="#5CB3FF"/>
+    <rect x="200" y="53" width="6" height="24" rx="3" fill="#5CB3FF"/>
+    <rect x="212" y="55" width="6" height="20" rx="3" fill="#5CB3FF"/>
+    <rect x="224" y="52" width="6" height="26" rx="3" fill="#5CB3FF"/>
+    <rect x="236" y="56" width="6" height="18" rx="3" fill="#5CB3FF"/>
+    <rect x="248" y="53" width="6" height="24" rx="3" fill="#5CB3FF"/>
+    <rect x="260" y="57" width="6" height="16" rx="3" fill="#5CB3FF"/>
+    <rect x="272" y="54" width="6" height="22" rx="3" fill="#5CB3FF"/>
+    <rect x="284" y="58" width="6" height="14" rx="3" fill="#5CB3FF"/>
+    <rect x="296" y="55" width="6" height="20" rx="3" fill="#5CB3FF"/>
+    <text x="34" y="40" font-size="8" letter-spacing="1.5" font-weight="700" fill="#FFF" opacity=".9">VISUALIZADOR</text>
+  </g>
+  <text x="20" y="176" font-size="16" font-weight="700" fill="#F5F7FA">Bohemian Rhapsody</text>
+  <text x="20" y="196" font-size="11" fill="#9BA3B0">Queen · 5:55 · Rock Clássico</text>
+  <rect x="20" y="212" width="300" height="4" rx="2" fill="#333840"/>
+  <rect x="20" y="212" width="160" height="4" rx="2" fill="#FC941C"/>
+  <circle cx="180" cy="214" r="4" fill="#FC941C" stroke="#1F2329" stroke-width="1.5"/>
+  <text x="20" y="230" font-size="9" fill="#9BA3B0">2:48</text>
+  <text x="320" y="230" font-size="9" fill="#9BA3B0" text-anchor="end">5:55</text>
+  <g transform="translate(130, 264)">
+    <rect x="-8" y="-5" width="2" height="10" rx="1" fill="#F5F7FA"/>
+    <path d="M6-5 L-4 0 L6 5 Z" fill="#F5F7FA"/>
+  </g>
+  <circle cx="170" cy="264" r="20" fill="#FC941C"/>
+  <rect x="163" y="256" width="4" height="16" rx="1.5" fill="#0F1115"/>
+  <rect x="172" y="256" width="4" height="16" rx="1.5" fill="#0F1115"/>
+  <g transform="translate(210, 264)">
+    <path d="M-6-5 L4 0 L-6 5 Z" fill="#F5F7FA"/>
+    <rect x="6" y="-5" width="2" height="10" rx="1" fill="#F5F7FA"/>
+  </g>
+  <text x="20" y="300" font-size="8" letter-spacing="1" font-weight="700" fill="#9BA3B0">A SEGUIR</text>
+  <rect x="20" y="308" width="300" height="32" rx="10" fill="#272C34"/>
+  <rect x="26" y="314" width="20" height="20" rx="4" fill="url(#albumCool)"/>
+  <text x="54" y="323" font-size="9" font-weight="600" fill="#F5F7FA">Clair de Lune</text>
+  <text x="54" y="334" font-size="8" fill="#9BA3B0">Debussy</text>
+  <text x="314" y="328" font-size="8" fill="#9BA3B0" text-anchor="end">4:52</text>
+</g>
+
+<g fill="#4A5058" font-size="10" text-anchor="middle" font-weight="600">
+  <text x="340" y="975">Capa + fila · light</text>
+  <text x="740" y="975">Visualizador + fila · dark</text>
+</g>
+
+<!-- ==================================================== SECTION 4: SYSTEM ==================================================== -->
+<text x="30" y="1010" font-size="10" font-weight="700" fill="#FC941C" letter-spacing="1">SISTEMA · LOCK SCREEN + NOTIFICAÇÃO</text>
+
+<!-- Lock screen widget -->
+<g transform="translate(170, 1025)" filter="url(#wsD)">
+  <rect width="340" height="80" rx="20" fill="#0B0E12" fill-opacity=".82"/>
+  <rect x="14" y="18" width="44" height="44" rx="10" fill="url(#albumWarm)"/>
+  <circle cx="36" cy="40" r="12" fill="#FFF" opacity=".1"/>
+  <text x="72" y="36" font-size="12" font-weight="700" fill="#FFF">Golden Hour</text>
+  <text x="72" y="54" font-size="10" fill="#FFF" opacity=".65">JVKE · Tocando agora</text>
+  <circle cx="300" cy="40" r="16" fill="#FFF"/>
+  <rect x="294" y="34" width="3" height="12" rx="1" fill="#FC941C"/>
+  <rect x="301" y="34" width="3" height="12" rx="1" fill="#FC941C"/>
+</g>
+
+<!-- Android notification -->
+<g transform="translate(570, 1025)" filter="url(#wsD)">
+  <rect width="340" height="90" rx="20" fill="#1F2329"/>
+  <rect x="16" y="16" width="48" height="48" rx="8" fill="url(#albumWarm)"/>
+  <circle cx="40" cy="40" r="14" fill="#FFF" opacity=".1"/>
+  <text x="76" y="34" font-size="12" font-weight="700" fill="#F5F7FA">Golden Hour</text>
+  <text x="76" y="50" font-size="9" fill="#9BA3B0">JVKE · 3:29</text>
+  <text x="76" y="64" font-size="7" letter-spacing=".5" fill="#FC941C" font-weight="600">● TOCANDO</text>
+  <g transform="translate(258, 38)">
+    <rect x="-8" y="-5" width="2" height="10" rx="1" fill="#F5F7FA"/>
+    <path d="M6-5 L-4 0 L6 5 Z" fill="#F5F7FA"/>
+  </g>
+  <circle cx="288" cy="38" r="14" fill="#FC941C"/>
+  <rect x="283" y="32" width="3" height="12" rx="1" fill="#FFF"/>
+  <rect x="290" y="32" width="3" height="12" rx="1" fill="#FFF"/>
+  <g transform="translate(318, 38)">
+    <path d="M-6-5 L4 0 L-6 5 Z" fill="#F5F7FA"/>
+    <rect x="6" y="-5" width="2" height="10" rx="1" fill="#F5F7FA"/>
+  </g>
+  <rect x="16" y="76" width="308" height="3" rx="1.5" fill="#333840"/>
+  <rect x="16" y="76" width="120" height="3" rx="1.5" fill="#FC941C"/>
+  <circle cx="136" cy="77.5" r="3" fill="#FC941C"/>
+</g>
+
+<g fill="#4A5058" font-size="10" text-anchor="middle" font-weight="600">
+  <text x="340" y="1130">Lock screen · iOS/Android 14</text>
+  <text x="740" y="1140">Notificação · Android Media</text>
+</g>
+
+<!-- Footer -->
+<text x="540" y="1200" font-size="10" fill="#8E8E93" text-anchor="middle">Widgets se atualizam a cada 15–30 min · Toque abre o app · Toque longo personaliza</text>
 </svg>

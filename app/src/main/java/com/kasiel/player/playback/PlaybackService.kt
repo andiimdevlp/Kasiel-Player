@@ -13,7 +13,7 @@ import androidx.media3.session.MediaSessionService
 import com.kasiel.player.KasielApp
 import com.kasiel.player.MainActivity
 import com.kasiel.player.R
-import com.kasiel.player.widget.PlayerWidgetProvider
+import com.kasiel.player.widget.PlayerWidgetUpdater
 import com.kasiel.player.widget.WidgetSnapshot
 import com.kasiel.player.widget.WidgetStore
 
@@ -135,6 +135,18 @@ class PlaybackService : MediaSessionService() {
         val metadata = item?.mediaMetadata
         val current = WidgetStore.load(this)
         val artwork = metadata?.artworkUri?.takeIf { it.scheme == "file" }?.path
+        val duration = player.duration
+            .takeIf { it != C.TIME_UNSET && it > 0 }
+            ?: metadata?.durationMs
+            ?: 0
+        val nextIndex = player.currentMediaItemIndex + 1
+        val next = if (nextIndex in 0 until player.mediaItemCount) {
+            player.getMediaItemAt(nextIndex)
+        } else {
+            null
+        }
+        val nextMetadata = next?.mediaMetadata
+        val nextArtwork = nextMetadata?.artworkUri?.takeIf { it.scheme == "file" }?.path
         val snapshot = if (metadata != null) {
             WidgetSnapshot(
                 title = metadata.title?.toString().orEmpty(),
@@ -142,12 +154,18 @@ class PlaybackService : MediaSessionService() {
                 isPlaying = player.isPlaying,
                 active = player.mediaItemCount > 0,
                 artworkPath = artwork ?: current.artworkPath,
+                positionMs = player.currentPosition.coerceAtLeast(0),
+                durationMs = duration,
+                nextTitle = nextMetadata?.title?.toString().orEmpty(),
+                nextArtist = nextMetadata?.artist?.toString().orEmpty(),
+                nextArtworkPath = nextArtwork,
+                nextDurationMs = nextMetadata?.durationMs ?: 0,
             )
         } else {
             current.copy(isPlaying = false, active = false)
         }
         WidgetStore.save(this, snapshot)
-        PlayerWidgetProvider.updateAll(this)
+        PlayerWidgetUpdater.updateAll(this)
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = mediaSession
@@ -173,7 +191,7 @@ class PlaybackService : MediaSessionService() {
         if (::player.isInitialized) {
             val current = WidgetStore.load(this)
             WidgetStore.save(this, current.copy(isPlaying = false, active = false))
-            PlayerWidgetProvider.updateAll(this)
+            PlayerWidgetUpdater.updateAll(this)
         }
         super.onDestroy()
     }

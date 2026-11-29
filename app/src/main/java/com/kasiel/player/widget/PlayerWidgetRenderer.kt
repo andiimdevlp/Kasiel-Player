@@ -5,15 +5,17 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.widget.RemoteViews
 import com.kasiel.player.MainActivity
 import com.kasiel.player.R
 import com.kasiel.player.playback.PlaybackService
+import com.kasiel.player.util.formatDuration
 import java.util.concurrent.Executors
 
 /**
- * Atualiza o widget sem bloquear a thread principal: a capa é decodificada em uma
- * thread própria e o RemoteViews é entregue ao launcher em seguida.
+ * Renderiza os cinco widgets. Cada provider tem seu layout e seu conjunto de controles:
+ * 2×2 capa, 2×2 visualizador, 4×2 capa, 4×2 visualizador e 4×4 capa + fila.
  */
 object PlayerWidgetRenderer {
 
@@ -21,24 +23,53 @@ object PlayerWidgetRenderer {
         Thread(runnable, "kasiel-widget").apply { isDaemon = true }
     }
 
-    fun update(context: Context) {
+    fun update(context: Context, kind: WidgetKind? = null) {
         val app = context.applicationContext
-        executor.execute {
-            runCatching { render(app) }
+        val kinds = if (kind == null) WidgetKind.entries.toList() else listOf(kind)
+        kinds.forEach { target ->
+            executor.execute { runCatching { render(app, target) } }
         }
     }
 
-    private fun render(context: Context) {
+    private fun render(context: Context, kind: WidgetKind) {
         val manager = AppWidgetManager.getInstance(context)
-        val ids = manager.getAppWidgetIds(ComponentName(context, PlayerWidgetProvider::class.java))
+        val ids = manager.getAppWidgetIds(ComponentName(context, kind.provider))
         if (ids.isEmpty()) return
 
         val snapshot = WidgetStore.load(context)
-        val views = RemoteViews(context.packageName, R.layout.widget_player)
-        val cover = WidgetArt.cover(snapshot)
-        views.setImageViewBitmap(R.id.widget_cover, cover)
+        val views = RemoteViews(context.packageName, kind.layout)
+        val active = snapshot.active && PlaybackService.isRunning
+        val openApp = openAppPendingIntent(context)
+        val toggle = if (active) {
+            servicePendingIntent(context, PlaybackService.ACTION_WIDGET_TOGGLE, 12)
+        } else {
+            openApp
+        }
 
+        when {
+            kind.isSmall -> bindSmall(context, views, snapshot, kind, active, openApp, toggle)
+            kind.isLarge -> bindLarge(context, views, snapshot, active, openApp, toggle)
+            else -> bindMedium(context, views, snapshot, kind, active, openApp, toggle)
+        }
+
+        views.setOnClickPendingIntent(R.id.widget_root, openApp)
+        manager.updateAppWidget(ids, views)
+    }
+
+    private fun bindSmall(
+        context: Context,
+        views: RemoteViews,
+        snapshot: WidgetSnapshot,
+        kind: WidgetKind,
+        active: Boolean,
+        openApp: PendingIntent,
+        toggle: PendingIntent,
+    ) {
         val hasTrack = snapshot.title.isNotBlank()
+        views.setImageViewBitmap(
+            R.id.widget_art,
+            WidgetArt.small(snapshot, kind.waveOnly),
+        )
         views.setTextViewText(
             R.id.widget_title,
             if (hasTrack) snapshot.title else context.getString(R.string.widget_empty_title),
@@ -46,7 +77,7 @@ object PlayerWidgetRenderer {
         views.setTextViewText(
             R.id.widget_artist,
             when {
-                snapshot.artist.isNotBlank() -> snapshot.artist
+                snapshot.artist.isNotBlank() -> artistLine(snapshot)
                 hasTrack -> ""
                 else -> context.getString(R.string.widget_empty_artist)
             },
@@ -55,40 +86,178 @@ object PlayerWidgetRenderer {
             R.id.widget_toggle,
             if (snapshot.isPlaying) R.drawable.widget_pause else R.drawable.widget_play,
         )
+        views.setOnClickPendingIntent(R.id.widget_toggle, toggle)
+        views.setContentDescription(
+            R.id.widget_toggle,
+            context.getString(
+                if (active && snapshot.isPlaying) R.string.widget_pause
+                else if (active) R.string.widget_play
+                else R.string.widget_open,
+            ),
+        )
+        views.setContentDescription(R.id.widget_root, context.getString(R.string.widget_open))
+        views.setContentDescription(R.id.widget_art, context.getString(R.string.widget_cover_desc))
+    }
 
-        val openApp = openAppPendingIntent(context)
-        val controlsActive = snapshot.active && PlaybackService.isRunning
-        val controls = if (controlsActive) {
-            Triple(
-                servicePendingIntent(context, PlaybackService.ACTION_WIDGET_PREVIOUS, 11),
-                servicePendingIntent(context, PlaybackService.ACTION_WIDGET_TOGGLE, 12),
-                servicePendingIntent(context, PlaybackService.ACTION_WIDGET_NEXT, 13),
-            )
-        } else {
-            Triple(openApp, openApp, openApp)
-        }
-
-        views.setOnClickPendingIntent(R.id.widget_root, openApp)
-        views.setOnClickPendingIntent(R.id.widget_previous, controls.first)
-        views.setOnClickPendingIntent(R.id.widget_toggle, controls.second)
-        views.setOnClickPendingIntent(R.id.widget_next, controls.third)
-
+    private fun bindMedium(
+        context: Context,
+        views: RemoteViews,
+        snapshot: WidgetSnapshot,
+        kind: WidgetKind,
+        active: Boolean,
+        openApp: PendingIntent,
+        toggle: PendingIntent,
+    ) {
+        val hasTrack = snapshot.title.isNotBlank()
+        views.setImageViewBitmap(
+            R.id.widget_cover,
+            WidgetArt.thumb(snapshot, kind.waveOnly),
+        )
+        views.setTextViewText(R.id.widget_kicker, context.getString(
+            if (kind.waveOnly) R.string.widget_visualizer else R.string.widget_now_playing,
+        ))
+        views.setTextViewText(
+            R.id.widget_title,
+            if (hasTrack) snapshot.title else context.getString(R.string.widget_empty_title),
+        )
+        views.setTextViewText(
+            R.id.widget_artist,
+            when {
+                snapshot.artist.isNotBlank() -> artistLine(snapshot)
+                hasTrack -> ""
+                else -> context.getString(R.string.widget_empty_artist)
+            },
+        )
+        applyProgress(views, snapshot)
+        bindControls(context, views, snapshot, active, openApp, toggle)
+        views.setContentDescription(R.id.widget_root, context.getString(R.string.widget_open))
         views.setContentDescription(R.id.widget_cover, context.getString(R.string.widget_cover_desc))
-        if (controlsActive) {
-            views.setContentDescription(
-                R.id.widget_toggle,
-                context.getString(if (snapshot.isPlaying) R.string.widget_pause else R.string.widget_play),
+    }
+
+    private fun bindLarge(
+        context: Context,
+        views: RemoteViews,
+        snapshot: WidgetSnapshot,
+        active: Boolean,
+        openApp: PendingIntent,
+        toggle: PendingIntent,
+    ) {
+        val hasTrack = snapshot.title.isNotBlank()
+        val night = isNight(context)
+        val wave = night || snapshot.artworkPath.isNullOrBlank()
+        views.setImageViewBitmap(
+            R.id.widget_cover,
+            WidgetArt.wide(snapshot, wave),
+        )
+        views.setTextViewText(
+            R.id.widget_kicker,
+            context.getString(if (wave) R.string.widget_visualizer else R.string.widget_now_playing),
+        )
+        views.setTextViewText(
+            R.id.widget_title,
+            if (hasTrack) snapshot.title else context.getString(R.string.widget_empty_title),
+        )
+        views.setTextViewText(
+            R.id.widget_artist,
+            when {
+                snapshot.artist.isNotBlank() -> artistLine(snapshot)
+                hasTrack -> ""
+                else -> context.getString(R.string.widget_empty_artist)
+            },
+        )
+        applyProgress(views, snapshot)
+        views.setTextViewText(R.id.widget_elapsed, formatDuration(snapshot.positionMs))
+        views.setTextViewText(R.id.widget_total, formatDuration(snapshot.durationMs))
+        bindControls(context, views, snapshot, active, openApp, toggle)
+
+        if (snapshot.nextTitle.isNotBlank()) {
+            views.setViewVisibility(R.id.widget_next_label, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.widget_next_row, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.widget_next_art, android.view.View.VISIBLE)
+            views.setTextViewText(R.id.widget_next_title, snapshot.nextTitle)
+            views.setTextViewText(R.id.widget_next_artist, snapshot.nextArtist)
+            views.setTextViewText(R.id.widget_next_duration, formatDuration(snapshot.nextDurationMs))
+            views.setImageViewBitmap(
+                R.id.widget_next_art,
+                WidgetArt.queueThumb(snapshot.nextArtworkPath),
             )
-            views.setContentDescription(R.id.widget_previous, context.getString(R.string.widget_previous))
-            views.setContentDescription(R.id.widget_next, context.getString(R.string.widget_next))
+        } else if (hasTrack) {
+            views.setViewVisibility(R.id.widget_next_label, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.widget_next_row, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.widget_next_art, android.view.View.GONE)
+            views.setTextViewText(R.id.widget_next_title, context.getString(R.string.widget_next_empty))
+            views.setTextViewText(R.id.widget_next_artist, "")
+            views.setTextViewText(R.id.widget_next_duration, "")
         } else {
-            views.setContentDescription(R.id.widget_toggle, context.getString(R.string.widget_open))
-            views.setContentDescription(R.id.widget_previous, context.getString(R.string.widget_open))
-            views.setContentDescription(R.id.widget_next, context.getString(R.string.widget_open))
+            views.setViewVisibility(R.id.widget_next_label, android.view.View.GONE)
+            views.setViewVisibility(R.id.widget_next_row, android.view.View.GONE)
         }
         views.setContentDescription(R.id.widget_root, context.getString(R.string.widget_open))
+        views.setContentDescription(R.id.widget_cover, context.getString(R.string.widget_cover_desc))
+    }
 
-        manager.updateAppWidget(ids, views)
+    private fun bindControls(
+        context: Context,
+        views: RemoteViews,
+        snapshot: WidgetSnapshot,
+        active: Boolean,
+        openApp: PendingIntent,
+        toggle: PendingIntent,
+    ) {
+        val previous = if (active) {
+            servicePendingIntent(context, PlaybackService.ACTION_WIDGET_PREVIOUS, 11)
+        } else {
+            openApp
+        }
+        val next = if (active) {
+            servicePendingIntent(context, PlaybackService.ACTION_WIDGET_NEXT, 13)
+        } else {
+            openApp
+        }
+        views.setImageViewResource(
+            R.id.widget_toggle,
+            if (snapshot.isPlaying) R.drawable.widget_pause else R.drawable.widget_play,
+        )
+        views.setOnClickPendingIntent(R.id.widget_previous, previous)
+        views.setOnClickPendingIntent(R.id.widget_toggle, toggle)
+        views.setOnClickPendingIntent(R.id.widget_next, next)
+        views.setContentDescription(
+            R.id.widget_toggle,
+            context.getString(
+                if (active && snapshot.isPlaying) R.string.widget_pause
+                else if (active) R.string.widget_play
+                else R.string.widget_open,
+            ),
+        )
+        views.setContentDescription(
+            R.id.widget_previous,
+            context.getString(if (active) R.string.widget_previous else R.string.widget_open),
+        )
+        views.setContentDescription(
+            R.id.widget_next,
+            context.getString(if (active) R.string.widget_next else R.string.widget_open),
+        )
+    }
+
+    private fun artistLine(snapshot: WidgetSnapshot): String = buildString {
+        append(snapshot.artist)
+        if (snapshot.durationMs > 0) {
+            if (isNotEmpty()) append(" · ")
+            append(formatDuration(snapshot.durationMs))
+        }
+    }
+
+    private fun applyProgress(views: RemoteViews, snapshot: WidgetSnapshot) {        val progress = if (snapshot.durationMs > 0) {
+            (snapshot.positionMs * 1000 / snapshot.durationMs).coerceIn(0, 1000).toInt()
+        } else {
+            0
+        }
+        views.setProgressBar(R.id.widget_progress, 1000, progress, false)
+    }
+
+    private fun isNight(context: Context): Boolean {
+        val mode = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        return mode == Configuration.UI_MODE_NIGHT_YES
     }
 
     private fun openAppPendingIntent(context: Context): PendingIntent {

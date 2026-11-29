@@ -117,6 +117,9 @@ ExoPlayer → decoder → TeeAudioProcessor → AudioTrack
 - As bandas são mapeadas de forma logarítmica entre 40 Hz e 16 kHz, com pico adaptativo e
   suavização ataque/liberação.
 - `VisualizerBus` publica um `FloatArray(32)` que o Canvas do Compose consome por frame.
+- Para acompanhar a batida, o serviço publica no máximo a cada 16 ms, a liberação do `FftTap` é
+  0,45 por publicação e o Compose usa ataque de 90/s e liberação de 35/s. Não há camada sintética
+  sobre o sinal real; o fallback determinístico só aparece quando a FFT ainda não existe.
 - Nada de `android.media.audiofx.Visualizer` nem `RECORD_AUDIO`.
 
 ### Palco fixo (capa / visualizador / capa + visualizador)
@@ -132,16 +135,19 @@ ExoPlayer → decoder → TeeAudioProcessor → AudioTrack
   em **Estilo**, junto dos modos Auto/Graves/Agudos/Equilibrado/Desligado.
 - Escolher um modo com FFT religa o visualizador se ele estiver desligado.
 
-### Widget
+### Widgets
 
-- `PlayerWidgetProvider` declara um widget 4×2 (`player_widget_info.xml`) com `RemoteViews`, sem
-  Glance/Compose, mantendo o APK pequeno.
-- O layout `widget_player.xml` usa cores `values`/`values-night` para acompanhar o tema do sistema.
-- `WidgetStore` guarda um snapshot (título, artista, capa, tocando/ativo) em SharedPreferences; o
-  widget continua legível mesmo se o processo da UI morrer.
-- `PlaybackService` publica o snapshot em transições de faixa/metadados e play/pause.
-- `PlayerWidgetRenderer` decodifica a capa em uma thread própria; sem capa, `WidgetArt` gera um
-  mini-wave determinístico com a paleta do visualizador.
+- Cinco providers (`SmallCoverWidgetProvider`, `SmallWaveWidgetProvider`, `MediumCoverWidgetProvider`,
+  `MediumWaveWidgetProvider`, `LargeWidgetProvider`) declaram modelos 2×2, 4×2 e 4×4 com
+  `RemoteViews`, sem Glance/Compose.
+- Cada modelo tem seu layout (`widget_small_cover`, `widget_small_wave`, `widget_medium_cover`,
+  `widget_medium_wave`, `widget_large`) e usa cores `values`/`values-night`; os modelos de
+  visualizador mantêm o card escuro do design.
+- `WidgetStore` guarda um snapshot (título, artista, capa, progresso, fila, tocando/ativo) em
+  SharedPreferences; o widget continua legível mesmo se o processo da UI morrer.
+- `PlaybackService` publica o snapshot em transições de faixa/metadados, play/pause e seek.
+- `WidgetArt` gera capa quadrada/larga, mini-wave determinística e miniatura da próxima faixa; a
+  decodificação acontece em uma thread própria.
 - Os `PendingIntent` de anterior/tocar/próxima vão para o serviço. Se o serviço não estiver ativo
   ou a fila tiver sido perdida, os controles abrem o app em vez de falhar silenciosamente.
 

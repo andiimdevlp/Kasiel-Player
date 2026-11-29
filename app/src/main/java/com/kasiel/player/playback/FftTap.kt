@@ -114,9 +114,9 @@ class FftTap : TeeAudioProcessor.AudioBufferSink {
     private companion object {
         const val FFT_SIZE = 1024
         const val BANDS = 32
-        const val MIN_PUBLISH_INTERVAL_MS = 26L
-        const val PEAK_DECAY = 0.9965f
-        const val RELEASE = 0.74f
+        const val MIN_PUBLISH_INTERVAL_MS = 16L
+        const val PEAK_DECAY = 0.997f
+        const val RELEASE = 0.45f
         const val ATTACK_GAIN = 1.15f
     }
 }
