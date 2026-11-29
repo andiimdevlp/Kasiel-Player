@@ -59,6 +59,8 @@ Run the checks before opening a PR:
   Room, Coil, Hilt, Navigation and icon packs are out unless there is a strong reason.
 - **Never copy audio files.** Playlists store `track_key` references only. Any change that writes
   media files is a design regression.
+- **Renaming changes the file in place** and must preserve the extension and the `track_key`.
+  The chosen display name is stored in `track_overrides`; don't rewrite audio tags just to rename.
 - **No `MANAGE_EXTERNAL_STORAGE` and no `RECORD_AUDIO`.**
 - Update-related changes must keep the security checks: HTTPS GitHub hosts, SHA-256 verification,
   package/versionCode validation and signer-certificate match. Never add a path that installs an

@@ -9,6 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Rename the real audio file from the track menu, preserving the extension and asking Android for
+  write consent. The library shows the chosen name immediately; playlists and favorites are kept.
 - In-app update checker for GitHub Releases: daily check, library banner, Settings section and a
   once-per-version notification.
 - Verified update download: HTTPS GitHub hosts only, SHA-256 from `SHA256SUMS.txt`, package name,

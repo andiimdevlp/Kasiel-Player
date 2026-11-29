@@ -57,6 +57,7 @@ class MediaStoreScanner(private val context: Context) {
             MediaStore.Audio.Media.DATE_ADDED,
             MediaStore.Audio.Media.TRACK,
             MediaStore.Audio.Media.YEAR,
+            MediaStore.MediaColumns.DISPLAY_NAME,
         )
         val selection = "${MediaStore.Audio.Media.SIZE} > 0"
         val result = ArrayList<Track>()
@@ -88,6 +89,7 @@ class MediaStoreScanner(private val context: Context) {
         val dateIdx = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED)
         val trackIdx = c.getColumnIndexOrThrow(MediaStore.Audio.Media.TRACK)
         val yearIdx = c.getColumnIndexOrThrow(MediaStore.Audio.Media.YEAR)
+        val nameIdx = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
 
         while (c.moveToNext()) {
             val id = c.getLong(idIdx)
@@ -110,6 +112,7 @@ class MediaStoreScanner(private val context: Context) {
                 dateAdded = c.getLong(dateIdx),
                 trackNumber = (c.getInt(trackIdx) % 1000),
                 year = c.getInt(yearIdx),
+                displayName = c.getString(nameIdx).orEmpty(),
             )
             out += track
         }
@@ -132,6 +135,7 @@ class MediaStoreScanner(private val context: Context) {
             MediaStore.Audio.Media.DATE_ADDED,
             MediaStore.Audio.Media.TRACK,
             MediaStore.Audio.Media.YEAR,
+            MediaStore.MediaColumns.DISPLAY_NAME,
         )
         val result = ArrayList<Track>()
         context.contentResolver.query(
@@ -153,6 +157,7 @@ class MediaStoreScanner(private val context: Context) {
             val dateIdx = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED)
             val trackIdx = c.getColumnIndexOrThrow(MediaStore.Audio.Media.TRACK)
             val yearIdx = c.getColumnIndexOrThrow(MediaStore.Audio.Media.YEAR)
+            val nameIdx = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
 
             while (c.moveToNext()) {
                 val id = c.getLong(idIdx)
@@ -177,6 +182,8 @@ class MediaStoreScanner(private val context: Context) {
                     dateAdded = c.getLong(dateIdx),
                     trackNumber = (c.getInt(trackIdx) % 1000),
                     year = c.getInt(yearIdx),
+                    displayName = c.getString(nameIdx).orEmpty()
+                        .ifBlank { data.substringAfterLast('/') },
                 )
             }
         }

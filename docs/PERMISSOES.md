@@ -9,7 +9,7 @@ requisição de rede é a busca de capas.
 | --- | --- | --- |
 | `READ_MEDIA_AUDIO` (Android 13+) | ler títulos, artistas, álbuns e URIs de áudio do MediaStore | primeira abertura / botão “Permitir acesso” |
 | `READ_EXTERNAL_STORAGE` (Android 12 e abaixo) | mesma leitura nas versões antigas | idem |
-| `WRITE_EXTERNAL_STORAGE` (somente API ≤ 29) | excluir arquivos em Android 8–10 | junto da leitura nessas versões |
+| `WRITE_EXTERNAL_STORAGE` (somente API ≤ 29) | excluir e renomear arquivos em Android 8–10 | junto da leitura nessas versões |
 | `POST_NOTIFICATIONS` (Android 13+) | mostrar a notificação de reprodução | na primeira reprodução / Ajustes |
 | `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | manter o áudio tocando em segundo plano | automática |
 | `WAKE_LOCK` | não parar a reprodução com a tela apagada | automática |
@@ -48,7 +48,6 @@ Desmarcar uma pasta **não apaga nada**: apenas tira as faixas da lista. O arqui
 aparelho e pode voltar a aparecer se a pasta for marcada de novo.
 
 ## Atualizações
-
 - O app consulta `api.github.com` no máximo uma vez por dia para ver a última release.
 - Envia apenas o `User-Agent` do app; nenhum identificador de usuário ou dado de áudio.
 - O APK é baixado somente de hosts HTTPS do GitHub (`github.com` e `*.githubusercontent.com`).
@@ -61,6 +60,20 @@ aparelho e pode voltar a aparecer se a pasta for marcada de novo.
   sempre pede confirmação e, na primeira vez, o usuário precisa permitir “instalar apps
   desconhecidos” para o Kasiel Player.
 - Nada é instalado silenciosamente nem em segundo plano.
+
+## Renomear arquivos
+
+- O app não tem acesso livre de escrita à biblioteca: no Android 11+ usa
+  `MediaStore.createWriteRequest`, que abre o diálogo do sistema “Permitir que o Kasiel Player
+  modifique este arquivo?”.
+- Só depois do “Permitir” o `DISPLAY_NAME` do áudio é alterado; a extensão original é preservada.
+- Android 8–10 usa `WRITE_EXTERNAL_STORAGE`, já limitada a `maxSdkVersion="29"`, com
+  `requestLegacyExternalStorage`.
+- O MediaStore mantém o `TITLE` antigo (ele vem das tags internas do arquivo). O app guarda o nome
+  escolhido em `track_overrides` para exibir o novo nome na biblioteca; as tags do MP3/FLAC não são
+  reescritas e outros players podem continuar mostrando o título antigo.
+- Nenhum áudio é copiado: o arquivo é renomeado no lugar e a chave `volume:id` continua a mesma,
+  então playlists e favoritos não quebram.
 
 ## Capas
 

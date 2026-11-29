@@ -13,6 +13,7 @@ import com.kasiel.player.data.model.Playlist
 import com.kasiel.player.data.model.SortMode
 import com.kasiel.player.data.model.Track
 import com.kasiel.player.data.prefs.AppPrefs
+import com.kasiel.player.data.rename.RenameResult
 import com.kasiel.player.util.hasAudioPermission
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -68,6 +69,7 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
     private val db = container.playlistDb
     private val covers = container.coverRepository
     private val mediaDeleter = container.mediaDeleter
+    private val mediaRenamer = container.mediaRenamer
     private val app = getApplication<Application>()
 
     private val _ui = MutableStateFlow(
@@ -364,6 +366,28 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             val removed = mediaDeleter.deleteLegacy(tracks)
             onDeleted(removed)
+        }
+    }
+
+    /** Renomeia o arquivo real no MediaStore depois do consentimento do sistema. */
+    fun renameTrack(trackKey: String, newDisplayName: String) {
+        viewModelScope.launch {
+            val track = repo.track(trackKey) ?: return@launch
+            when (val result = withContext(Dispatchers.IO) {
+                mediaRenamer.rename(track, newDisplayName)
+            }) {
+                is RenameResult.Success -> {
+                    withContext(Dispatchers.IO) {
+                        db.setTrackOverride(track.key, result.displayName)
+                    }
+                    showMessage("Arquivo renomeado para “${result.displayName}”.")
+                    refresh()
+                }
+                is RenameResult.Failure -> showMessage(result.message)
+                RenameResult.NeedsConsent -> showMessage(
+                    "O Android precisa pedir confirmação para modificar o arquivo. Tente novamente.",
+                )
+            }
         }
     }
 

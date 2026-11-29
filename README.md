@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/andiimdevlp/Kasiel-Player/releases/latest">
-    <img src="https://img.shields.io/badge/Download-APK%20%C2%B7%202.5%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Download APK">
+    <img src="https://img.shields.io/badge/Download-APK%20%C2%B7%202.6%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Download APK">
   </a>
   <a href="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml">
     <img src="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml/badge.svg" alt="CI">
@@ -25,6 +25,8 @@
   <img src="https://img.shields.io/badge/Kotlin-2.3-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin">
   <img src="https://img.shields.io/badge/Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose">
   <img src="https://img.shields.io/badge/Media3-ExoPlayer-1F6FEB" alt="Media3">
+  <img src="https://img.shields.io/github/v/release/andiimdevlp/Kasiel-Player?style=flat-square&color=FC941C" alt="Latest release">
+  <img src="https://img.shields.io/github/downloads/andiimdevlp/Kasiel-Player/total?style=flat-square&color=FC941C" alt="Downloads">
   <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT">
 </p>
 
@@ -40,7 +42,7 @@ Most Android players want an account, a cloud library, or a second copy of every
 build a playlist. Kasiel Player takes the opposite route:
 
 - **Local-first.** Your files stay where they are, in the folders you already use.
-- **Tiny.** A 2.5 MB APK built with Kotlin, Compose and Media3 — no analytics, ads or accounts.
+- **Tiny.** A 2.6 MB APK built with Kotlin, Compose and Media3 — no analytics, ads or accounts.
 - **Honest.** Playlists store a reference, not an audio file. The app never creates, moves or
   duplicates music files on your storage.
 
@@ -56,11 +58,12 @@ It is a player for people who already own their music.
 | **Covers, automatically** | Embedded artwork first, then a private cache, then the iTunes Search API and Deezer. Scores title/artist matches and rejects bad results. |
 | **Save while it plays** | The **Save** button on the player opens the playlist sheet over the current song. Create a playlist and add the track without interrupting playback. |
 | **Delete with consent** | Removes the real audio file through Android's delete-request dialog (`MediaStore.createDeleteRequest`), then cleans up playlist references. |
+| **Rename bad filenames** | Fix a wrong download name from the player. The extension is preserved, Android asks for write consent, and the library immediately shows the new name. |
 | **In-app updates** | Checks GitHub Releases once a day, shows a version banner and installs the new APK only after verifying its SHA-256, package name and signer certificate. |
 | **Midnight dark theme** | Light (`#F2F3F5` / white cards) and a true midnight-gray dark theme (`#171A20`, cards `#1F242C`) — not pure black. Follows the system or your choice. |
 | **FFT visualizer, no microphone** | Taps the audio pipeline with a `TeeAudioProcessor` to draw a live 32-band radial spectrum. No `RECORD_AUDIO` permission. |
 | **Background playback** | MediaSession service with notification, lock-screen and Bluetooth controls, queue, shuffle and repeat. |
-| **Small on purpose** | 2.5 MB release APK. No Hilt, Room, Coil, Navigation, Accompanist or icon pack — SQLite, `LruCache`, hand-drawn vectors and R8. |
+| **Small on purpose** | 2.6 MB release APK. No Hilt, Room, Coil, Navigation, Accompanist or icon pack — SQLite, `LruCache`, hand-drawn vectors and R8. |
 
 ## Screenshots
 
@@ -79,6 +82,16 @@ It is a player for people who already own their music.
     <td align="center"><img src="design/screens/03-playlists-light.png" width="300" alt="Playlists"><br><sub><b>Playlists</b></sub></td>
     <td align="center"><img src="design/screens/10-queue-dark.png" width="300" alt="Queue"><br><sub><b>Queue</b></sub></td>
     <td align="center"><img src="design/screens/06-settings-dark.png" width="300" alt="Settings"><br><sub><b>Settings</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="design/screens/16-update-banner.png" width="300" alt="Update banner in the library"><br><sub><b>Update</b> · banner</sub></td>
+    <td align="center"><img src="design/screens/17-update-sheet.png" width="300" alt="Update sheet with release notes and verified download"><br><sub><b>Update</b> · verified download</sub></td>
+    <td align="center"><img src="design/screens/18-updates-settings.png" width="300" alt="Updates section in Settings"><br><sub><b>Updates</b> · settings</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="design/screens/19-rename-action.png" width="300" alt="Rename file action in the track menu"><br><sub><b>Rename</b> · track menu</sub></td>
+    <td align="center"><img src="design/screens/20-rename-dialog.png" width="300" alt="Rename dialog preserving the extension"><br><sub><b>Rename</b> · file name</sub></td>
+    <td align="center"><img src="design/screens/21-rename-result.png" width="300" alt="Library showing the renamed track"><br><sub><b>Rename</b> · updated library</sub></td>
   </tr>
 </table>
 
@@ -121,7 +134,8 @@ On every launch (at most once a day) the app asks GitHub for the latest release:
 4. Opens Android's package installer. You can also check manually in **Ajustes → Atualizações**.
 
 Nothing is installed silently: Android always shows its confirmation screen. Downloads are limited
-to GitHub HTTPS hosts and discarded if any check fails.
+to GitHub HTTPS hosts and discarded if any check fails. Play Protect may ask for an extra
+confirmation; choose “Install anyway” only for APKs downloaded from this repository's Releases.
 
 ## The no-duplicate promise
 
@@ -183,8 +197,8 @@ git clone https://github.com/andiimdevlp/Kasiel-Player.git
 cd Kasiel-Player
 
 ./gradlew :app:assembleDebug          # debug APK
-./gradlew :app:testDebugUnitTest      # 51 JVM tests
-./gradlew :app:connectedDebugAndroidTest  # 8 instrumented tests
+./gradlew :app:testDebugUnitTest      # 59 JVM tests
+./gradlew :app:connectedDebugAndroidTest  # 9 instrumented tests
 ./gradlew :app:assembleRelease        # minified release APK
 ```
 
@@ -243,9 +257,10 @@ The workflow requires four repository secrets (never committed, never printed):
 | `WaveFingerprintTest` | 4 | deterministic artwork signature |
 | `VersionTest` | 6 | version parsing/comparison for updates |
 | `UpdateParserTest` | 7 | release JSON, asset trust, checksum parsing |
-| `PlaylistDbTest` *(instrumented)* | 8 | **no duplicates**, schema without file columns, cascade, favorites, cleanup |
+| `FileNameTest` | 8 | file-name validation, extension preservation |
+| `PlaylistDbTest` *(instrumented)* | 9 | **no duplicates**, schema without file columns, cascade, favorites, overrides, cleanup |
 
-**51 unit tests + 8 instrumented tests.** The instrumented suite passes on an Android 13 emulator
+**59 unit tests + 9 instrumented tests.** The instrumented suite passes on an Android 13 emulator
 and on a Galaxy S25 FE running Android 17.
 
 ## Privacy
@@ -277,12 +292,12 @@ Full permission matrix: [`docs/PERMISSOES.md`](docs/PERMISSOES.md).
 Kasiel-Player/
 ├── app/
 │   ├── src/main/java/com/kasiel/player/
-│   │   ├── data/       # MediaStore, folders, SQLite, covers, deletion, updates
+│   │   ├── data/       # MediaStore, folders, SQLite, covers, deletion, renames, updates
 │   │   ├── playback/   # service, MediaController, FFT
 │   │   ├── ui/         # theme, components, screens, viewmodels
 │   │   └── util/       # formatting, matching, visual fingerprint
-│   ├── src/test/       # 51 unit tests
-│   └── src/androidTest/# 8 instrumented tests
+│   ├── src/test/       # 59 unit tests
+│   └── src/androidTest/# 9 instrumented tests
 ├── design/             # original mockup + app screenshots
 ├── dist/               # initial signed APK + SHA256
 ├── docs/               # banner, architecture, permissions

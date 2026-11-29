@@ -24,3 +24,11 @@ build-*.log
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Local QA
+.qa/
+update-test-*.apk
+
+hs_err_pid*.log
+replay_pid*.log
+

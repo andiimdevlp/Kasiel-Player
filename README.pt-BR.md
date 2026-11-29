@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/andiimdevlp/Kasiel-Player/releases/latest">
-    <img src="https://img.shields.io/badge/Baixar-APK%20%C2%B7%202%2C5%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK">
+    <img src="https://img.shields.io/badge/Baixar-APK%20%C2%B7%202%2C6%20MB-FC941C?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK">
   </a>
   <a href="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml">
     <img src="https://github.com/andiimdevlp/Kasiel-Player/actions/workflows/android.yml/badge.svg" alt="CI">
@@ -25,6 +25,8 @@
   <img src="https://img.shields.io/badge/Kotlin-2.3-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin">
   <img src="https://img.shields.io/badge/Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose">
   <img src="https://img.shields.io/badge/Media3-ExoPlayer-1F6FEB" alt="Media3">
+  <img src="https://img.shields.io/github/v/release/andiimdevlp/Kasiel-Player?style=flat-square&color=FC941C" alt="Último release">
+  <img src="https://img.shields.io/github/downloads/andiimdevlp/Kasiel-Player/total?style=flat-square&color=FC941C" alt="Downloads">
   <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg" alt="MIT">
 </p>
 
@@ -40,7 +42,7 @@ A maioria dos players para Android quer uma conta, uma biblioteca na nuvem ou um
 cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho oposto:
 
 - **Local de verdade.** Seus arquivos ficam onde estão, nas pastas que você já usa.
-- **Pequeno.** APK de 2,5 MB em Kotlin, Compose e Media3 — sem analytics, anúncios ou conta.
+- **Pequeno.** APK de 2,6 MB em Kotlin, Compose e Media3 — sem analytics, anúncios ou conta.
 - **Honesto.** Playlist guarda referência, não áudio. O app nunca cria, move ou duplica músicas
   no seu armazenamento.
 
@@ -56,11 +58,12 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
 | **Capas automáticas** | Arte embutida primeiro, depois cache privado, depois iTunes Search API e Deezer. O app pontua título/artista e recusa resultados ruins. |
 | **Salvar sem parar o som** | O botão **Salvar** no player abre a folha de playlists sobre a música atual. Dá para criar uma playlist e adicionar a faixa sem interromper a reprodução. |
 | **Excluir com consentimento** | Remove o arquivo real pelo diálogo do Android (`MediaStore.createDeleteRequest`) e depois limpa as referências nas playlists. |
+| **Renomear arquivos errados** | Corrige o nome de um download direto no player. A extensão é preservada, o Android pede consentimento de escrita e a biblioteca mostra o novo nome na hora. |
 | **Atualizações no app** | Consulta o GitHub Releases uma vez por dia, mostra um aviso de nova versão e instala o APK só depois de verificar SHA-256, pacote e certificado de assinatura. |
 | **Tema escuro meia-noite** | Claro (`#F2F3F5` / cartões brancos) e escuro em cinza meia-noite (`#171A20`, cartões `#1F242C`) — não é preto puro. Segue o sistema ou a sua escolha. |
 | **Visualizador FFT sem microfone** | Um `TeeAudioProcessor` copia o áudio que já está tocando e desenha um espectro radial de 32 bandas. Nada de `RECORD_AUDIO`. |
 | **Reprodução em segundo plano** | Serviço MediaSession com notificação, tela de bloqueio, Bluetooth, fila, aleatório e repetição. |
-| **Pequeno de propósito** | APK de release com 2,5 MB. Sem Hilt, Room, Coil, Navigation, Accompanist ou pacote de ícones — SQLite, `LruCache`, ícones vetoriais desenhados e R8. |
+| **Pequeno de propósito** | APK de release com 2,6 MB. Sem Hilt, Room, Coil, Navigation, Accompanist ou pacote de ícones — SQLite, `LruCache`, ícones vetoriais desenhados e R8. |
 
 ## Capturas
 
@@ -79,6 +82,16 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
     <td align="center"><img src="design/screens/03-playlists-light.png" width="300" alt="Playlists"><br><sub><b>Playlists</b></sub></td>
     <td align="center"><img src="design/screens/10-queue-dark.png" width="300" alt="Fila"><br><sub><b>Fila</b></sub></td>
     <td align="center"><img src="design/screens/06-settings-dark.png" width="300" alt="Ajustes"><br><sub><b>Ajustes</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="design/screens/16-update-banner.png" width="300" alt="Banner de atualização na biblioteca"><br><sub><b>Atualização</b> · banner</sub></td>
+    <td align="center"><img src="design/screens/17-update-sheet.png" width="300" alt="Folha de atualização com notas e download verificado"><br><sub><b>Atualização</b> · download verificado</sub></td>
+    <td align="center"><img src="design/screens/18-updates-settings.png" width="300" alt="Seção de atualizações nos Ajustes"><br><sub><b>Atualizações</b> · ajustes</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="design/screens/19-rename-action.png" width="300" alt="Ação de renomear no menu da faixa"><br><sub><b>Renomear</b> · menu</sub></td>
+    <td align="center"><img src="design/screens/20-rename-dialog.png" width="300" alt="Diálogo de renomear preservando a extensão"><br><sub><b>Renomear</b> · nome do arquivo</sub></td>
+    <td align="center"><img src="design/screens/21-rename-result.png" width="300" alt="Biblioteca com a faixa renomeada"><br><sub><b>Renomear</b> · biblioteca atualizada</sub></td>
   </tr>
 </table>
 
@@ -122,7 +135,9 @@ A cada abertura (no máximo uma vez por dia), o app consulta o release mais rece
    **Ajustes → Atualizações**.
 
 Nada é instalado silenciosamente: o Android sempre mostra a tela de confirmação. Downloads ficam
-limitados a hosts HTTPS do GitHub e são descartados se qualquer verificação falhar.
+limitados a hosts HTTPS do GitHub e são descartados se qualquer verificação falhar. O Play Protect
+pode pedir uma confirmação extra; escolha “Instalar mesmo assim” apenas para APKs baixados dos
+Releases deste repositório.
 
 ## A promessa de não duplicar
 
@@ -183,8 +198,8 @@ git clone https://github.com/andiimdevlp/Kasiel-Player.git
 cd Kasiel-Player
 
 ./gradlew :app:assembleDebug              # APK de debug
-./gradlew :app:testDebugUnitTest          # 51 testes JVM
-./gradlew :app:connectedDebugAndroidTest  # 8 testes instrumentados
+./gradlew :app:testDebugUnitTest          # 59 testes JVM
+./gradlew :app:connectedDebugAndroidTest  # 9 testes instrumentados
 ./gradlew :app:assembleRelease            # APK de release com R8
 ```
 
@@ -244,9 +259,10 @@ O workflow exige quatro secrets do repositório (nunca versionados, nunca impres
 | `WaveFingerprintTest` | 4 | assinatura visual determinística |
 | `VersionTest` | 6 | comparação de versões para atualização |
 | `UpdateParserTest` | 7 | JSON do release, confiança de URL, checksum |
-| `PlaylistDbTest` *(instrumentado)* | 8 | **sem duplicatas**, schema sem arquivo, cascata, favoritos |
+| `FileNameTest` | 8 | validação de nome, preservação da extensão |
+| `PlaylistDbTest` *(instrumentado)* | 9 | **sem duplicatas**, schema sem arquivo, cascata, favoritos, overrides, limpeza |
 
-**51 testes unitários + 8 instrumentados.** A suíte instrumentada passa em emulador Android 13 e
+**59 testes unitários + 9 instrumentados.** A suíte instrumentada passa em emulador Android 13 e
 em um Galaxy S25 FE com Android 17.
 
 ## Privacidade
@@ -280,12 +296,12 @@ Matriz completa de permissões: [`docs/PERMISSOES.md`](docs/PERMISSOES.md).
 Kasiel-Player/
 ├── app/
 │   ├── src/main/java/com/kasiel/player/
-│   │   ├── data/       # MediaStore, pastas, SQLite, capas, exclusão, updates
+│   │   ├── data/       # MediaStore, pastas, SQLite, capas, exclusão, renomeação, updates
 │   │   ├── playback/   # serviço, MediaController, FFT
 │   │   ├── ui/         # tema, componentes, telas, viewmodels
 │   │   └── util/       # formatação, similaridade, fingerprint
-│   ├── src/test/       # 51 testes unitários
-│   └── src/androidTest/# 8 testes instrumentados
+│   ├── src/test/       # 59 testes unitários
+│   └── src/androidTest/# 9 testes instrumentados
 ├── design/             # mockup original + capturas
 ├── dist/               # APK inicial assinado + SHA256
 ├── docs/               # banner, arquitetura, permissões
