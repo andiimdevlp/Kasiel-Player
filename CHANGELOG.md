@@ -11,8 +11,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Three fixed player stage views: cover, visualizer, and cover + visualizer. The choice is saved
   in preferences and stays across tracks and app restarts.
-- Home-screen 4×2 widget with cover, title, artist, previous/play/next, adaptive light/dark colors
-  and a deterministic mini-wave when the track has no cover.
+- Five home-screen widgets: 2×2 cover, 2×2 visualizer, 4×2 cover, 4×2 visualizer and 4×4 cover +
+  queue, all with adaptive light/dark colors and RemoteViews.
+- Faster visualizer response: 16 ms publish interval, faster attack/release and no synthetic layer
+  over the real FFT signal.
 - Rename the real audio file from the track menu, preserving the extension and asking Android for
   write consent. The library shows the chosen name immediately; playlists and favorites are kept.
 - In-app update checker for GitHub Releases: daily check, library banner, Settings section and a

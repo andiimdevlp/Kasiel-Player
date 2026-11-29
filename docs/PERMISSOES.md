@@ -61,7 +61,7 @@ aparelho e pode voltar a aparecer se a pasta for marcada de novo.
   desconhecidos” para o Kasiel Player.
 - Nada é instalado silenciosamente nem em segundo plano.
 
-## Widget
+## Widgets
 
 - Adicionar o widget não pede permissão nova.
 - O widget só lê o snapshot local (título, artista e capa em cache) e os controles usam a mesma

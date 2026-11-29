@@ -61,9 +61,9 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
 | **Renomear arquivos errados** | Corrige o nome de um download direto no player. A extensão é preservada, o Android pede consentimento de escrita e a biblioteca mostra o novo nome na hora. |
 | **Atualizações no app** | Consulta o GitHub Releases uma vez por dia, mostra um aviso de nova versão e instala o APK só depois de verificar SHA-256, pacote e certificado de assinatura. |
 | **Tema escuro meia-noite** | Claro (`#F2F3F5` / cartões brancos) e escuro em cinza meia-noite (`#171A20`, cartões `#1F242C`) — não é preto puro. Segue o sistema ou a sua escolha. |
-| **Visualizador FFT sem microfone** | Um `TeeAudioProcessor` copia o áudio que já está tocando e desenha um espectro radial de 32 bandas. Nada de `RECORD_AUDIO`. |
+| **Visualizador FFT sem microfone** | Um `TeeAudioProcessor` copia o áudio que já está tocando e desenha um espectro radial de 32 bandas. Ataque/liberação rápidos, sem `RECORD_AUDIO`. |
 | **Três modos de palco fixos** | Capa, visualizador ou capa + visualizador. Escolha uma vez no player ou em **Estilo**; a escolha vale para todas as faixas e sobrevive a reinícios. |
-| **Widget na tela inicial** | Widget 4×2 com capa, título, artista e anterior/tocar/próxima. Segue o tema claro/escuro do sistema e abre o app quando não há reprodução ativa. |
+| **Cinco widgets na tela inicial** | Capa 2×2, visualizador 2×2, capa 4×2, visualizador 4×2 e capa + fila 4×4, com controles e cores adaptativas. |
 | **Reprodução em segundo plano** | Serviço MediaSession com notificação, tela de bloqueio, Bluetooth, fila, aleatório e repetição. |
 | **Pequeno de propósito** | APK de release com 2,6 MB. Sem Hilt, Room, Coil, Navigation, Accompanist ou pacote de ícones — SQLite, `LruCache`, ícones vetoriais desenhados e R8. |
 
@@ -102,22 +102,32 @@ cada faixa quando você monta uma playlist. O Kasiel Player segue o caminho opos
   </tr>
 </table>
 
-## Widget
+## Widgets
 
-Widget 4×2 na tela inicial com capa, título, artista e controles de anterior/tocar/próxima.
-Ele acompanha o tema claro/escuro do sistema e usa `RemoteViews` nativos, sem adicionar
-Compose/Glance ao APK.
+Cinco modelos separados, cada um com tamanho, preview e provider próprios no seletor de widgets:
+
+| Modelo | Tamanho | Conteúdo |
+| --- | --- | --- |
+| **Capa** | 2×2 | capa, título/artista, tocar/pausar |
+| **Visualizador** | 2×2 | onda visual, título/artista, tocar/pausar |
+| **Capa + controles** | 4×2 | capa, título/artista, progresso, anterior/tocar/próxima |
+| **Visualizador + controles** | 4×2 | onda visual, título/artista, progresso, anterior/tocar/próxima |
+| **Capa + fila** | 4×4 | capa grande, título/artista, progresso, controles e a próxima faixa |
+
+Todos usam `RemoteViews` nativos — sem Glance/Compose e sem permissão nova. Acompanham o tema
+claro/escuro do sistema; os modelos de visualizador mantêm a onda escura do design.
 
 - Com o serviço de reprodução ativo, os botões controlam a fila sem abrir o app.
 - Se o processo foi reiniciado e não há fila, os botões abrem o player em vez de falhar em silêncio.
-- A capa vem do mesmo cache privado; faixas sem capa ganham um mini-wave determinístico.
-- Nenhuma permissão nova é necessária para adicionar o widget.
+- A capa vem do mesmo cache privado; faixas sem capa ganham um mini-wave determinístico. O modelo
+  4×4 mostra “Fim da fila” quando não há próxima faixa.
+- Referência de design: [`design/widget.svg`](design/widget.svg).
 
-Referência de design: [`design/widget.svg`](design/widget.svg).
-
-| Claro | Escuro |
-| --- | --- |
-| ![Widget claro](design/screens/25-widget-light.png) | ![Widget escuro](design/screens/26-widget-dark.png) |
+| Capa 2×2 | Visualizador 2×2 | Capa 4×2 |
+| --- | --- | --- |
+| ![Capa 2x2](design/screens/27-widget-small-cover.png) | ![Visualizador 2x2](design/screens/28-widget-small-wave.png) | ![Capa 4x2](design/screens/29-widget-medium-cover.png) |
+| **Visualizador 4×2** | **Capa + fila 4×4** | |
+| ![Visualizador 4x2](design/screens/30-widget-medium-wave.png) | ![Capa + fila 4x4](design/screens/31-widget-large.png) | |
 
 ## Instalar
 
@@ -339,7 +349,7 @@ Kasiel-Player/
 - [ ] Letras (LRC / embutidas)
 - [ ] Equalizador e efeitos de áudio
 - [ ] Seletor SAF para bibliotecas fora do `MediaStore`
-- [ ] Widget de tela inicial e Android Auto
+- [ ] Android Auto
 - [ ] Strings em recursos e traduções da comunidade
 - [ ] Sleep timer
 - [ ] Escolher capa manualmente quando o catálogo trouxer uma compilação
